@@ -94,6 +94,8 @@ function pdfLabel(pdfType: Paper['pdfType'], pdfPage: number | null, lang: Lang)
       return lang === 'ja' ? '全文（ResearchGate）' : 'Full text (ResearchGate)';
     case 'slides':
       return lang === 'ja' ? '発表スライド PDF' : 'Slides PDF';
+    case 'poster':
+      return lang === 'ja' ? 'ポスター PDF' : 'Poster PDF';
     default:
       return 'PDF';
   }

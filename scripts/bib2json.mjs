@@ -29,7 +29,7 @@ const pubtypeOrder = { article: 0, conference: 1, other: 2, book: 3 };
 
 // Allowed values of the optional `pdftype` / `pdf2type` fields (see
 // pdfQualifiers below).
-const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate', 'slides'];
+const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate', 'slides', 'poster'];
 
 // Fine-grained bib topic slugs → coarse display categories (10 buckets).
 // Every coarse key here MUST have a `pub.topic.<key>` entry in src/i18n/{ja,en}.json,
@@ -353,6 +353,7 @@ function toItem(e) {
 //                that print no abstract of their own; `pdfpage` as above
 //   researchgate a ResearchGate full-text page rather than a PDF file
 //   slides       the slides shown at the talk
+//   poster       the poster shown at a poster session
 // An entry may carry a second link in `pdf2` with its own `pdf2type` and
 // `pdf2page` (same values and rules as above); it renders right after the
 // first, e.g. the slides in `pdf` and the conference program page in `pdf2`.
