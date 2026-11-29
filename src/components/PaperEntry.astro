@@ -69,25 +69,31 @@ const venue = displayVenue(paper, lang);
 const showJpBadge = lang === 'en' && paper.language === 'ja';
 // Full-text link. For a whole conference abstract book `pdfPage` becomes a
 // #page= fragment, so the viewer opens at this entry's own abstract.
-const pdfHref =
-  paper.pdf && paper.pdfPage ? `${paper.pdf}#page=${paper.pdfPage}` : paper.pdf;
+function pdfLinkHref(url: string | null, page: number | null): string | null {
+  return url && page ? `${url}#page=${page}` : url;
+}
+const pdfHref = pdfLinkHref(paper.pdf, paper.pdfPage);
+// Optional second link (`pdf2`), rendered right after the first.
+const pdf2Href = pdfLinkHref(paper.pdf2, paper.pdf2Page);
 
 // The label says what the link opens whenever that is not simply the
 // published PDF of the entry itself (see `pdftype` in scripts/bib2json.mjs).
-function pdfLabel(paper: Paper, lang: Lang): string {
-  switch (paper.pdfType) {
+function pdfLabel(pdfType: Paper['pdfType'], pdfPage: number | null, lang: Lang): string {
+  switch (pdfType) {
     case 'aam':
       return lang === 'ja' ? 'PDF（受理稿）' : 'PDF (accepted manuscript)';
     case 'abstracts':
       return lang === 'ja'
-        ? `発表論文集 PDF（p. ${paper.pdfPage}）`
-        : `Abstracts PDF (p. ${paper.pdfPage})`;
+        ? `発表論文集 PDF（p. ${pdfPage}）`
+        : `Abstracts PDF (p. ${pdfPage})`;
     case 'program':
       return lang === 'ja'
-        ? `大会プログラム PDF（p. ${paper.pdfPage}）`
-        : `Conference program PDF (p. ${paper.pdfPage})`;
+        ? `大会プログラム PDF（p. ${pdfPage}）`
+        : `Conference program PDF (p. ${pdfPage})`;
     case 'researchgate':
       return lang === 'ja' ? '全文（ResearchGate）' : 'Full text (ResearchGate)';
+    case 'slides':
+      return lang === 'ja' ? '発表スライド PDF' : 'Slides PDF';
     default:
       return 'PDF';
   }
@@ -175,8 +181,15 @@ const dateLabel = dateParts.join('-');
     )}
     {pdfHref && (
       <span>
-        <a href={pdfHref} rel="noopener external" target="_blank">{pdfLabel(paper, lang)}</a>
+        <a href={pdfHref} rel="noopener external" target="_blank">{pdfLabel(paper.pdfType, paper.pdfPage, lang)}</a>
       </span>
+    )}{pdf2Href && (
+      // Second link. It sits flush against the expression above so that an
+      // entry without `pdf2` gains no whitespace node; the space before the
+      // span is supplied here instead.
+      <>{' '}<span>
+        <a href={pdf2Href} rel="noopener external" target="_blank">{pdfLabel(paper.pdf2Type, paper.pdf2Page, lang)}</a>
+      </span></>
     )}
     {paper.note && <span>({paper.note})</span>}
     {paper.pubtype === 'conference' && <span>{dateLabel}</span>}

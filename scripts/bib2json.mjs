@@ -27,8 +27,9 @@ const outPath = path.resolve(projectRoot, 'src/data/papers.json');
 
 const pubtypeOrder = { article: 0, conference: 1, other: 2, book: 3 };
 
-// Allowed values of the optional `pdftype` field (see pdfQualifiers below).
-const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate'];
+// Allowed values of the optional `pdftype` / `pdf2type` fields (see
+// pdfQualifiers below).
+const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate', 'slides'];
 
 // Fine-grained bib topic slugs → coarse display categories (10 buckets).
 // Every coarse key here MUST have a `pub.topic.<key>` entry in src/i18n/{ja,en}.json,
@@ -299,7 +300,11 @@ function toItem(e) {
     .map((t) => t.trim())
     .filter(Boolean);
   const topics = coarseTopics(fineTopics);
-  const { pdfType, pdfPage } = pdfQualifiers(f, e.key);
+  const { pdfType, pdfPage } = pdfQualifiers(f, e.key, '');
+  const { pdfType: pdf2Type, pdfPage: pdf2Page } = pdfQualifiers(f, e.key, '2');
+  if (f.pdf2 && !f.pdf) {
+    throw new Error(`bib2json: ${e.key}: pdf2 given without pdf`);
+  }
 
   return {
     id: e.key,
@@ -327,6 +332,9 @@ function toItem(e) {
     pdf: f.pdf ?? null,
     pdfType,
     pdfPage,
+    pdf2: f.pdf2 ?? null,
+    pdf2Type,
+    pdf2Page,
     note: f.note ? decodeLatex(f.note) : null,
     publisher: f.publisher ? decodeLatex(f.publisher) : null,
     topics,
@@ -344,22 +352,30 @@ function toItem(e) {
 //   program      a whole conference program, for slots such as flash talks
 //                that print no abstract of their own; `pdfpage` as above
 //   researchgate a ResearchGate full-text page rather than a PDF file
+//   slides       the slides shown at the talk
+// An entry may carry a second link in `pdf2` with its own `pdf2type` and
+// `pdf2page` (same values and rules as above); it renders right after the
+// first, e.g. the slides in `pdf` and the conference program page in `pdf2`.
+// `pdf2` needs `pdf`.
 // A bad combination fails the build instead of rendering a wrong label.
-function pdfQualifiers(f, key) {
-  const pdfType = f.pdftype ? f.pdftype.toLowerCase() : null;
-  const pdfPage = f.pdfpage ? Number.parseInt(f.pdfpage, 10) : null;
-  if ((pdfType || f.pdfpage) && !f.pdf) {
-    throw new Error(`bib2json: ${key}: pdftype/pdfpage given without pdf`);
+function pdfQualifiers(f, key, n) {
+  const urlField = `pdf${n}`;
+  const typeField = `pdf${n}type`;
+  const pageField = `pdf${n}page`;
+  const pdfType = f[typeField] ? f[typeField].toLowerCase() : null;
+  const pdfPage = f[pageField] ? Number.parseInt(f[pageField], 10) : null;
+  if ((pdfType || f[pageField]) && !f[urlField]) {
+    throw new Error(`bib2json: ${key}: ${typeField}/${pageField} given without ${urlField}`);
   }
   if (pdfType && !PDF_TYPES.includes(pdfType)) {
-    throw new Error(`bib2json: ${key}: unknown pdftype "${pdfType}"`);
+    throw new Error(`bib2json: ${key}: unknown ${typeField} "${pdfType}"`);
   }
-  if (f.pdfpage && !(pdfPage >= 1 && String(pdfPage) === f.pdfpage)) {
-    throw new Error(`bib2json: ${key}: pdfpage must be a positive integer`);
+  if (f[pageField] && !(pdfPage >= 1 && String(pdfPage) === f[pageField])) {
+    throw new Error(`bib2json: ${key}: ${pageField} must be a positive integer`);
   }
   const paged = pdfType === 'abstracts' || pdfType === 'program';
   if (paged !== (pdfPage !== null)) {
-    throw new Error(`bib2json: ${key}: pdfpage goes with pdftype = {abstracts} or {program} and nothing else`);
+    throw new Error(`bib2json: ${key}: ${pageField} goes with ${typeField} = {abstracts} or {program} and nothing else`);
   }
   return { pdfType, pdfPage };
 }
