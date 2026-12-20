@@ -87,6 +87,9 @@ function pdfLabel(pdfType: Paper['pdfType'], pdfPage: number | null, lang: Lang)
         ? `発表論文集 PDF（p. ${pdfPage}）`
         : `Abstracts PDF (p. ${pdfPage})`;
     case 'program':
+      // A program that is a web page has no page (see pdfQualifiers in
+      // scripts/bib2json.mjs), so the label says neither PDF nor a page.
+      if (pdfPage === null) return lang === 'ja' ? '大会プログラム' : 'Conference program';
       return lang === 'ja'
         ? `大会プログラム PDF（p. ${pdfPage}）`
         : `Conference program PDF (p. ${pdfPage})`;

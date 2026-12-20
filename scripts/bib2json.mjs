@@ -350,7 +350,9 @@ function toItem(e) {
 //                that PDF file, not the printed folio) is then required and
 //                becomes a #page= fragment so the viewer opens at the abstract
 //   program      a whole conference program, for slots such as flash talks
-//                that print no abstract of their own; `pdfpage` as above
+//                that print no abstract of their own; `pdfpage` as above.
+//                One exception: a program that is a web page, not a PDF
+//                (the URL path does not end in .pdf), may leave out the page.
 //   researchgate a ResearchGate full-text page rather than a PDF file
 //   slides       the slides shown at the talk
 //   poster       the poster shown at a poster session
@@ -375,10 +377,19 @@ function pdfQualifiers(f, key, n) {
     throw new Error(`bib2json: ${key}: ${pageField} must be a positive integer`);
   }
   const paged = pdfType === 'abstracts' || pdfType === 'program';
-  if (paged !== (pdfPage !== null)) {
+  // A program that is a web page (not a PDF) has no page to point at.
+  const webPageProgram = pdfType === 'program' && !isPdfUrl(f[urlField]);
+  if (paged !== (pdfPage !== null) && !(webPageProgram && pdfPage === null)) {
     throw new Error(`bib2json: ${key}: ${pageField} goes with ${typeField} = {abstracts} or {program} and nothing else`);
   }
   return { pdfType, pdfPage };
+}
+
+// True when the path of the URL ends in `.pdf` (in any case). The query and
+// the fragment are not part of the path.
+function isPdfUrl(url) {
+  const pathPart = String(url ?? '').split(/[?#]/, 1)[0];
+  return /\.pdf$/i.test(pathPart);
 }
 
 function sortDesc(a, b) {
