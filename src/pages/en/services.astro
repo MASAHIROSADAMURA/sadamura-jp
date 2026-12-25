@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
 
 // en 版のサービス一覧。価格・注記は ja / zh 版と同じ 4 サービスを指す。
 // title はサイト慣例の brand サフィックス付き。
@@ -141,6 +142,12 @@ const servicesLd = serviceDefs.map((s) => ({
 }));
 ---
 
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
 <BaseLayout title={title} description={description} keywords={keywords}>
   <h1>Research &amp; Academic Services</h1>
 
@@ -149,7 +156,7 @@ const servicesLd = serviceDefs.map((s) => ({
   </p>
 
   <p>
-    I am a researcher in law and psychology with 22 peer-reviewed publications, and a J.D. (University of Tokyo). I have passed the Japanese bar examination but am not a licensed attorney; in Japan, passing the examination does not by itself qualify a person to practice law. Nothing here is legal advice on individual matters. I also do not handle tax advice or individual tax determinations, which in Japan are reserved to licensed tax accountants (<span lang="ja">税理士</span>).
+    I am a researcher in law and psychology with 23 peer-reviewed publications, and a J.D. (University of Tokyo). I have passed the Japanese bar examination but am not a licensed attorney; in Japan, passing the examination does not by itself qualify a person to practice law. Nothing here is legal advice on individual matters. I also do not handle tax advice or individual tax determinations, which in Japan are reserved to licensed tax accountants (<span lang="ja">税理士</span>).
   </p>
 
   <h2>1. Coaching for the Bar Exam, Preliminary Exam, and Law School</h2>
@@ -174,7 +181,7 @@ const servicesLd = serviceDefs.map((s) => ({
     <li>Student editor, University of Tokyo Law Review</li>
     <li>Anderson Mōri &amp; Tomotsune Scholarship, The University of Tokyo School of Law</li>
     <li>Best Legal Researcher Award (Westlaw Japan)</li>
-    <li>22 peer-reviewed publications as a researcher in law and psychology; reading judgments and putting their logic into words is my daily work</li>
+    <li>23 peer-reviewed publications as a researcher in law and psychology; reading judgments and putting their logic into words is my daily work</li>
   </ul>
   <h3>How I coach</h3>
   <ul>
@@ -323,3 +330,4 @@ const servicesLd = serviceDefs.map((s) => ({
     ))
   }
 </BaseLayout>
+)}

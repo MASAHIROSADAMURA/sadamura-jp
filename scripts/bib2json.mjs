@@ -2,8 +2,7 @@
 /**
  * bib2json.mjs — Convert papers.bib into src/data/papers.json.
  *
- * Reads:  data/papers.bib (in-repo build canonical; mirrored from
- *         04_コンテンツ原稿/_共通/papers.bib)
+ * Reads:  data/papers.bib (in-repo build canonical)
  * Writes: src/data/papers.json (consumed by Astro Content Layer)
  *
  * The parser handles the BibTeX subset we actually emit in papers.bib:
@@ -27,8 +26,9 @@ const outPath = path.resolve(projectRoot, 'src/data/papers.json');
 
 const pubtypeOrder = { article: 0, conference: 1, other: 2, book: 3 };
 
-// Allowed values of the optional `pdftype` field (see pdfQualifiers below).
-const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate'];
+// Allowed values of the optional `pdftype` / `pdf2type` fields (see
+// pdfQualifiers below).
+const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate', 'slides', 'poster'];
 
 // Fine-grained bib topic slugs → coarse display categories (10 buckets).
 // Every coarse key here MUST have a `pub.topic.<key>` entry in src/i18n/{ja,en}.json,
@@ -299,7 +299,11 @@ function toItem(e) {
     .map((t) => t.trim())
     .filter(Boolean);
   const topics = coarseTopics(fineTopics);
-  const { pdfType, pdfPage } = pdfQualifiers(f, e.key);
+  const { pdfType, pdfPage } = pdfQualifiers(f, e.key, '');
+  const { pdfType: pdf2Type, pdfPage: pdf2Page } = pdfQualifiers(f, e.key, '2');
+  if (f.pdf2 && !f.pdf) {
+    throw new Error(`bib2json: ${e.key}: pdf2 given without pdf`);
+  }
 
   return {
     id: e.key,
@@ -327,6 +331,9 @@ function toItem(e) {
     pdf: f.pdf ?? null,
     pdfType,
     pdfPage,
+    pdf2: f.pdf2 ?? null,
+    pdf2Type,
+    pdf2Page,
     note: f.note ? decodeLatex(f.note) : null,
     publisher: f.publisher ? decodeLatex(f.publisher) : null,
     topics,
@@ -342,26 +349,46 @@ function toItem(e) {
 //                that PDF file, not the printed folio) is then required and
 //                becomes a #page= fragment so the viewer opens at the abstract
 //   program      a whole conference program, for slots such as flash talks
-//                that print no abstract of their own; `pdfpage` as above
+//                that print no abstract of their own; `pdfpage` as above.
+//                One exception: a program that is a web page, not a PDF
+//                (the URL path does not end in .pdf), may leave out the page.
 //   researchgate a ResearchGate full-text page rather than a PDF file
+//   slides       the slides shown at the talk
+//   poster       the poster shown at a poster session
+// An entry may carry a second link in `pdf2` with its own `pdf2type` and
+// `pdf2page` (same values and rules as above); it renders right after the
+// first, e.g. the slides in `pdf` and the conference program page in `pdf2`.
+// `pdf2` needs `pdf`.
 // A bad combination fails the build instead of rendering a wrong label.
-function pdfQualifiers(f, key) {
-  const pdfType = f.pdftype ? f.pdftype.toLowerCase() : null;
-  const pdfPage = f.pdfpage ? Number.parseInt(f.pdfpage, 10) : null;
-  if ((pdfType || f.pdfpage) && !f.pdf) {
-    throw new Error(`bib2json: ${key}: pdftype/pdfpage given without pdf`);
+function pdfQualifiers(f, key, n) {
+  const urlField = `pdf${n}`;
+  const typeField = `pdf${n}type`;
+  const pageField = `pdf${n}page`;
+  const pdfType = f[typeField] ? f[typeField].toLowerCase() : null;
+  const pdfPage = f[pageField] ? Number.parseInt(f[pageField], 10) : null;
+  if ((pdfType || f[pageField]) && !f[urlField]) {
+    throw new Error(`bib2json: ${key}: ${typeField}/${pageField} given without ${urlField}`);
   }
   if (pdfType && !PDF_TYPES.includes(pdfType)) {
-    throw new Error(`bib2json: ${key}: unknown pdftype "${pdfType}"`);
+    throw new Error(`bib2json: ${key}: unknown ${typeField} "${pdfType}"`);
   }
-  if (f.pdfpage && !(pdfPage >= 1 && String(pdfPage) === f.pdfpage)) {
-    throw new Error(`bib2json: ${key}: pdfpage must be a positive integer`);
+  if (f[pageField] && !(pdfPage >= 1 && String(pdfPage) === f[pageField])) {
+    throw new Error(`bib2json: ${key}: ${pageField} must be a positive integer`);
   }
   const paged = pdfType === 'abstracts' || pdfType === 'program';
-  if (paged !== (pdfPage !== null)) {
-    throw new Error(`bib2json: ${key}: pdfpage goes with pdftype = {abstracts} or {program} and nothing else`);
+  // A program that is a web page (not a PDF) has no page to point at.
+  const webPageProgram = pdfType === 'program' && !isPdfUrl(f[urlField]);
+  if (paged !== (pdfPage !== null) && !(webPageProgram && pdfPage === null)) {
+    throw new Error(`bib2json: ${key}: ${pageField} goes with ${typeField} = {abstracts} or {program} and nothing else`);
   }
   return { pdfType, pdfPage };
+}
+
+// True when the path of the URL ends in `.pdf` (in any case). The query and
+// the fragment are not part of the path.
+function isPdfUrl(url) {
+  const pathPart = String(url ?? '').split(/[?#]/, 1)[0];
+  return /\.pdf$/i.test(pathPart);
 }
 
 function sortDesc(a, b) {

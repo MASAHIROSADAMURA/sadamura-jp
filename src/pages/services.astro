@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
 
 // ja 版のサービス一覧。価格・注記は en / zh 版と同じ 4 サービスを指す。
 //
@@ -116,6 +117,12 @@ const servicesLd = serviceDefs.map((s) => ({
 }));
 ---
 
+{SERVICES_PAUSED ? (
+<BaseLayout title="サービス | 貞村真宏" description="ただいま準備中です。">
+  <h1>サービス</h1>
+  <p>ただいま準備中です。</p>
+</BaseLayout>
+) : (
 <BaseLayout title={title} description={description}>
   <h1>学術支援・進学指導サービス</h1>
 
@@ -146,9 +153,9 @@ const servicesLd = serviceDefs.map((s) => ({
       </ul>
     </li>
     <li>東京大学法科大学院ローレビュー 学生編集委員</li>
-    <li>アンダーソン毛利友常法律事務所奨学金（東京大学法科大学院）</li>
+    <li>アンダーソン・毛利・友常奨学金（東京大学法科大学院）</li>
     <li>ベスト・リーガル・リサーチャー賞（ウエストロー・ジャパン）</li>
-    <li>法と心理学の研究者として査読付き論文22本。判決文を読み、論理の筋を言葉にする仕事を続けています</li>
+    <li>法と心理学の研究者として査読付き論文23本。判決文を読み、論理の筋を言葉にする仕事を続けています</li>
   </ul>
   <h3>指導の特徴</h3>
   <ul>
@@ -302,3 +309,4 @@ const servicesLd = serviceDefs.map((s) => ({
     ))
   }
 </BaseLayout>
+)}
