@@ -5,7 +5,7 @@
 .DESCRIPTION
   事前条件 (どれもユーザー手動):
     1. `gh auth login` 済（GitHub アカウントで認証済）
-    2. 03_実装/ で `git init` 済 + 初回 commit 済（このセッションで完了済）
+    2. リポジトリの直下で `git init` 済 + 初回 commit 済（このセッションで完了済）
 
   本スクリプトが行うこと:
     - gh CLI 認証状況の確認
@@ -45,7 +45,7 @@ function Fail($msg) { Write-Host "FAIL: $msg" -ForegroundColor Red; exit 1 }
 
 # --- 0. Working directory must contain a git repo with at least one commit
 Step '1/6  precondition checks'
-if (-not (Test-Path .git)) { Fail "Run this from 60_Website/03_実装 (no .git directory found)." }
+if (-not (Test-Path .git)) { Fail "Run this from the repository root (no .git directory found)." }
 $commitCount = (git rev-list --count HEAD 2>$null)
 if (-not $commitCount -or [int]$commitCount -lt 1) { Fail 'No commits yet. Run git commit before pushing.' }
 Write-Host "    ok: $commitCount commits on $(git branch --show-current)"

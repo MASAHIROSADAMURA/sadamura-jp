@@ -2,8 +2,7 @@
 /**
  * bib2json.mjs — Convert papers.bib into src/data/papers.json.
  *
- * Reads:  data/papers.bib (in-repo build canonical; mirrored from
- *         04_コンテンツ原稿/_共通/papers.bib)
+ * Reads:  data/papers.bib (in-repo build canonical)
  * Writes: src/data/papers.json (consumed by Astro Content Layer)
  *
  * The parser handles the BibTeX subset we actually emit in papers.bib:

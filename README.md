@@ -25,13 +25,13 @@ Node 22 LTS or newer（`package.json` の `engines.node` は `>=22`、CI も Nod
 ## Folder layout
 
 ```
-03_実装/
+sadamura-jp/
 ├── astro.config.mjs          ← Astro 5.x, i18n (ja default, /en prefix), sitemap (404 除外)
 ├── package.json              ← scripts: dev / build / preview / bib / check / preflight
 ├── tsconfig.json             ← strict + path aliases (@components, @layouts, ...)
 ├── .github/workflows/deploy.yml ← GitHub Pages 自動デプロイ (Node 22)
 ├── data/
-│   └── papers.bib            ← BibTeX ビルド正本（38 entries）※04 はミラー
+│   └── papers.bib            ← BibTeX ビルド正本（38 entries）
 ├── public/
 │   ├── CNAME                 ← sadamura.jp (custom domain)
 │   ├── favicon.svg / favicon.ico       ← MS モノグラム（svg + 16/32/48 ico）
@@ -85,10 +85,10 @@ Node 22 LTS or newer（`package.json` の `engines.node` は `>=22`、CI も Nod
 researchmap (source of truth)
     │
     ▼ manual export
-03_実装/data/papers.bib                          ← BibTeX ビルド正本, 38 entries
-    │                                              (04_コンテンツ原稿/_共通/papers.bib は同期ミラー)
+data/papers.bib                                  ← BibTeX ビルド正本, 38 entries
+    │
     ▼ npm run bib  (scripts/bib2json.mjs)
-03_実装/src/data/papers.json                     ← Astro Content Layer fixture（生成物・.gitignored）
+src/data/papers.json                             ← Astro Content Layer fixture（生成物・.gitignored）
     │
     ▼ getCollection('papers')  (src/content/config.ts)
 publications.astro / en/publications.astro       ← rendered 3-axis filter list
