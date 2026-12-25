@@ -58,10 +58,15 @@ function displayTitle(paper: Paper, lang: Lang): string {
 }
 
 function displayVenue(paper: Paper, lang: Lang): string {
-  if (lang === 'en' && paper.language === 'ja' && paper.venueEn) {
-    return paper.venueEn;
+  if (lang === 'en' && paper.venueEn) {
+    // An English article in a Japanese journal shows both names of the journal.
+    return paper.language === 'ja' ? paper.venueEn : `${paper.venueEn} (${paper.venue})`;
   }
   return paper.venue;
+}
+
+function displayNote(note: string, lang: Lang): string {
+  return lang === 'en' && note === '印刷中' ? 'in press' : note;
 }
 
 const title = displayTitle(paper, lang);
@@ -196,7 +201,7 @@ const dateLabel = dateParts.join('-');
         <a href={pdf2Href} rel="noopener external" target="_blank">{pdfLabel(paper.pdf2Type, paper.pdf2Page, lang)}</a>
       </span></>
     )}
-    {paper.note && <span>({paper.note})</span>}
+    {paper.note && <span>({displayNote(paper.note, lang)})</span>}
     {paper.pubtype === 'conference' && <span>{dateLabel}</span>}
     {showJpBadge && <span class="pub-entry__lang-badge" aria-label="In Japanese">JP</span>}
   </div>
