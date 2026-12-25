@@ -25,7 +25,6 @@ const exec = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 // papers.bib build source lives inside the repo (data/) so CI can read it.
-// 04_コンテンツ原稿/_共通/papers.bib is a downstream mirror, not the build input.
 const bibPath = path.resolve(root, 'data/papers.bib');
 const jsonPath = path.resolve(root, 'src/data/papers.json');
 
