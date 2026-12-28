@@ -48,9 +48,9 @@ export async function GET(context: APIContext) {
           : p.venue
         : '';
       const descParts = [p.titleEn, venuePart].filter(Boolean);
-      // Unique, stable guid per item. Items without a DOI previously all
-      // shared guid=…/publications, so readers folded them into one entry and
-      // never surfaced new work. DOI when present, else a per-citekey anchor.
+      // Unique, stable guid per item. Feed readers fold items that share a guid
+      // into one entry, so a shared guid would hide new work. DOI when present,
+      // else a per-citekey anchor.
       // The guid keeps its form so readers do not list old items again; the
       // link points at the URL the page is served from (with the slash).
       const guid = p.doi ? `https://doi.org/${p.doi}` : `https://sadamura.jp/publications#${p.key}`;

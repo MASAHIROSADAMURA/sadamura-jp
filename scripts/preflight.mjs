@@ -8,11 +8,11 @@
  *   - astro check passes
  *   - astro build succeeds (writes ./dist)
  *
- * Run via: npm run preflight  (add the script in package.json if you like)
+ * Run via: npm run preflight
  *          OR: node scripts/preflight.mjs
  *
- * Exits non-zero on the first failure so it can also gate `git push`
- * via a Husky `pre-push` hook.
+ * Runs every step, then exits non-zero if any of them failed, so it can
+ * also gate `git push` via a Husky `pre-push` hook.
  */
 
 import { readFile, stat } from 'node:fs/promises';

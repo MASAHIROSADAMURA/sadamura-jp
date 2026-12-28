@@ -1,13 +1,12 @@
 ---
 // 中文記事ハブ。カードの見出し・説明は各記事のメタデータ（headline /
 // description）をそのまま参照するだけで、ここで文言を作らない。
-// 記事の追加は src/data/zh-guide.ts と src/i18n/index.ts の routeLocales に
-// 1 行ずつ足す（このページと ItemList は自動で追随する）。
+// 記事を足す時は、このフォルダに記事の頁を作り、src/data/zh-guide.ts と
+// src/i18n/index.ts の routeLocales にも足す（一覧と ItemList は自動で追随する）。
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { guideArticles } from '@data/zh-guide';
 
-// 語彙は記事側と揃える（日本語由来の言い回しを持ち込まない）。ハブから
-// /zh/services への導線を 1 本持つ。
+// ハブから /zh/services への導線を 1 本持つ。
 const title = '留学指南 | 贞村真宏';
 const description =
   '日本读研与低龄留学的实务指南：三条升学路线与时间线、研究计划书的写法、AI引用的核实方法、寄宿制初中的制度与费用，以及“保录取”的法律与判例。全部依据公开可查的法条原文、监管部门公告与官方资料整理，不作任何“保录”承诺。';

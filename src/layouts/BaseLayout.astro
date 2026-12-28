@@ -24,8 +24,8 @@ const { title, description, image, canonicalPath, lastUpdated, keywords, breadcr
   Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-// Anchor "today" to Asia/Tokyo (JST). UTC-derived dates flip a day too
-// early when the build runs late-evening JST.
+// Anchor "today" to Asia/Tokyo (JST): between 00:00 and 09:00 JST the UTC
+// date is still the previous day.
 const today = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Tokyo',
   year: 'numeric',
@@ -45,11 +45,9 @@ const updated = lastUpdated ?? today;
     <!-- Web font: BIZ UDPGothic 400/700 — fallback when UD デジタル教科書体 is
          absent on the client. Body prefers the textbook face; headings/nav/tables
          are gothic. Only font loaded (display=swap, preconnected).
-         2026-08-01: 中国大陸からは fonts.googleapis.com に到達できず、
-         render-blocking な <link rel="stylesheet"> だと TCP タイムアウトまで
-         白画面になるため、非ブロッキング読み込み（media="print" → onload で
-         all に切替）に変更。フォントが取れなくても本文はフォールバック
-         フォントで即時表示される。 -->
+         中国大陸からは fonts.googleapis.com に到達できないことがあるため、
+         非ブロッキングで読み込む（media="print" → onload で all に切替）。
+         フォントが取れなくても本文はフォールバックフォントで即時表示される。 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -81,10 +79,8 @@ const updated = lastUpdated ?? today;
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#1a1a1a" />
     {
-      /* The feed is Japanese-only (`<language>ja</language>`, JA publication
-         titles), so it is advertised from JA pages only. Announcing it from the
-         EN/ZH heads under a translated title promised content the feed does not
-         carry (2026-08-01 ruling). */
+      /* The feed is tagged `<language>ja</language>`, so it is advertised from
+         JA pages only. */
       lang === 'ja' && (
         <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href="/rss.xml" />
       )

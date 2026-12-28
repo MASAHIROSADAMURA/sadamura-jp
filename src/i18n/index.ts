@@ -7,7 +7,8 @@ export const defaultLang: Lang = 'ja';
 export const supportedLangs: readonly Lang[] = ['ja', 'en', 'zh'] as const;
 
 /**
- * BCP 47 tags used for `<html lang>`, `hreflang`, and the sitemap i18n map.
+ * BCP 47 tags used for `<html lang>` and `hreflang`. The sitemap has its own
+ * map in astro.config.mjs.
  * `zh` is Simplified Chinese for mainland readers, hence `zh-CN`.
  */
 export const langTag: Record<Lang, string> = {
@@ -38,15 +39,15 @@ export const routeLocales: Record<string, readonly Lang[]> = {
   '/resources': ['ja', 'en'],
   '/contact': ['ja', 'en', 'zh'],
   '/about': ['ja', 'en'],
-  // EN 版は 2026-07-31 に追加。ja / en / zh の 3 言語で相互 hreflang を張る。
+  // ja / en / zh の 3 言語で相互 hreflang を張る。
   '/services': ['ja', 'en', 'zh'],
   '/legal': ['ja'],
-  // 中文の個人情報告知（2026-08-04）。ja / en 版は無く、日本語の /legal・/about が
+  // 中文の個人情報告知。ja / en 版は無く、日本語の /legal・/about が
   // 対応する内容を持つため、zh 単独ルートとして登録する。
   '/privacy': ['zh'],
   '/lab/r8-tanto': ['ja', 'en'],
-  // 中文記事ハブ（2026-07-31）。ja / en 版は無いので zh 単独ルートとして登録し、
-  // hreflang も言語切替も存在しない言語へのリンクを出さない。
+  // 中文記事ハブ。ja / en 版は無いので zh 単独ルートとして登録する。
+  // head の alternate は zh-CN だけを出し、言語切替は ja / en のトップへ送る。
   '/guide': ['zh'],
   '/guide/japan-graduate-admissions-routes': ['zh'],
   '/guide/research-proposal-guide': ['zh'],

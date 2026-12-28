@@ -1,12 +1,10 @@
 # sadamura.jp — Personal Academic Website
 
 Astro implementation of Masahiro Sadamura's personal research website.
-Designed to honor [Tomoya Mukai's site](https://mukait.fool.jp/) (4 pillars +
-top, black/white typography) while quietly strengthening responsive layout,
-SEO, accessibility, i18n (ja / en / zh-CN), and CI.
+The design and information architecture take their cue from
+[Tomoya Mukai's site](https://mukait.fool.jp/).
 
 - **Build source (papers)**: `data/papers.bib` がビルド正本（`npm run bib` で `src/data/papers.json` を生成）。
-- 設計資料・原稿・運用メモは公開リポジトリの外で管理している。
 
 ## Quick start
 
@@ -26,41 +24,39 @@ Node 22 LTS or newer（`package.json` の `engines.node` は `>=22`、CI も Nod
 
 ```
 sadamura-jp/
-├── astro.config.mjs          ← Astro 5.x, i18n (ja default, /en prefix), sitemap (404 除外)
+├── astro.config.mjs          ← Astro 5.x, i18n (ja default, /en and /zh prefixes), sitemap (404 除外)
 ├── package.json              ← scripts: dev / build / preview / bib / check / preflight
 ├── tsconfig.json             ← strict + path aliases (@components, @layouts, ...)
 ├── .github/workflows/deploy.yml ← GitHub Pages 自動デプロイ (Node 22)
 ├── data/
-│   └── papers.bib            ← BibTeX ビルド正本（38 entries）
+│   └── papers.bib            ← BibTeX ビルド正本
 ├── public/
 │   ├── CNAME                 ← sadamura.jp (custom domain)
 │   ├── favicon.svg / favicon.ico       ← MS モノグラム（svg + 16/32/48 ico）
 │   ├── apple-touch-icon.svg / .png     ← 180×180
 │   ├── og.svg / og.png                 ← 1200×630 OGP 画像
 │   ├── manifest.webmanifest            ← PWA マニフェスト
-│   ├── robots.txt            ← opt out of AI training crawlers
-│   └── files/                ← 添付 PDF 等（受賞ページ資料）
+│   ├── robots.txt            ← 検索は許可。名を挙げた AI のロボット 7 種は、サービス・法定の表示・/zh/（profile を除く）だけ許可
+│   └── files/                ← 公開 PDF（スライド・ポスター・大会プログラム・受賞資料）
 ├── scripts/
 │   ├── bib2json.mjs          ← data/papers.bib → src/data/papers.json
-│   ├── preflight.mjs         ← push 前ローカル検証（bib / check / build）
-│   ├── setup_github.ps1      ← gh でリポジトリ作成 + Pages 設定（半自動）
-│   ├── setup_uptimerobot.ps1 ← 死活監視モニタ登録（半自動）
-│   └── check_dns.ps1         ← 公開前 DNS 伝播チェック
+│   ├── gen_r8_matching.mjs   ← 検証ラボの照合表（src/data/r8_matching.json）を作る
+│   └── preflight.mjs         ← push 前ローカル検証（bib / check / build）
 └── src/
     ├── content/config.ts     ← `papers` collection (file loader, zod schema)
     ├── data/papers.json      ← generated; .gitignored
-    ├── i18n/                 ← ja.json / en.json / index.ts
-    ├── styles/global.css     ← 独自デザイン（藍アクセント + UDフォント）+ ダーク + a11y
+    ├── i18n/                 ← ja.json / en.json / zh.json / index.ts
+    ├── styles/global.css     ← 藍アクセント + UD フォント + ダーク + a11y
     ├── layouts/BaseLayout.astro
     ├── components/
     │   ├── Header.astro      ← brand + Nav + LangSwitch
-    │   ├── Nav.astro         ← 4 柱 (profile / publications / resources / contact)
-    │   ├── LangSwitch.astro  ← JA ⇄ EN
+    │   ├── Nav.astro         ← 言語ごとのメニュー
+    │   ├── LangSwitch.astro  ← JA / EN / ZH
     │   ├── Footer.astro      ← CC BY-NC-SA + RSS + about
     │   ├── SEO.astro         ← OGP / Twitter / JSON-LD (Person / WebSite / Breadcrumb)
     │   └── PaperEntry.astro  ← 1 引用エントリ（フィルタ用 data-attr 込）
     ├── data/zh-guide.ts      ← /zh/guide 記事メタの正本（title/headline/description/keywords）
-    └── pages/                ← 全 29 ページ（JA / EN / ZH-CN）
+    └── pages/                ← 各ページ（JA / EN / ZH-CN）
         ├── index.astro       ← 日本語デフォルト
         ├── profile.astro
         ├── publications.astro    ← 3 軸フィルタ（type/year/topic）
@@ -69,15 +65,15 @@ sadamura-jp/
         ├── about.astro
         ├── services.astro    ← 有償サービス（Service JSON-LD 付き）
         ├── legal.astro       ← 特定商取引法に基づく表記・プライバシーポリシー（JA のみ）
-        ├── lab/r8-tanto.astro
+        ├── lab/              ← 検証ラボ（r8-tanto / r8-tanto-kekka）
         ├── 404.astro
         ├── rss.xml.ts        ← RSS フィード（JA のみ）
         ├── en/               ← 英語版（index / profile / publications / resources / contact / about / services / lab / 404）
-        └── zh/               ← 簡体字版（index / profile / services / contact + guide ハブ + 記事 5 本）
+        └── zh/               ← 簡体字版（index / profile / services / contact / privacy + guide ハブ + 記事）
 ```
 
 > `/legal` は JA のみ。EN / ZH のフッタからも同ページへリンクし、ZH の `/zh/services`
-> には取引条件の要点を中国語で併記している（2026-08-01 裁定）。
+> には取引条件の要点を中国語で併記している。
 
 ## How content flows
 
@@ -85,37 +81,34 @@ sadamura-jp/
 researchmap (source of truth)
     │
     ▼ manual export
-data/papers.bib                                  ← BibTeX ビルド正本, 38 entries
+data/papers.bib                                  ← BibTeX ビルド正本
     │
     ▼ npm run bib  (scripts/bib2json.mjs)
 src/data/papers.json                             ← Astro Content Layer fixture（生成物・.gitignored）
     │
-    ▼ getCollection('papers')  (src/content/config.ts)
+    ▼ getCollection('papers')  (schema: src/content/config.ts)
 publications.astro / en/publications.astro       ← rendered 3-axis filter list
 ```
 
-業績を増やしたいときは `data/papers.bib` に entry を 1 つ足して `git commit && push`
-するだけで、GitHub Actions が `bib → json → build → Pages` を回します。
+業績を増やしたいときは `data/papers.bib` に entry を 1 つ足し、commit して `main` に push します。
+GitHub Actions が `bib → json → build → Pages` を回します。
 
-## Design rules (2026-07-23 独自アイデンティティへ移行)
+## Design rules
 
-当初は向井 HP（黒白 2 色・ヒラギノ優先・黒地白文字 h2）を踏襲していたが、**2026-07-23
-に独自デザインへ移行**した。移行後の規律は以下。
+- **Pages**: 4 柱 (profile / publications / resources / contact) + top を核に、about・404・services・legal・lab を加えた構成（中国語版は top / profile / services / contact / guide / privacy）。JA / EN / ZH-CN の 3 言語。むやみに増設しない
+- **Colors**: 白黒基調 + **アクセント 1 色＝藍 `#165e83`**（light。dark は `#7fb3d3`）。藍はリンク・見出しアクセント（h1 縦棒 / h2 下線）・現在地/選択状態・focus リング・検証ラボのチップなど。多色化はしない
+- **Fonts**: 本文＝**UD デジタル教科書体**優先（無ければ **BIZ UDPGothic** に自動フォールバック）。見出し・ナビ・表＝**BIZ UDPGothic** のゴシック固定。Web フォントは **BIZ UDPGothic 400/700 のみ Google Fonts から読込**（`display=swap` + preconnect）。中国語の頁は、端末に在る簡体字のフォントを先頭に置く
+- **Headings**: h1 左寄せ + 藍の左縦棒 / h2 藍の下線 / h3 太字のみ
+- **Links / focus**: リンク＝藍・hover で下線強調・visited も藍系 / focus-visible＝藍のリング
+- **No**: パララックス・カルーセル・大型顔写真・ロゴ・派手なアニメーション（画像は最小）
 
-- **Pages**: 4 柱 (profile / publications / resources / contact) + top を核に、about・404・services・legal・lab を加えた構成。JA / EN / ZH-CN の 3 言語で **計 29 ページ**。むやみに増設しない方針は維持
-- **Colors**: 白黒基調 + **アクセント 1 色＝藍 `#165e83`**（light。dark は `#7fb3d3`）。藍はリンク・見出しアクセント（h1 縦棒 / h2 下線）・現在地/選択状態・focus リング・検証ラボのチップのみ。多色化はしない
-- **Fonts**: 本文＝**UD デジタル教科書体**優先（無ければ **BIZ UDPGothic** に自動フォールバック）。見出し・ナビ・表＝**BIZ UDPGothic** のゴシック固定。Web フォントは **BIZ UDPGothic 400/700 のみ Google Fonts から読込**（`display=swap` + preconnect。旧「Web フォント読込ゼロ」方針を変更）
-- **Headings**: h1 左寄せ + 藍の左縦棒（中央太下線は廃止）/ h2 藍の下線（黒地白文字は廃止）/ h3 太字のみ（左縦棒は廃止）。※ いずれも旧・向井シグネチャの廃止
-- **Links / focus**: リンク＝藍・hover で下線強調（黒反転 hover は廃止）・visited も藍系 / focus-visible＝藍のリング
-- **No**: パララックス・カルーセル・大型顔写真・ロゴ・派手なアニメーション（画像最小・4 柱構成の規律は維持）
-
-## Quietly stronger (added on top of 向井 HP)
+## Features
 
 - レスポンシブ（mobile / tablet / desktop）
 - ダークモード（`prefers-color-scheme`）
 - `prefers-reduced-motion` 対応
 - OGP + Twitter Card + JSON-LD Person schema
-- hreflang ja/en + canonical
+- hreflang ja / en / zh-CN + canonical
 - Sitemap + RSS
 - Print stylesheet
 - WCAG 2.1 AA を目標（skip link / focus-visible / keyboard nav）
@@ -125,11 +118,12 @@ publications.astro / en/publications.astro       ← rendered 3-axis filter list
 1. リポジトリを GitHub に push（`main` ブランチ）
 2. Settings → Pages → Source = "GitHub Actions"
 3. `.github/workflows/deploy.yml` が自動実行 → Pages 公開
-4. お名前.com 側で DNS:
+4. Settings → Pages → Custom domain に `sadamura.jp` を保存
+5. ドメインの管理画面で DNS:
    - `A @ → 185.199.108.153` (and 109/110/111)
    - `AAAA @ → 2606:50c0:8000::153` (and 8001 / 8002 / 8003)
    - `CNAME www → <username>.github.io`
-5. GitHub Pages の "Enforce HTTPS" を ON に
+6. GitHub Pages の "Enforce HTTPS" を ON に
 
 ## Maintenance
 
@@ -144,4 +138,5 @@ publications.astro / en/publications.astro       ← rendered 3-axis filter list
 ## License
 
 - Source code: MIT
-- Site content (text, images): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Site text and images, and the slides and posters in `public/files/`: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Third-party material quoted in them is not covered.
+- Papers, preprints, conference programs, copies of award pages, and similar files: the terms of their original sources

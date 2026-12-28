@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img"
      aria-label="sadamura.jp — Masahiro Sadamura, researcher in legal psychology">
-  <!-- Background: black, mirroring the site's 2-tone palette. -->
   <rect width="1200" height="630" fill="#1a1a1a"/>
 
-  <!-- Thin double underline echoing the in-page h1 rule. -->
+  <!-- Thin double underline. -->
   <line x1="120" y1="540" x2="1080" y2="540" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
   <line x1="120" y1="548" x2="1080" y2="548" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
 

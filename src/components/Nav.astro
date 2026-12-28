@@ -14,11 +14,6 @@ const here = normalizePath(Astro.url.pathname);
 // Nav is defined per locale because the locales do not share a page set: the
 // ZH site is a compact entry point (home / profile / services / guide /
 // contact) without the publications and resources archives.
-// NOTE: `nav.services` (JA「サービス」) is a UI label, not body copy — the copy
-// master specifies only the ZH nav labels (首页／简历／服务／指南／联系).
-// `/zh/guide` (指南) was added on 2026-07-31; JA and EN keep their page sets.
-// `/services` shipped its EN copy on 2026-07-31, so Services is now in the EN
-// nav too (JA / ZH nav order is unchanged).
 // Paths end with `/`: the pages are served from directories, and the form
 // without the slash costs a 301 on every click.
 const navItems: Record<Lang, { path: string; key: string }[]> = {
