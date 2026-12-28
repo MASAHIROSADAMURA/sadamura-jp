@@ -2,35 +2,21 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
 
-// en 版のサービス一覧。価格・注記は ja / zh 版と同じ 4 サービスを指す。
+// en 版のサービス一覧。サービスの区分と価格は ja / zh 版と同じ。
+// 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の brand サフィックス付き。
-//
-// 節構成は ja / zh と同じ並び（"AI Citation Audit" → リサーチ → 大学院指導 →
-// 寄宿校相談 → 学術支援）で、寄宿校相談は独立の見出しを持ち、卒業生／非卒業生の
-// 立場を分けて書く。§2 には ja と同じ弁護士法 72 条の留保を置く。
-//
-// Notes の管轄・準拠法条項は "exclusive jurisdiction" と書かない: 民訴法 3 条の
-// 7 第 5 項は、将来の消費者契約紛争を対象とする管轄合意の効力を、専属・付加を
-// 問わず 2 場合（契約締結時の消費者の住所地国の裁判所を定める合意／消費者による
-// 援用・提訴）に限定する。条項を成り立たせているのは「法令上認められる範囲に
-// おいて」の留保である。準拠法にも消費者の常居所地法の強行規定に関する留保を
-// 置く。同じ条項が /services・/legal にもあり、3 箇所は同文に保つ。
-//
-// §2 の商品 "AI Citation Audit" は「原文提示」型として記述する（実在・書誌一致の
-// 確認＋該当箇所の原文の提示＋所在情報まで）。業務範囲の垣根・受付状況は ja と
-// 同水準で本文に置く。
 const title = 'Research & Academic Services | Masahiro Sadamura';
 const description =
-  'Japanese bar exam coaching, and Japan research you can verify: citation audits of AI output, research memos built from primary sources at the National Diet Library, academic editing, data analysis, and one-on-one graduate admissions coaching. No outcome is guaranteed; every citation is checked against the original.';
+  'Japanese bar exam coaching (in Japanese), and Japan research you can verify: citation audits of AI output, research memos built from primary sources at the National Diet Library, academic editing, data analysis, and one-on-one graduate admissions coaching. No outcome is guaranteed; every citation is checked against the original.';
 const keywords =
   'Japan legal research,Japanese case law research,AI citation audit,academic editing Japan,Japanese to English translation,data analysis,graduate admissions Japan,research proposal coaching';
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 
-// Service × 4。ja 版 /services と同じ 4 サービス・同じ `@id` サフィックス・
+// 構造化データ。ja 版 /services と同じサービス・同じ `@id` サフィックス・
 // 同じ価格で、3 言語版が同一の提供内容を指すようにする。
-// name / description / offers の文言は本ページ本文からの逐語抜粋。ja / zh と
+// name / description / offers の文言は本ページの本文に合わせる。ja / zh と
 // 同じく学術支援（校正・翻訳・データ分析）は個別見積のため Service 化しない。
 // areaServed もページ言語で変わるものではないので ja / zh と同一。
 // 「from ¥…」表記のものは price に下限値を置き、範囲であることは offer の
@@ -46,8 +32,10 @@ type ServiceDef = {
   id: string;
   name: string;
   serviceType: string;
-  /** 本文に説明文がある項目だけ持つ（無いものは創作しない）。 */
+  /** 本文に説明文がある項目だけ持つ。 */
   description?: string;
+  /** 対応する言語が既定と違う項目だけ持つ。 */
+  availableLanguage?: string[];
   offers: { price: string; description: string }[];
 };
 
@@ -62,7 +50,7 @@ const serviceDefs: ServiceDef[] = [
       {
         price: '33000',
         description:
-          '¥33,000 per request (up to 5 citations, 3 business days); ¥5,500 per additional citation'
+          '¥33,000 per request (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day turnaround applies where every citation can be confirmed online; where any citation requires a printed source, a delivery date is quoted individually when the work is accepted'
       }
     ]
   },
@@ -90,12 +78,12 @@ const serviceDefs: ServiceDef[] = [
       {
         price: '33000',
         description:
-          'Initial strategy consultation (60 min, online): ¥33,000 — credited in full toward the first instalment if you enroll'
+          'Initial strategy consultation (60 min, online): ¥33,000 — credited in full toward the first instalment if you apply for the Research Proposal Package within six months of the consultation (once only). There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications'
       },
       {
         price: '880000',
         description:
-          'Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / 12 rounds of proposal review (additional rounds ¥11,000 each) / professor-contact etiquette / two mock interviews. The fee is payable in three monthly instalments in advance: ¥293,333 for the first two instalments and ¥293,334 for the third (¥880,000 total)'
+          'Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / 12 rounds of proposal review (additional rounds ¥11,000 each) / professor-contact etiquette / two mock interviews. The fee is payable in three monthly instalments in advance: ¥293,333 for the first two instalments and ¥293,334 for the third (¥880,000 total). Availability: only the initial strategy consultation is open at present. I will begin accepting new applications for the package once the contract documentation is complete; you are welcome to join the waiting list'
       }
     ]
   },
@@ -109,6 +97,7 @@ const serviceDefs: ServiceDef[] = [
   },
   {
     id: 'bar-exam-coaching',
+    availableLanguage: ['ja'],
     name: 'Coaching for the Bar Exam, Preliminary Exam, and Law School',
     serviceType: 'Bar exam coaching',
     description:
@@ -130,7 +119,7 @@ const servicesLd = serviceDefs.map((s) => ({
   inLanguage: 'en',
   provider,
   areaServed,
-  availableLanguage,
+  availableLanguage: s.availableLanguage ?? availableLanguage,
   offers: s.offers.map((o) => ({
     '@type': 'Offer',
     priceCurrency: 'JPY',
@@ -214,7 +203,7 @@ const servicesLd = serviceDefs.map((s) => ({
       Deliverable: a cross-check report giving, for each citation, (i) whether it exists and whether the bibliographic details match, (ii) <strong>the relevant passage quoted from the original</strong>, and (iii) where the source is held (library, call number, volume and page, URL)
     </li>
     <li>
-      Fee: <strong>¥33,000 per request</strong> (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day turnaround applies where every citation can be confirmed online; where print-only sources must be consulted, a delivery date is quoted individually when the work is accepted
+      Fee: <strong>¥33,000 per request</strong> (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day turnaround applies where every citation can be confirmed online; where any citation requires a printed source, a delivery date is quoted individually when the work is accepted
     </li>
     <li>
       Where a citation cannot be confirmed in a publicly available database, it is reported as <strong>not confirmed</strong>, together with the route by which it could be traced (holding library, subscription database, remote copying). The courts' own case-law search does not contain every decision, so a search returning nothing is never reported as proof that a decision does not exist.
@@ -248,7 +237,7 @@ const servicesLd = serviceDefs.map((s) => ({
   </p>
   <ul>
     <li>
-      Initial strategy consultation (60 min, online): <strong>¥33,000</strong> — credited in full toward the <strong>first instalment</strong> if you enroll <strong>within six months of the consultation</strong> (once only). If the package is then cancelled during the cooling-off period or terminated mid-term, the credited consultation fee enters the settlement
+      Initial strategy consultation (60 min, online): <strong>¥33,000</strong> — credited in full toward the <strong>first instalment</strong> if you apply for the Research Proposal Package <strong>within six months of the consultation</strong> (once only).<br />There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications. The same rule applies if there is such a time again during the new six months. Such a time means a time when applications for the package are not open to the public. A case where I cannot accept a particular applicant for individual reasons is not such a time.<br />Whether you applied for the package in time depends on the date (Japan time) when your email saying that you wish to apply reaches me. Joining the waiting list is not an application. An email that reaches me while I am not accepting new applications is not an application for the package. This is true even if it says that you wish to apply. Please send an application email again after I begin or resume accepting new applications. If you applied in time, the credit applies even if the quotation, the delivery of the contract documents, or your payment comes after the deadline.<br />If the package is then cancelled during the cooling-off period or terminated mid-term, the credited consultation fee enters the settlement
     </li>
     <li>
       Research Proposal Package (3 months, one-on-one): <strong>¥880,000</strong> — prior-research map / <strong>12 coaching sessions</strong> / <strong>12 rounds of proposal review</strong> (additional rounds ¥11,000 each) / professor-contact etiquette / <strong>two mock interviews</strong>
@@ -260,7 +249,7 @@ const servicesLd = serviceDefs.map((s) => ({
       (Instalment terms for the Research Proposal Package) Cash price and instalment price are both ¥880,000; no instalment fee (0% rate); payment period approx. 2 months; 3 payments.
     </li>
     <li>
-      <strong>Availability</strong>: only the initial strategy consultation is open at present. New package enrolments open once the contract documentation is complete; you are welcome to join the waiting list.
+      <strong>Availability</strong>: only the initial strategy consultation is open at present. I will begin accepting new applications for the package once the contract documentation is complete; you are welcome to join the waiting list.
     </li>
     <li>
       Continuous courses are contracted on written terms. Where the contract is a "specified continuous service" under the Specified Commercial Transactions Act, the statutory pre-contract and contract documents are issued; where it is not, an equivalent written statement of terms is issued. Visa and immigration procedures are the exclusive work of licensed professionals and are not offered here.

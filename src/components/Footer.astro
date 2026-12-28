@@ -7,10 +7,8 @@ const year = new Date().getUTCFullYear();
 const ccUrl = lang === 'ja'
   ? 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja'
   : 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-// `/legal` (特商法表記) is JA-only. EN and ZH both publish prices, so from
-// 2026-08-01 the footer links to it in every locale with a "(Japanese)" label —
-// previously only the JA footer carried it and EN readers had no route to the
-// statutory disclosures at all. `/about` exists in JA and EN only, so ZH readers
+// `/legal` (特商法表記) is JA-only; the footer links to it in every locale, and
+// the EN / ZH labels say so. `/about` exists in JA and EN only, so ZH readers
 // are sent to the JA page and the ZH label says so (「关于本站（日文）」).
 const aboutHref = lang === 'en' ? '/en/about' : '/about';
 const aboutHreflang = lang === 'en' ? langTag.en : langTag.ja;
@@ -21,8 +19,8 @@ const aboutHreflang = lang === 'en' ? langTag.en : langTag.ja;
     <span>&copy; {year} Masahiro Sadamura</span>
     <span>
       <a href={ccUrl} rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>
-      {/* The feed is Japanese-only, so the visible link follows the head's
-          `alternate` and appears on JA pages only (2026-08-01). */}
+      {/* The feed is tagged as Japanese, so the visible link follows the head's
+          `alternate` and appears on JA pages only. */}
       {lang === 'ja' && (
         <Fragment> &middot; <a href="/rss.xml">RSS</a></Fragment>
       )}
