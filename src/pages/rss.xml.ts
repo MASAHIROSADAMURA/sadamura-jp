@@ -51,13 +51,16 @@ export async function GET(context: APIContext) {
       // Unique, stable guid per item. Feed readers fold items that share a guid
       // into one entry, so a shared guid would hide new work. DOI when present,
       // else a per-citekey anchor.
+      // The guid keeps its form so readers do not list old items again; the
+      // link points at the URL the page is served from (with the slash).
       const guid = p.doi ? `https://doi.org/${p.doi}` : `https://sadamura.jp/publications#${p.key}`;
+      const link = p.doi ? guid : `https://sadamura.jp/publications/#${p.key}`;
       const categories = [...p.topics, p.pubtype];
       return {
         title: p.title,
         pubDate: isoDate,
         description: descParts.join(' — '),
-        link: guid,
+        link,
         categories,
         author: 'Masahiro Sadamura',
         // Override @astrojs/rss's default guid (which is link with
