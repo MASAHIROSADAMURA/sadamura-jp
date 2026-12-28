@@ -140,4 +140,5 @@ GitHub Actions が `bib → json → build → Pages` を回します。
 ## License
 
 - Source code: MIT
-- Site content (text, images): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Site text and images, and the slides and posters in `public/files/`: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Third-party material quoted in them is not covered.
+- Papers, preprints, conference programs, copies of award pages, and similar files: the terms of their original sources
