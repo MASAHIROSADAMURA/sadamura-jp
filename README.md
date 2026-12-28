@@ -41,10 +41,7 @@ sadamura-jp/
 ├── scripts/
 │   ├── bib2json.mjs          ← data/papers.bib → src/data/papers.json
 │   ├── gen_r8_matching.mjs   ← 検証ラボの照合表（src/data/r8_matching.json）を作る
-│   ├── preflight.mjs         ← push 前ローカル検証（bib / check / build）
-│   ├── setup_github.ps1      ← gh でリポジトリ作成 + Pages 設定（半自動）
-│   ├── setup_uptimerobot.ps1 ← 死活監視モニタ登録（半自動）
-│   └── check_dns.ps1         ← 公開前 DNS 伝播チェック
+│   └── preflight.mjs         ← push 前ローカル検証（bib / check / build）
 └── src/
     ├── content/config.ts     ← `papers` collection (file loader, zod schema)
     ├── data/papers.json      ← generated; .gitignored
@@ -121,11 +118,12 @@ GitHub Actions が `bib → json → build → Pages` を回します。
 1. リポジトリを GitHub に push（`main` ブランチ）
 2. Settings → Pages → Source = "GitHub Actions"
 3. `.github/workflows/deploy.yml` が自動実行 → Pages 公開
-4. ドメインの管理画面で DNS:
+4. Settings → Pages → Custom domain に `sadamura.jp` を保存
+5. ドメインの管理画面で DNS:
    - `A @ → 185.199.108.153` (and 109/110/111)
    - `AAAA @ → 2606:50c0:8000::153` (and 8001 / 8002 / 8003)
    - `CNAME www → <username>.github.io`
-5. GitHub Pages の "Enforce HTTPS" を ON に
+6. GitHub Pages の "Enforce HTTPS" を ON に
 
 ## Maintenance
 
