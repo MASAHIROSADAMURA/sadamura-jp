@@ -35,9 +35,8 @@ const DERIVATION_SHA256 =
 const SUBJECT_ORDER = ['憲法', '民法', '刑法'];
 
 /**
- * Invariants asserted before writing. These are the figures stated in the page
- * text; if the data ever stops supporting them the build source must change,
- * not the prose.
+ * The figures stated in the page text. Nothing is written if the tallies
+ * computed from the two input files differ from them.
  */
 const EXPECTED = {
   total: 113,

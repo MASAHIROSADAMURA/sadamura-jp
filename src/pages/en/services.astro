@@ -2,23 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
 
-// en 版のサービス一覧。価格・注記は ja / zh 版と同じ 4 サービスを指す。
+// en 版のサービス一覧。サービスの区分と価格は ja / zh 版と同じ。
+// 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の brand サフィックス付き。
-//
-// 節構成は ja / zh と同じ並び（"AI Citation Audit" → リサーチ → 大学院指導 →
-// 寄宿校相談 → 学術支援）で、寄宿校相談は独立の見出しを持ち、卒業生／非卒業生の
-// 立場を分けて書く。§2 には ja と同じ弁護士法 72 条の留保を置く。
-//
-// Notes の管轄・準拠法条項は "exclusive jurisdiction" と書かない: 民訴法 3 条の
-// 7 第 5 項は、将来の消費者契約紛争を対象とする管轄合意の効力を、専属・付加を
-// 問わず 2 場合（契約締結時の消費者の住所地国の裁判所を定める合意／消費者による
-// 援用・提訴）に限定する。条項を成り立たせているのは「法令上認められる範囲に
-// おいて」の留保である。準拠法にも消費者の常居所地法の強行規定に関する留保を
-// 置く。同じ条項が /services・/legal にもあり、3 箇所は同文に保つ。
-//
-// §2 の商品 "AI Citation Audit" は「原文提示」型として記述する（実在・書誌一致の
-// 確認＋該当箇所の原文の提示＋所在情報まで）。業務範囲の垣根・受付状況は ja と
-// 同水準で本文に置く。
 const title = 'Research & Academic Services | Masahiro Sadamura';
 const description =
   'Japanese bar exam coaching, and Japan research you can verify: citation audits of AI output, research memos built from primary sources at the National Diet Library, academic editing, data analysis, and one-on-one graduate admissions coaching. No outcome is guaranteed; every citation is checked against the original.';
@@ -28,9 +14,9 @@ const keywords =
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 
-// Service × 4。ja 版 /services と同じ 4 サービス・同じ `@id` サフィックス・
+// 構造化データ。ja 版 /services と同じサービス・同じ `@id` サフィックス・
 // 同じ価格で、3 言語版が同一の提供内容を指すようにする。
-// name / description / offers の文言は本ページ本文からの逐語抜粋。ja / zh と
+// name / description / offers の文言は本ページの本文に合わせる。ja / zh と
 // 同じく学術支援（校正・翻訳・データ分析）は個別見積のため Service 化しない。
 // areaServed もページ言語で変わるものではないので ja / zh と同一。
 // 「from ¥…」表記のものは price に下限値を置き、範囲であることは offer の
@@ -46,7 +32,7 @@ type ServiceDef = {
   id: string;
   name: string;
   serviceType: string;
-  /** 本文に説明文がある項目だけ持つ（無いものは創作しない）。 */
+  /** 本文に説明文がある項目だけ持つ。 */
   description?: string;
   offers: { price: string; description: string }[];
 };

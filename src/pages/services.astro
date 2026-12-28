@@ -2,22 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
 
-// ja 版のサービス一覧。価格・注記は en / zh 版と同じ 4 サービスを指す。
-//
-// 「免責・その他」の管轄・準拠法条項について: 民訴法 3 条の 7 第 5 項は、将来の
-// 消費者契約紛争を対象とする管轄合意の効力を、専属・付加を問わず ①契約締結時の
-// 消費者の住所地国の裁判所を定める合意 ②消費者が援用または自ら提訴した場合、の
-// 2 場合に限定する。すなわち「専属」を外しても 5 項の網は外れないため、条項を
-// 成り立たせているのは「法令上認められる範囲において」の留保である。準拠法にも
-// 消費者の常居所地法の強行規定に関する留保を置く（通則法 11 条）。同じ条項が
-// /legal・/en/services にもあり、3 箇所は同文に保つ。
-//
-// §2・§3 はいずれも弁護士法 72 条の留保を持つ（片方だけに置かない）。§2 の商品
-// 「AI回答の引用監査」は「原文提示」型の役務として記述する。実在・書誌一致の
-// 確認＋該当箇所の原文の提示＋所在情報までで、主張を支持するか否かの評価は
-// 含まない。結果ではなく工程を書き、確認できない場合の扱いも本文に置く。業務
-// 範囲の垣根（弁護士・税理士の独占業務、在籍大学院への出願者、学校法人との
-// 無関係）と受付状況も同様。
+// ja 版のサービス一覧。サービスの区分と価格は en / zh 版と同じ。
+// 準拠法・管轄の条項は /legal・/en/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の「… | 貞村真宏」サフィックス付き。
 const title = '学術支援・進学指導サービス | 貞村真宏';
 const description =
@@ -26,9 +12,9 @@ const description =
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 
-// Service × 5。ja 版は Service のみ出力し、FAQPage は ja の FAQ 本文が無いため
-// 出さない。name / description / 価格はいずれも本ページ本文からの逐語抜粋で、
-// 掲載価格と一致する。「〜」表記のものは price に下限値を置き、範囲であることは
+// 構造化データ。ja 版は Service のみ出力し、FAQPage は ja の FAQ 本文が無いため
+// 出さない。name / description / 価格は、本ページの本文と掲載価格に
+// 合わせる。「〜」表記のものは price に下限値を置き、範囲であることは
 // offer の description に残す。
 const provider = { '@id': `${siteOrigin}/#person` };
 const areaServed = [

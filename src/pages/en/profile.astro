@@ -1,50 +1,19 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 
-// 詫摩武俊賞の英語表記について（2026-08-16 一次確認）。
-// 日本パーソナリティ心理学会は本賞の公式英語名を公表していない。学会英語ページ
-// （jspp.gr.jp/en/）に賞の記載はなく、学会賞ページ・会則PDF・サイトマップ全25頁
-// にも英名・賞規程は無い。大阪大学研究者総覧・J-GLOBAL・researchmap のいずれも
-// 「英語版ページで賞名だけ日本語のまま」＝公式英名が存在しないことの傍証。
-// よって "Takuma Award" は本サイト独自の暫定表記（非公式訳）である。
-// 旧表記 "Takuma Takeshiro Award" はウェブ上に典拠が皆無の誤読のため撤去した。
-// 姓名の正しいローマ字は Taketoshi Takuma（KAKEN 研究者番号 90086934「TAKUMA
-// Taketoshi」、本人の J-STAGE 英語論文の著者名、CiNii カナ標目「タクマ, タケトシ」）。
-// 確定させるなら学会事務局（jspp.gr.jp/contact/）への直接照会が必要。
-
-// 中小M&A研究教育センター（MAREC）の英語表記について（2026-08-26 一次確認）。
-// センター日本語サイト（b.kobe-u.ac.jp/marec/ の各頁）には英名の掲示がないが、センター自身の
-// 刊行物であるワーキングペーパーの表紙（b.kobe-u.ac.jp/marec/w_papers_files/wp_202401.pdf）に
-// "MAREC / Small and Medium Sized M&A Research and Education Center /
-// KOBE UNIVERSITY Graduate School of Business Administration" と明記されている。
-// 神戸大学の英語広報（kobe-u.ac.jp/en/announcement/20240321-63551/）は同センターを
-// "The SME M&A Research and Education Center" と呼称。本ページは、センター自身の刊行物表紙の
-// 表記を正として採用した。
-// SOMPO福祉財団の英語表記について（2026-10-31）。財団サイト（sompo-wf.org）に英語頁はなく、
-// 公式英名の掲示が確認できない。山口大学 研究推進機構の英語版 助成一覧
-// （ds0n.cc.yamaguchi-u.ac.jp/~cpd/en/grants/research_grnt/）が本助成を
-// "Gerontology Research Grant, SOMPO Welfare Foundation" と掲示しているため、本ページはこの表記を採用した。
-// 制度名の "Welfare Sciences Program" は「福祉諸科学事業」の記述的訳（公式英名なし）。
-//
-// 日本感情心理学会の英名は "Japan Society for Research on Emotions"（複数形）が公式（2026-08-20 一次確認: jsre.jp 本文「英語名称は、Japan Society for Research on Emotionsです」・フッタ・J-STAGE誌名とも複数形で一貫）。旧単数形表記は誤りのため是正した。
-//
-// 日本社会心理学会の英名は "Japanese Society of Social Psychology"（2026-09-19 一次確認:
-// 学会公式サイト www.socialpsychology.jp のフッタ著作権表示「The Japanese Society of Social
-// Psychology.」。第67回大会の researchmap 登録英名 "The 67th Annual Meeting of the Japanese
-// Society of Social Psychology" とも一致）。入会は 2026-09-09（会費入金確認・会員番号受領）。
-//
-// 奨学金の英語表記について（2026-12-04 一次確認）。
-// 公式の英語名が在るのは 2 団体: "The Yasuda Scholarship Foundation"（yasuda-zaidan.or.jp/en/ の
-// 題と財団概要の Name 欄）と "Support21 Social Welfare Foundation"（support21.or.jp の組織概要の
-// 団体名称の欄と著作権表示）。アキレス育英会・小原白梅育英基金・千賀法曹育英会は、公式サイトにも
-// 国税庁 法人番号公表サイトの英語表記の欄にも英語名が無い。よってこの 3 件は、法人番号公表サイトの
-// フリガナ（アキレスイクエイカイ／オバラシラウメイクエイキキン／センガホウソウイクエイカイ）からの
-// ローマ字に日本語の正式名を添えた（本サイト独自の表記・公式英名ではない）。
-// アキレス育英会の奨学金は貸与のため "Scholarship Loan" とした。
-// pp奨学金（パチンコ・パチスロ奨学金）に公式の英語名は無い（"Pachinko-Pachislot Scholarship" は記述的な訳）。
-//
-// American Society of Criminology (ASC) は 2026-09-30 に学生会員として入会（完了画面
-// "Thank you for joining the American Society of Criminology. Your membership is active."）。日本語名は「アメリカ犯罪学会」。
+// 英語名の出どころ。
+// - Takuma Award: 公式の英語名は見つかっていない（2026-08-16 確認）。姓のローマ字は KAKEN の「TAKUMA Taketoshi」。
+// - Small and Medium Sized M&A Research and Education Center（MAREC）: ワーキングペーパーの表紙
+//   （b.kobe-u.ac.jp/marec/w_papers_files/wp_202401.pdf・2026-08-26 確認）。
+// - Gerontology Research Grant, SOMPO Welfare Foundation: 山口大学 研究推進機構の英語版 助成一覧
+//   （ds0n.cc.yamaguchi-u.ac.jp/~cpd/en/grants/research_grnt/・2026-10-31 確認）。
+// - Japan Society for Research on Emotions: jsre.jp の本文とフッタ（2026-08-20 確認）。
+// - Japanese Society of Social Psychology: www.socialpsychology.jp のフッタ（2026-09-19 確認）。
+// - The Yasuda Scholarship Foundation: yasuda-zaidan.or.jp/en/（2026-12-04 確認）。
+// - Support21 Social Welfare Foundation: support21.or.jp の組織概要（2026-12-04 確認）。
+// - Achilles Ikueikai・Obara Shiraume Ikuei Kikin・Senga Hoso Ikueikai: 公式の英語名は見つかっていない。国税庁 法人番号公表サイトの
+//   フリガナからのローマ字（2026-12-04 確認）。
+// - Pachinko-Pachislot Scholarship: 公式の英語名は見つかっていない。日本語の名からの訳。
 ---
 
 <BaseLayout
