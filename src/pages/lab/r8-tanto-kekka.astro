@@ -10,8 +10,7 @@ const rows: Row[] = matching.rows;
 
 const tally = (pred: (r: Row) => boolean): number => rows.filter(pred).length;
 
-// 本文が述べる数値とデータが食い違ったらビルドを落とす（数字は本文側を正とし、
-// データが動いたら prose ではなくビルド元を直す）。
+// 本文の数に合わせた期待値と、データから数えた数が違う時は、ビルドを止める。
 function expect(label: string, actual: number, want: number): void {
   if (actual !== want) {
     throw new Error(`r8-tanto-kekka: ${label} = ${actual}（本文の記載は ${want}）`);

@@ -1,13 +1,13 @@
 /**
  * /zh/guide — 中文記事ハブのメタデータ定義。
  *
- * title / description / keywords / headline はここが唯一の定義箇所。ハブ一覧の
- * カード・各記事の SEO・Article JSON-LD が同じ配列を参照するため、三者が構造上
- * つねに一致する。
+ * title / description / keywords / headline の正本。ハブ一覧のカード・各記事の
+ * SEO・Article JSON-LD は、この配列を参照する。記事の H1 だけは各記事の頁に
+ * 直接書いてあるので、headline を直す時は H1 もそろえる。
  *
  * - `title`    … `<title>` に使う（記事タイトル ＋ ブランド接尾辞
  *                「 | 贞村真宏」。サイト内の他ページと同形式）
- * - `headline` … 記事の H1／カード見出し／Article.headline／パンくず末尾
+ * - `headline` … カード見出し／Article.headline／パンくず末尾（記事の H1 と同じ字）
  * - `keywords` … 旧来の中国系検索エンジン向け（SEO.astro のコメント参照）
  *
  * ja / en 版は存在しないため、i18n の `routeLocales` では zh 単独ルートとして
@@ -17,9 +17,9 @@
 export interface GuideArticle {
   /** `/zh/guide/<slug>` */
   slug: string;
-  /** `<title>` — ドラフト frontmatter の逐語 */
+  /** `<title>` */
   title: string;
-  /** 記事 H1・カード見出し・Article.headline */
+  /** カード見出し・Article.headline（記事の H1 と同じ字） */
   headline: string;
   description: string;
   /** カンマ区切り（SEO.astro の keywords prop 形式） */

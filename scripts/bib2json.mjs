@@ -30,7 +30,7 @@ const pubtypeOrder = { article: 0, conference: 1, other: 2, book: 3 };
 // pdfQualifiers below).
 const PDF_TYPES = ['aam', 'abstracts', 'program', 'researchgate', 'slides', 'poster'];
 
-// Fine-grained bib topic slugs → coarse display categories (10 buckets).
+// Fine-grained bib topic slugs → coarse display categories.
 // Every coarse key here MUST have a `pub.topic.<key>` entry in src/i18n/{ja,en}.json,
 // otherwise the filter button renders the raw key. Unmapped slugs fall back to
 // `other` (with a build-time warning) so a new tag never leaks a raw key.

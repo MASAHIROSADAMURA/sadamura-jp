@@ -31,8 +31,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // 404 is a soft error page, never a canonical destination — keep it out
-      // of the sitemap.
+      // Keep the 404 pages out of the sitemap.
       filter: (page) => !page.includes('/404'),
       i18n: {
         defaultLocale: 'ja',

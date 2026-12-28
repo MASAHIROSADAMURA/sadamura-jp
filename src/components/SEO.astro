@@ -18,7 +18,7 @@ export interface Props {
   /**
    * Comma-separated `<meta name="keywords">` list. Google ignores it; it is
    * emitted only for the legacy Chinese engines (Baidu/Sogou/360) that still
-   * read it. Omit unless a page has an approved keyword line — never stuff.
+   * read it.
    */
   keywords?: string;
   /**
@@ -46,11 +46,8 @@ const ogImage = new URL(image ?? '/og.png', siteOrigin).toString();
 // (see `routeLocales` in src/i18n/index.ts). Includes a self-reference, which
 // is what Google expects, plus x-default.
 //
-// x-default points at *this page's* default version, not the site root
-// (2026-08-01 ruling). Pointing every page at the JA home page told Google the
-// default for /zh/services was the JA top page, and the zh-only cluster
-// (/zh/guide + its five articles) had no coherent default at all. Where the
-// page has no JA version, x-default is omitted rather than misdirected.
+// x-default points at *this page's* default version, not the site root. Where
+// the page has no JA version, x-default is omitted.
 const basePath = stripLangPrefix(pathname);
 const pageLocales = localesForPath(pathname);
 const alternates = pageLocales.map((l) => ({
@@ -62,9 +59,8 @@ const xDefault = pageLocales.includes(defaultLang)
   ? new URL(localizedPath(defaultLang, basePath), siteOrigin).toString()
   : null;
 
-// Person.description はサイト共通の固定文（ja トップの canonical 文）にする。
-// ページごとの `description` prop をそのまま入れると、同一 `@id` の人物に
-// 29 通りの相互に矛盾する説明（価格表・記事要旨など）が付いてしまう。
+// Person.description はサイト共通の固定文（ja トップの canonical 文）にし、
+// 同一 `@id` の人物の説明がページごとに変わらないようにする。
 // ページ固有の説明は `<meta name="description">` と、各ページの
 // WebPage / Article / Service 側にだけ持たせる。
 const PERSON_DESCRIPTION =
@@ -93,9 +89,6 @@ const personLd = {
     'Mixed-Methods Research'
   ],
   knowsLanguage: ['ja', 'en', 'zh'],
-  // 中等教育機関は載せない。同一の `@id` を持つ Person は全 29 頁に出力される
-  // ため、販売頁の本文に必要な記述（卒業生であること）まで研究頁・ラボ頁に
-  // 機械可読で複製されてしまう。可視テキストとの非対称は意図的。
   alumniOf: [
     {
       '@type': 'EducationalOrganization',
@@ -211,7 +204,7 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
-<!-- Search-engine ownership verification (Day 4 of setup guide) -->
+<!-- Search-engine ownership verification -->
 {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
 {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
 
