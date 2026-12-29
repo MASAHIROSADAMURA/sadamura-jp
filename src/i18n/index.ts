@@ -41,6 +41,7 @@ export const routeLocales: Record<string, readonly Lang[]> = {
   '/about': ['ja', 'en'],
   // ja / en / zh の 3 言語で相互 hreflang を張る。
   '/services': ['ja', 'en', 'zh'],
+  '/services/law-firms': ['ja'],
   '/legal': ['ja'],
   // 中文の個人情報告知。ja / en 版は無く、日本語の /legal・/about が
   // 対応する内容を持つため、zh 単独ルートとして登録する。
@@ -104,6 +105,16 @@ export function normalizePath(pathname: string): string {
   return pathname.replace(/\/+$/, '') || '/';
 }
 
+/**
+ * Path at which a page is actually served. Same as `localizedPath`, except for
+ * the JA 404 page: the build writes it to `/404.html` (the error document of
+ * the host), so `/404/` does not exist. The EN one is a normal page.
+ */
+export function servedPath(lang: Lang, path: string): string {
+  if (lang === defaultLang && normalizePath(path) === '/404') return '/404.html';
+  return localizedPath(lang, path);
+}
+
 /** Locales in which the given (possibly prefixed) path is published. */
 export function localesForPath(pathname: string): readonly Lang[] {
   const base = normalizePath(stripLangPrefix(pathname));
@@ -121,5 +132,5 @@ export function switchLangPath(currentPath: string, targetLang: Lang): string {
   if (!localesForPath(currentPath).includes(targetLang)) {
     return localizedPath(targetLang, '/');
   }
-  return localizedPath(targetLang, stripLangPrefix(currentPath));
+  return servedPath(targetLang, stripLangPrefix(currentPath));
 }

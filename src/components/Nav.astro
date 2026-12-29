@@ -40,8 +40,11 @@ const navItems: Record<Lang, { path: string; key: string }[]> = {
 
 const items = navItems[lang];
 
-function isCurrent(path: string): boolean {
-  return here === normalizePath(localizedPath(lang, path));
+// Pages under /services/ (e.g. /services/law-firms) also mark the services item.
+function currentState(path: string): 'page' | 'true' | undefined {
+  const target = normalizePath(localizedPath(lang, path));
+  if (here === target) return 'page';
+  return path === '/services' && here.startsWith(`${target}/`) ? 'true' : undefined;
 }
 ---
 
@@ -49,7 +52,7 @@ function isCurrent(path: string): boolean {
   {items.map((item) => (
     <a
       href={localizedPath(lang, item.path)}
-      aria-current={isCurrent(item.path) ? 'page' : undefined}
+      aria-current={currentState(item.path)}
     >{t(item.key)}</a>
   ))}
 </nav>

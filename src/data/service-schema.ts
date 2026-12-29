@@ -1,0 +1,59 @@
+import type { Lang } from '@i18n/index';
+
+export interface ServiceOffer {
+  /** Name of the item this price is for. Needed when one service has several prices. */
+  name?: string;
+  price: string;
+  description: string;
+  /** Set only where the page states whether the item is open for applications. */
+  availability?: 'InStock' | 'OutOfStock';
+}
+
+export interface ServiceDef {
+  id: string;
+  name: string;
+  serviceType: string;
+  /** Omit when the page has no description for the service. */
+  description?: string;
+  /** Set only where the languages differ from the page default. */
+  availableLanguage?: string[];
+  offers: ServiceOffer[];
+}
+
+const inLanguage: Record<Lang, string> = { ja: 'ja-JP', en: 'en', zh: 'zh-CN' };
+
+/** schema.org Service objects for a page. Values must match the text of the page. */
+export function buildServiceLd(
+  defs: ServiceDef[],
+  opts: {
+    lang: Lang;
+    pageUrl: string;
+    siteOrigin: string;
+    areaServed: { '@type': string; name: string }[];
+    availableLanguage: string[];
+  }
+) {
+  const person = { '@id': `${opts.siteOrigin}/#person` };
+  return defs.map((s) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${opts.pageUrl}#service-${s.id}`,
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    inLanguage: inLanguage[opts.lang],
+    provider: person,
+    areaServed: opts.areaServed,
+    availableLanguage: s.availableLanguage ?? opts.availableLanguage,
+    offers: s.offers.map((o) => ({
+      '@type': 'Offer',
+      ...(o.name ? { name: o.name } : {}),
+      priceCurrency: 'JPY',
+      price: o.price,
+      description: o.description,
+      ...(o.availability ? { availability: `https://schema.org/${o.availability}` } : {}),
+      url: opts.pageUrl,
+      seller: person
+    }))
+  }));
+}

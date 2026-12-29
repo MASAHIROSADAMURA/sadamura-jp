@@ -271,7 +271,8 @@ th {
   font-size: 0.95rem;
 }
 .site-nav a:hover { background: var(--color-faint); }
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="true"] {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }

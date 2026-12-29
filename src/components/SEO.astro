@@ -5,6 +5,7 @@ import {
   ogLocale,
   localesForPath,
   localizedPath,
+  servedPath,
   stripLangPrefix,
   type Lang
 } from '@i18n/index';
@@ -39,7 +40,8 @@ const bingVerify = import.meta.env.PUBLIC_BING_SITE_VERIFICATION ?? '';
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pathname = canonicalPath ?? Astro.url.pathname;
-const canonical = new URL(pathname, siteOrigin).toString();
+const basePath = stripLangPrefix(pathname);
+const canonical = new URL(servedPath(lang, basePath), siteOrigin).toString();
 const ogImage = new URL(image ?? '/og.png', siteOrigin).toString();
 
 // hreflang set — only the locales in which this page is actually published
@@ -48,15 +50,14 @@ const ogImage = new URL(image ?? '/og.png', siteOrigin).toString();
 //
 // x-default points at *this page's* default version, not the site root. Where
 // the page has no JA version, x-default is omitted.
-const basePath = stripLangPrefix(pathname);
 const pageLocales = localesForPath(pathname);
 const alternates = pageLocales.map((l) => ({
   hreflang: langTag[l],
-  href: new URL(localizedPath(l, basePath), siteOrigin).toString()
+  href: new URL(servedPath(l, basePath), siteOrigin).toString()
 }));
 const altOgLocales = pageLocales.filter((l) => l !== lang).map((l) => ogLocale[l]);
 const xDefault = pageLocales.includes(defaultLang)
-  ? new URL(localizedPath(defaultLang, basePath), siteOrigin).toString()
+  ? new URL(servedPath(defaultLang, basePath), siteOrigin).toString()
   : null;
 
 // Person.description はサイト共通の固定文（ja トップの canonical 文）にし、
@@ -138,6 +139,7 @@ const segmentLabels: Record<string, Record<Lang, string>> = {
   contact:      { ja: '連絡先',         en: 'Contact',        zh: '联系' },
   about:        { ja: 'このサイトについて', en: 'About',       zh: '关于本站' },
   services:     { ja: 'サービス',       en: 'Services',       zh: '服务' },
+  'law-firms':  { ja: '法律事務所向け', en: 'For law firms',  zh: '面向律师事务所' },
   guide:        { ja: 'ガイド',         en: 'Guide',          zh: '指南' },
   legal:        { ja: '特定商取引法に基づく表記', en: 'Legal notices', zh: '法律信息' },
   privacy:      { ja: 'プライバシーポリシー', en: 'Privacy notice', zh: '隐私声明' },

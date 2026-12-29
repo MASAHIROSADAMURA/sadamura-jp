@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // ja 版のサービス一覧。サービスの区分と価格は en / zh 版と同じ。
 // 準拠法・管轄の条項は /legal・/en/services・/zh/services にもあり、同じ中身に保つ。
@@ -16,14 +17,13 @@ const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 // 出さない。name / description / 価格は、本ページの本文と掲載価格に
 // 合わせる。「〜」表記のものは price に下限値を置き、範囲であることは
 // offer の description に残す。
-const provider = { '@id': `${siteOrigin}/#person` };
 const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
 ];
 const availableLanguage = ['ja', 'zh', 'en'];
 
-const serviceDefs = [
+const serviceDefs: ServiceDef[] = [
   {
     id: 'citation-audit',
     name: 'AI回答の引用監査（Citation Audit）',
@@ -56,12 +56,16 @@ const serviceDefs = [
       '日本の大学院（修士・博士）出願のための1対1指導です。先行研究マップ／指導セッション12回／研究計画書の添削12稿（追加は1稿¥11,000）／指導教員コンタクトの作法／模擬面接2回。中国語対応可。',
     offers: [
       {
+        name: '初回戦略相談（60分・オンライン）',
         price: '33000',
+        availability: 'InStock',
         description:
           '初回戦略相談（60分・オンライン）: ¥33,000（相談実施日から6ヶ月以内に研究計画書パッケージにお申し込みの場合、初回分割金に全額充当。1回限り。この6ヶ月の間にパッケージの新規受付を行っていない期間があるときは、新規受付を開始または再開した日から、改めて6ヶ月を数えます）'
       },
       {
+        name: '研究計画書パッケージ（3ヶ月・1対1）',
         price: '880000',
+        availability: 'OutOfStock',
         description:
           '研究計画書パッケージ（3ヶ月・1対1）: ¥880,000。先行研究マップ／指導セッション12回／研究計画書の添削12稿（追加は1稿¥11,000）／指導教員コンタクトの作法／模擬面接2回。対価は月次3回の分割前払い（第1回・第2回 各¥293,333／第3回 ¥293,334、計¥880,000）。受付状況: 現在は初回戦略相談のみ受付中です（パッケージの新規受付は、契約書面の整備完了後に開始します。待機リストへのご登録は承ります）'
       }
@@ -83,32 +87,19 @@ const serviceDefs = [
     description:
       '日本の司法試験に合格した法務博士（東京大学）が、1対1で受験指導を行います。司法試験・予備試験・法科大学院入試・法科大学院の定期試験対策に対応します。論文式の答案添削、短答式の対策、学習計画の立て方まで扱います。予備試験ルートの方、再受験の方を歓迎します。',
     offers: [
-      { price: '5500', description: '答案添削: 1通 ¥5,500' },
-      { price: '11000', description: '個別指導（60分・オンライン。対面は東京都内で応相談）: ¥11,000' }
+      { name: '答案添削（1通）', price: '5500', description: '答案添削: 1通 ¥5,500' },
+      { name: '個別指導（60分）', price: '11000', description: '個別指導（60分・オンライン。対面は東京都内で応相談）: ¥11,000' }
     ]
   }
 ];
 
-const servicesLd = serviceDefs.map((s) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${pageUrl}#service-${s.id}`,
-  name: s.name,
-  serviceType: s.serviceType,
-  description: s.description,
-  inLanguage: 'ja-JP',
-  provider,
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'ja',
+  pageUrl,
+  siteOrigin,
   areaServed,
-  availableLanguage: s.availableLanguage ?? availableLanguage,
-  offers: s.offers.map((o) => ({
-    '@type': 'Offer',
-    priceCurrency: 'JPY',
-    price: o.price,
-    description: o.description,
-    url: pageUrl,
-    seller: { '@id': `${siteOrigin}/#person` }
-  }))
-}));
+  availableLanguage
+});
 ---
 
 {SERVICES_PAUSED ? (

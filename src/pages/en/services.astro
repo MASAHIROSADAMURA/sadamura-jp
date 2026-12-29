@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import MailLink from '@components/MailLink.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // en 版のサービス一覧。サービスの区分と価格は ja / zh 版と同じ。
 // 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
@@ -22,23 +23,11 @@ const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 // areaServed もページ言語で変わるものではないので ja / zh と同一。
 // 「from ¥…」表記のものは price に下限値を置き、範囲であることは offer の
 // description に残す。
-const provider = { '@id': `${siteOrigin}/#person` };
 const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
 ];
 const availableLanguage = ['en', 'ja', 'zh'];
-
-type ServiceDef = {
-  id: string;
-  name: string;
-  serviceType: string;
-  /** 本文に説明文がある項目だけ持つ。 */
-  description?: string;
-  /** 対応する言語が既定と違う項目だけ持つ。 */
-  availableLanguage?: string[];
-  offers: { price: string; description: string }[];
-};
 
 const serviceDefs: ServiceDef[] = [
   {
@@ -77,12 +66,16 @@ const serviceDefs: ServiceDef[] = [
       'One-on-one coaching for applications to Japanese graduate schools. A research proposal stands or falls on its command of prior research — a mapped review of the Japanese-language literature is built into the package. Sessions available in English, Chinese, or Japanese.',
     offers: [
       {
+        name: 'Initial strategy consultation (60 min, online)',
         price: '33000',
+        availability: 'InStock',
         description:
           'Initial strategy consultation (60 min, online): ¥33,000 — credited in full toward the first instalment if you apply for the Research Proposal Package within six months of the consultation (once only). There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications'
       },
       {
+        name: 'Research Proposal Package (3 months, one-on-one)',
         price: '880000',
+        availability: 'OutOfStock',
         description:
           'Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / 12 rounds of proposal review (additional rounds ¥11,000 each) / professor-contact etiquette / two mock interviews. The fee is payable in three monthly instalments in advance: ¥293,333 for the first two instalments and ¥293,334 for the third (¥880,000 total). Availability: only the initial strategy consultation is open at present. I will begin accepting new applications for the package once the contract documentation is complete; you are welcome to join the waiting list'
       }
@@ -104,32 +97,19 @@ const serviceDefs: ServiceDef[] = [
     description:
       'One-on-one coaching for the Japanese bar examination by a J.D. (University of Tokyo) who has passed the exam, also covering the preliminary examination, law school entrance examinations, and law school term examinations: essay-answer review, short-answer preparation, and study planning. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is conducted in Japanese.',
     offers: [
-      { price: '5500', description: 'Answer review: ¥5,500 per answer' },
-      { price: '11000', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥11,000' }
+      { name: 'Answer review (one answer)', price: '5500', description: 'Answer review: ¥5,500 per answer' },
+      { name: 'One-on-one session (60 min)', price: '11000', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥11,000' }
     ]
   }
 ];
 
-const servicesLd = serviceDefs.map((s) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${pageUrl}#service-${s.id}`,
-  name: s.name,
-  serviceType: s.serviceType,
-  description: s.description,
-  inLanguage: 'en',
-  provider,
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
   areaServed,
-  availableLanguage: s.availableLanguage ?? availableLanguage,
-  offers: s.offers.map((o) => ({
-    '@type': 'Offer',
-    priceCurrency: 'JPY',
-    price: o.price,
-    description: o.description,
-    url: pageUrl,
-    seller: { '@id': `${siteOrigin}/#person` }
-  }))
-}));
+  availableLanguage
+});
 ---
 
 {SERVICES_PAUSED ? (

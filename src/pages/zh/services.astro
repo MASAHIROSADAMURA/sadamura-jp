@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import MailLink from '@components/MailLink.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // zh 版のサービス一覧。サービスの区分と価格は ja / en 版と同じ。
 // 準拠法・管轄の条項は /legal・/services・/en/services にもあり、同じ中身に保つ。
@@ -67,14 +68,13 @@ const faqLd = {
 // 本文に合わせ、価格は掲載値と一致させる。「起」表記のものは price に
 // 下限値を置き、範囲であることは offer の description に残す。
 // 表示は「日元」だが priceCurrency は JPY のまま（機械可読側は変更しない）。
-const provider = { '@id': `${siteOrigin}/#person` };
 const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
 ];
 const availableLanguage = ['zh', 'ja', 'en'];
 
-const serviceDefs = [
+const serviceDefs: ServiceDef[] = [
   {
     id: 'citation-audit',
     name: 'AI回答引用核实',
@@ -110,12 +110,16 @@ const serviceDefs = [
       '先行研究地图／辅导课12次／研究计划书修改12稿（追加修改每稿11,000日元）／联系教授的礼仪指导／模拟面试2次。全程中文可。',
     offers: [
       {
+        name: '初次战略咨询（60分钟，线上）',
         price: '33000',
+        availability: 'InStock',
         description:
           '初次战略咨询60分钟（线上） 33,000日元（咨询之日起6个月内申请研究计划书套餐时，咨询费全额抵扣首期分期款，限一次；上述6个月内如有本套餐不受理新申请的期间，自开始或恢复受理新申请之日起重新计算6个月）'
       },
       {
+        name: '研究计划书套餐（3个月，一对一）',
         price: '880000',
+        availability: 'OutOfStock',
         description:
           '研究计划书套餐（3个月） 880,000日元 — 先行研究地图／辅导课12次／研究计划书修改12稿（追加修改每稿11,000日元）／联系教授的礼仪指导／模拟面试2次。套餐对价按月分3次预付（首两期各293,333日元、第三期293,334日元，合计880,000日元）。受理状况：目前仅受理初次战略咨询；合同文本准备好后，将开始受理本套餐的新申请，可先登记等候名单'
       }
@@ -137,32 +141,19 @@ const serviceDefs = [
     description:
       '由通过日本司法考试的法务博士（东京大学）一对一指导，对象涵盖司法考试、预备考试、法科大学院入学考试与法科大学院期末考试：论文写法与答案复盘、短答式对策、各科目优先顺序与学习计划。特别欢迎预备考试路线考生与再次应考者。指导以日语进行。',
     offers: [
-      { price: '5500', description: '答案批改 每份5,500日元' },
-      { price: '11000', description: '一对一指导 60分钟 11,000日元' }
+      { name: '答案批改（1份）', price: '5500', description: '答案批改 每份5,500日元' },
+      { name: '一对一指导（60分钟）', price: '11000', description: '一对一指导 60分钟 11,000日元' }
     ]
   }
 ];
 
-const servicesLd = serviceDefs.map((s) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${pageUrl}#service-${s.id}`,
-  name: s.name,
-  serviceType: s.serviceType,
-  description: s.description,
-  inLanguage: 'zh-CN',
-  provider,
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'zh',
+  pageUrl,
+  siteOrigin,
   areaServed,
-  availableLanguage: s.availableLanguage ?? availableLanguage,
-  offers: s.offers.map((o) => ({
-    '@type': 'Offer',
-    priceCurrency: 'JPY',
-    price: o.price,
-    description: o.description,
-    url: pageUrl,
-    seller: { '@id': `${siteOrigin}/#person` }
-  }))
-}));
+  availableLanguage
+});
 ---
 
 {SERVICES_PAUSED ? (
