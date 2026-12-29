@@ -1,0 +1,28 @@
+---
+// メールアドレスの表示。
+// ふつうは、HTML に伏せた字を置き、開いた時に mailto のリンクに替える（連絡先の頁と同じ作り）。
+// entity を付けると、文字参照で HTML に入れる。script が動かない相手にも見える（法務の頁の必須の表示）。
+// 字のすぐ後ろに空きが出ないように、script を先に置き、本体を終わりに置く。
+interface Props {
+  entity?: boolean;
+}
+const { entity = false } = Astro.props;
+const code = (s: string) => Array.from(s, (c) => `&#${c.codePointAt(0)};`).join('');
+const addr = ['contact', 'sadamura.jp'].join(String.fromCharCode(64));
+const link = `<a href="${code('mailto:' + addr)}">${code(addr)}</a>`;
+---
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('.email-obfuscate[data-user][data-domain]')
+    .forEach((el) => {
+      const u = el.dataset.user;
+      const d = el.dataset.domain;
+      if (!u || !d) return;
+      const addr = `${u}@${d}`;
+      const a = document.createElement('a');
+      a.href = `mailto:${addr}`;
+      a.textContent = addr;
+      el.replaceWith(a);
+    });
+</script>{entity ? <Fragment set:html={link} /> : <span class="email-obfuscate" data-user="contact" data-domain="sadamura.jp">contact [at] sadamura [dot] jp</span>}

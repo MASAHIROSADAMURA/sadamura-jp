@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import MailLink from '@components/MailLink.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
 
 // en 版のサービス一覧。サービスの区分と価格は ja / zh 版と同じ。
@@ -181,16 +182,18 @@ const servicesLd = serviceDefs.map((s) => ({
   </ul>
   <h3>Fees</h3>
   <ul>
-    <li>Answer review: <strong>¥5,500 per answer</strong> (returned with corrections and comments within 7 days of receipt). One answer means the answer to one question. The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
+    <li>Answer review: <strong>¥5,500 per answer</strong> (returned with corrections and comments within 7 days after I receive the question and your answer). One answer means the answer to one question. The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
     <li>One-on-one session (60 min, online; in person in Tokyo by arrangement): <strong>¥11,000</strong></li>
-    <li>Coaching works from exam and hypothetical problems only; no legal advice on actual cases or disputes is given (Attorneys Act, Art. 72).</li>
+    <li>Each review or session is a separate order. There are no recurring charges</li>
+    <li><strong>Credit card payments for these two services are not available yet.</strong> For now, please pay by bank transfer or Wise. When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote</li>
+    <li>Coaching works from exam and hypothetical problems only; no legal advice on actual cases or disputes is given (Attorney Act, Art. 72).</li>
   </ul>
   <h3>How to apply</h3>
   <ol>
     <li>Tell me through the <a href="/en/contact">contact page</a> which exam you are preparing for and what you would like</li>
-    <li>After payment of the quoted fee, send the question and your answer as a PDF or Word file</li>
-    <li>Your answer is returned with corrections and comments within 7 days of receipt</li>
-    <li>If you wish, we go over your rewritten answer together in a one-on-one session</li>
+    <li>I will send you a quote. After you accept it, please pay the full amount. The contract starts when I confirm your payment, and I will let you know</li>
+    <li>For an answer review, please pay first. Then email me the question and your answer as a PDF or Word file. I will return your answer with corrections and comments within 7 days after I receive both</li>
+    <li>For a one-on-one session, we will choose a date together. The session will take place within 14 days after I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation. We can also go over your rewritten answer together</li>
   </ol>
 
   <h2>2. AI Citation Audit</h2>
@@ -282,13 +285,13 @@ const servicesLd = serviceDefs.map((s) => ({
     </li>
     <li>Individual quotes; recurring arrangements for labs and institutions on request</li>
     <li>
-      Delivery deadlines are stated in the quotation and run from conclusion of the contract; see the <a href="/legal" hreflang="ja">legal disclosures</a>.
+      Delivery deadlines are stated in the quotation. They are counted from the day when the contract starts; see the <a href="/legal" hreflang="ja">legal disclosures</a>.
     </li>
   </ul>
 
   <h2>How it works</h2>
   <p>
-    <a href="/en/contact">Inquiry</a> → quote (1–2 business days) → contract → advance payment → delivery → one round of minor revisions free.
+    <a href="/en/contact">Inquiry</a> → quote (1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
   </p>
   <p>
     When you reply to the quotation, I confirm your consent to receiving the acceptance and payment-receipt notice by e-mail.
@@ -296,10 +299,13 @@ const servicesLd = serviceDefs.map((s) => ({
   <ul>
     <li>Inquiries and quotations are <strong>free of charge</strong>.</li>
     <li><strong>A summary of the cancellation, refund, and mid-term termination terms is set out in the quotation.</strong></li>
-    <li>Payment: bank transfer (Japan) / Wise (USD, EUR, GBP, SGD) / Alipay &amp; WeChat Pay (coming soon)</li>
-    <li>Payments are accepted from the contracting party only.</li>
+    <li><strong>If you cancel:</strong> You will get a full refund if I have not started the work. If I have started, the refund depends on how much work I have done. My quote will tell you what counts as the start. After delivery, or after a session or consultation has ended, there is generally no refund. To cancel, please email <MailLink />. If your contract is a "specified continuous service" (see section 4), your cooling-off and mid-term cancellation rights under Japanese law come first.</li>
+    <li><strong>If my work has an error or is not what we agreed on:</strong> Please email me and tell me where the problem is. I will check it. Then I will correct it, or do the necessary part again, for free. This is separate from the one round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score, an admission result, or a publication decision alone does not count as a problem. Your other legal rights stay the same. For example, you can ask for a lower price or end the contract when the law allows it.</li>
+    <li>Payment: bank transfer (Japan) / Wise (USD, EUR, GBP, SGD) / Alipay &amp; WeChat Pay (coming soon). All prices are in Japanese yen.</li>
+    <li>Credit card payments are not available yet. When they start, they will be only for the answer reviews and one-on-one sessions in section 1. You will enter your card details on Stripe's payment page. Your card details will be sent in encrypted form, and I will not receive your full card number. Please do not send your card number by email. Your card will be charged when you complete the payment. Your card statement will usually show my name as <span lang="ja">貞村真宏</span>, <span lang="ja">サダムラマサヒロ</span>, or SADAMURA. The name may be different, depending on your card company and when you check.</li>
+    <li>Payments are accepted from the contracting party only. If you pay by card, please use a card in your own name.</li>
     <li>
-      <strong>Prices shown are the total amount payable.</strong> I am not a registered qualified-invoice issuer, so a Japanese qualified invoice (<span lang="ja">適格請求書</span>) cannot be issued.
+      <strong>Prices shown are the total amount payable.</strong> Bank and international transfer fees are not included, so please pay them yourself. I am not a registered qualified-invoice issuer, so a Japanese qualified invoice (<span lang="ja">適格請求書</span>) cannot be issued.
     </li>
   </ul>
 
