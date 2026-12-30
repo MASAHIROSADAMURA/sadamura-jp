@@ -162,7 +162,8 @@ const websiteLd = {
   publisher: { '@id': `${siteOrigin}/#person` },
   copyrightHolder: { '@id': `${siteOrigin}/#person` },
   copyrightYear: new Date().getUTCFullYear(),
-  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  usageInfo: siteOrigin + '/about/'
 };
 
 // The page itself, on the pages that are about one thing: the person (profile) or
@@ -206,7 +207,10 @@ const segmentLabels: Record<string, Record<Lang, string>> = {
   contact:      { ja: '連絡先',         en: 'Contact',        zh: '联系' },
   about:        { ja: 'このサイトについて', en: 'About',       zh: '关于本站' },
   services:     { ja: 'サービス',       en: 'Services',       zh: '服务' },
-  'law-firms':  { ja: '法律事務所向け', en: 'For law firms',  zh: '面向律师事务所' },
+  'law-firms':  { ja: '法律事務所向けのAI検索対策', en: 'For law firms', zh: '面向律师事务所' },
+  'local-ai':   { ja: 'ローカルAI',     en: 'Local AI',       zh: '本地AI' },
+  linkedin:     { ja: 'LinkedIn・個人サイトの運用代行', en: 'LinkedIn and personal website', zh: 'LinkedIn与个人网站代运营' },
+  'bar-exam':   { ja: '司法試験の受験指導', en: 'Bar exam coaching', zh: '日本司法考试备考指导' },
   'citation-check': { ja: 'AIが挙げた引用の確認', en: 'Citation check', zh: 'AI回答引用核实' },
   'data-analysis': { ja: '判決・文書のデータ分析', en: 'Data analysis', zh: '判决与文书的数据分析' },
   guide:        { ja: 'ガイド',         en: 'Guide',          zh: '指南' },

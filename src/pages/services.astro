@@ -4,7 +4,7 @@ import { SERVICES_PAUSED } from '@data/services-status';
 import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // ja 版のサービス一覧。相手ごとの 3 つの組に分けている（節の id は、ほかの頁が指しているので変えない）。
-// 法律事務所向けの料金は /services/law-firms、データ分析の料金は /services/data-analysis にも載せている。
+// 料金は、仕事ごとの頁にも載せている（/services/law-firms・local-ai・linkedin・data-analysis・citation-check・bar-exam）。同じ値にする。
 // 準拠法・管轄の条項は /legal・/en/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の「… | 貞村真宏」サフィックス付き。
 const title = 'サービスと料金（AI検索対策・判決のデータ分析・受験指導ほか） | 貞村真宏';
@@ -136,8 +136,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
       <h2><a href="#for-firms">事務所の広報とAI導入</a></h2>
       <p>法律事務所・士業・FAの方へ</p>
       <ul>
-        <li><a href="/services/law-firms">AI検索対策とローカルAI</a><span>診断 ¥110,000／ローカルAIの相談 ¥22,000</span></li>
-        <li><a href="#service-professionals">LinkedInと個人サイトの運用代行</a><span>LinkedInだけ: 初回も毎月も ¥55,000／個人サイト付き: 初回 ¥220,000、毎月 ¥99,000</span></li>
+        <li><a href="/services/law-firms">AI検索対策</a><span>診断 ¥110,000／6か月の一式 ¥660,000</span></li>
+        <li><a href="/services/local-ai">ローカルAI</a><span>相談 ¥22,000／試験導入 ¥660,000</span></li>
+        <li><a href="/services/linkedin">LinkedInと個人サイトの運用代行</a><span>LinkedInだけ: 初回も毎月も ¥55,000／個人サイト付き: 初回 ¥220,000、毎月 ¥99,000</span></li>
       </ul>
     </li>
     <li>
@@ -155,7 +156,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       <h2><a href="#for-study">受験・進学の指導</a></h2>
       <p>受験生・保護者の方へ</p>
       <ul>
-        <li><a href="#service-bar-exam-coaching">司法試験・予備試験・法科大学院</a><span>答案添削 ¥2,200／個別指導 ¥5,500</span></li>
+        <li><a href="/services/bar-exam">司法試験・予備試験・法科大学院</a><span>答案添削 ¥2,200／個別指導 ¥5,500</span></li>
         <li><a href="#service-admissions-coaching">大学院進学</a><span>初回の相談 ¥33,000</span></li>
         <li><a href="#service-boarding-school-strategy">ラ・サール受験</a><span>90分 ¥5,500</span></li>
       </ul>
@@ -167,12 +168,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
 
   <h2 id="for-firms" class="service-group">事務所の広報とAI導入（法律事務所・士業・FA）</h2>
-  <h3 id="law-firms">法律事務所向けのAI検索対策とローカルAI</h3>
+  <h3 id="law-firms">法律事務所向けのAI検索対策</h3>
   <p>
-    検索やAIで弁護士や事務所を探す人に届くように、法律事務所のホームページの原稿を書き直します。事務所がすでに公開している実績と経歴をもとに、取扱分野や弁護士紹介、拠点のページを日本語と英語で書きます。公開の前と後に、GoogleのAI検索とChatGPTに同じ質問をして、答えを比べてご報告します。
-  </p>
-  <p>
-    外に出せない資料のために、事務所の中のパソコンで動くAI（ローカルAI）も組み立てます。どちらも一人で担当します。
+    検索やAIで弁護士や事務所を探す人に届くように、法律事務所のホームページの原稿を書き直します。事務所がすでに公開している実績と経歴をもとに、取扱分野や弁護士紹介、拠点のページを日本語と英語で書きます。公開の前と後に、GoogleのAI検索とChatGPTに同じ質問をして、答えを比べてご報告します。一人で担当します。
   </p>
   <p>
     <strong>対象</strong>: 法律事務所。ほかの士業の事務所からのご相談も承ります。AI検索対策は、同じ取扱分野の事務所から、同時にはお受けしません。対象の分野と期間は、ご契約の前に確かめて、契約書に書きます。
@@ -186,6 +184,17 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>計測と報告だけ: <strong>月¥44,000</strong></li>
     <li>ホームページに載せる作業は、事務所の制作会社かご担当の方にお願いします。その費用は、料金に含みません</li>
   </ul>
+  <p>
+    検索の順位も、AIの答えに事務所の名前が出ることも、お約束できません。料金の内訳と進め方は、<a href="/services/law-firms">AI検索対策のページ</a>に書いています。
+  </p>
+
+  <h3 id="local-ai">法律事務所向けのローカルAI</h3>
+  <p>
+    外に出せない資料のために、事務所の中のパソコンで動くAI（ローカルAI）を組み立てます。一人で担当します。
+  </p>
+  <p>
+    <strong>対象</strong>: 法律事務所。ほかの士業の事務所からのご相談も承ります。
+  </p>
   <h4>ローカルAIの料金（税込）</h4>
   <ul>
     <li>相談（60分・オンライン）: <strong>¥22,000</strong>（続けて試験導入をご依頼いただくときは、料金に充てます）</li>
@@ -195,7 +204,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>試験導入から続けるときは、本導入の料金に、試験導入の¥660,000を含みます。パソコンを新しく買うときは、代金は別です。原則として当方が注文し、代金を立て替えて、実費でご請求します</li>
   </ul>
   <p>
-    検索の順位も、AIの答えに事務所の名前が出ることも、お約束できません。料金の内訳と進め方は、<a href="/services/law-firms">法律事務所向けのページ</a>に書いています。
+    料金の内訳と進め方は、<a href="/services/local-ai">ローカルAIのページ</a>に書いています。
   </p>
 
   <h3 id="service-professionals">士業とFAの方のLinkedIn・個人サイトの運用代行</h3>
@@ -245,6 +254,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <p>
     ご依頼は、<a href="/contact">お問い合わせ</a>からお願いします。お見積もりにご合意いただき、初回の分の入金を確かめた時に、ご契約が成立します。お受けできる時期は、お見積もりの時にお知らせします。
+  </p>
+  <p>
+    お渡しするものの見本と、よくあるご質問は、<a href="/services/linkedin">LinkedInの運用代行のページ</a>に書いています。
   </p>
 
   <h2 id="for-research" class="service-group">調査・分析・引用の確認（研究者・大学院生・企業・法律事務所）</h2>
@@ -347,6 +359,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <li>慶應義塾大学（既修、特別奨学金）</li>
       </ul>
     </li>
+    <li>会社（総務）と法律事務所（事務職員）で働きました</li>
     <li>森・濱田松本法律事務所と西村あさひ法律事務所の、サマーアソシエイト（夏季インターンシップ）に参加</li>
     <li>東京大学法科大学院ローレビューの学生編集委員として、投稿論文を査読</li>
     <li>アンダーソン・毛利・友常奨学金（東京大学法科大学院）</li>
@@ -377,6 +390,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>答案添削は、お支払いの後に、問題と答案を PDF か Word にして、メールでお送りください。両方を受け取った日から7日以内に、添削と講評を付けて返却します</li>
     <li>個別指導は、日時をご相談のうえ、入金を確かめた日から14日以内に行います。ご都合が合わないときは、日を延ばすか取り消すかを、ご相談します。書き直した答案を一緒に確認することもできます</li>
   </ol>
+  <p>
+    添削の見本と、よくあるご質問は、<a href="/services/bar-exam">司法試験の答案添削のページ</a>に書いています。
+  </p>
 
   <h3 id="service-admissions-coaching">大学院進学 個別指導（研究計画書・出願戦略）</h3>
   <p>
@@ -425,7 +441,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
 
   <h2 id="how-to-order">ご依頼の流れ</h2>
   <p>
-    次の流れは、調査・分析・引用の確認と、受験・進学の指導のものです。法律事務所からのご依頼も同じです。AI検索対策とローカルAIの流れは<a href="/services/law-firms">法律事務所向けのページ</a>に、士業とFAの方のサービスの進め方は<a href="#service-professionals">その節</a>に書いています。
+    次の流れは、調査・分析・引用の確認と、受験・進学の指導のものです。法律事務所からのご依頼も同じです。AI検索対策の流れは<a href="/services/law-firms">AI検索対策のページ</a>に、ローカルAIの流れは<a href="/services/local-ai">ローカルAIのページ</a>に、士業とFAの方のサービスの流れは<a href="/services/linkedin#how-to-order">LinkedInの運用代行のページ</a>に書いています。
   </p>
   <p>
     <a href="/contact">お問い合わせ</a> → 無料見積（通常1〜2営業日） → お見積りへのご合意 → お支払い（前払い） → ご入金の確認でご契約成立 → 着手 → 納品 → 軽微な修正1回無料

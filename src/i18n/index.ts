@@ -42,6 +42,9 @@ export const routeLocales: Record<string, readonly Lang[]> = {
   // ja / en / zh の 3 言語で相互 hreflang を張る。
   '/services': ['ja', 'en', 'zh'],
   '/services/law-firms': ['ja', 'en'],
+  '/services/local-ai': ['ja'],
+  '/services/linkedin': ['ja'],
+  '/services/bar-exam': ['ja'],
   '/services/data-analysis': ['ja', 'en'],
   '/services/citation-check': ['ja', 'en'],
   '/legal': ['ja'],
