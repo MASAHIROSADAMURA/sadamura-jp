@@ -397,6 +397,28 @@ th {
 .entry-cards p { margin: 0 0 0.75em; font-size: 0.95rem; }
 .entry-cards p:last-child { margin-bottom: 0; }
 
+/* ---------- Service doors (used by services.astro) ------------------------ */
+.service-doors h2 { margin-top: 0; }
+.service-doors ul { list-style: none; margin: 0; padding: 0; }
+.service-doors > li > p { margin: 0 0 0.6em; font-size: 0.85rem; color: var(--color-muted); }
+.service-doors ul li {
+  padding: 0.5em 0; border: 0; border-top: 1px solid var(--color-border); background: none; font-size: 0.95rem;
+}
+.service-doors a { word-break: auto-phrase; }
+.page-toc a { white-space: nowrap; }
+@media (max-width: 640px) {
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; }
+  .stack-table thead { display: none; }
+  .stack-table tr { padding: 0.6em 0; border-bottom: 1px solid var(--color-border); }
+  .stack-table td { padding: 0.15em 0.75em; border: 0; }
+  .stack-table td::before { content: attr(data-label) "： "; font-weight: 700; }
+}
+.service-doors ul li span { display: block; font-size: 0.85rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.service-group {
+  margin: 4rem 0 1.5rem; padding: 0.55em 0.8em; border-bottom: 0;
+  background: var(--color-accent); color: var(--color-on-accent); font-size: 1.2rem;
+}
+
 /* ---------- Guide articles (/zh/guide/*) --------------------------------- */
 /* 列数の多い表が狭い画面でレイアウトを壊さないよう、横スクロールに逃がす。 */
 .table-scroll { overflow-x: auto; margin: 1.5em 0; }
