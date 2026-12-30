@@ -14,6 +14,8 @@
  * 登録する（存在しない言語へ hreflang を出さない）。
  */
 
+import { pageLastModified } from '@/lib/page-dates';
+
 export interface GuideArticle {
   /** `/zh/guide/<slug>` */
   slug: string;
@@ -26,7 +28,7 @@ export interface GuideArticle {
   keywords: string;
 }
 
-/** 公開日。公開の後に直していない記事では、更新日（dateModified と本文末尾の日付）にも使う。 */
+/** 公開日。更新日は、頁の下の「最后更新」と同じ値を git の履歴から出す（src/lib/page-dates.ts）。 */
 export const GUIDE_DATE = '2026-07-31';
 
 export const guideArticles: GuideArticle[] = [
@@ -87,12 +89,7 @@ export function guideArticle(slug: string): GuideArticle {
  * isPartOf は既存の WebSite（`#website`）を参照するだけで、SEO.astro が出す
  * Person / WebSite / BreadcrumbList には手を触れない。
  */
-export function articleJsonLd(
-  article: GuideArticle,
-  siteOrigin: string,
-  pageUrl: string,
-  dateModified: string = GUIDE_DATE
-) {
+export function articleJsonLd(article: GuideArticle, siteOrigin: string, pageUrl: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -104,7 +101,7 @@ export function articleJsonLd(
     keywords: article.keywords,
     inLanguage: 'zh-CN',
     datePublished: GUIDE_DATE,
-    dateModified,
+    dateModified: pageLastModified(new URL(pageUrl).pathname),
     author: { '@id': `${siteOrigin}/#person` },
     publisher: { '@id': `${siteOrigin}/#person` },
     isPartOf: { '@id': `${siteOrigin}/#website` },

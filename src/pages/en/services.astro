@@ -22,8 +22,7 @@ const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 // name / description / offers の文言は本ページの本文に合わせる。ja / zh と
 // 同じく学術支援（校正・翻訳・データ分析）は個別見積のため Service 化しない。
 // areaServed もページ言語で変わるものではないので ja / zh と同一。
-// 「from ¥…」表記のものは price に下限値を置き、範囲であることは offer の
-// description に残す。
+// 「from ¥…」表記のものは from: true を付け、下限の額（minPrice）として出す。
 const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
@@ -69,6 +68,7 @@ const serviceDefs: ServiceDef[] = [
     offers: [
       {
         price: '110000',
+        from: true,
         description:
           'from ¥110,000 per assignment (individually quoted; standard delivery time from 5 business days)'
       }

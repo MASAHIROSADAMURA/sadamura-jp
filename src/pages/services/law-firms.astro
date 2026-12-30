@@ -53,7 +53,7 @@ const faqLd = {
   }))
 };
 
-// 名と料金は本文に合わせる。「〜」の項は price に下限の額を置き、description に書く。
+// 名と料金は本文に合わせる。「〜」の項は from: true を付け、下限の額（minPrice）として出す。
 const serviceDefs: ServiceDef[] = [
   {
     id: 'ai-search',
@@ -79,7 +79,7 @@ const serviceDefs: ServiceDef[] = [
     offers: [
       { name: '相談（60分・オンライン）', price: '22000', description: '相談、60分、オンライン: ¥22,000（税込）' },
       { name: '試験導入（用途1つ・パソコン1台）', price: '660000', description: '試験導入、用途1つ、パソコン1台、4週間: ¥660,000（税込）' },
-      { name: '本導入（利用者5人まで）', price: '1760000', description: '本導入、利用者5人まで、2〜3か月: ¥1,760,000〜（税込。試験導入から続ける場合は、その料金を含みます）' },
+      { name: '本導入（利用者5人まで）', price: '1760000', from: true, description: '本導入、利用者5人まで、2〜3か月: ¥1,760,000〜（税込。試験導入から続ける場合は、その料金を含みます）' },
       { name: '保守（1か月・3時間まで）', price: '66000', description: '保守、月3時間まで: 月¥66,000（税込）' }
     ]
   }

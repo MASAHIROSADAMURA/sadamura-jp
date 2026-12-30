@@ -11,9 +11,9 @@
  *   is skipped when its message has the line `Last-Updated: unchanged`.
  * - The verification records under /lab/ are not edited after publication. They
  *   keep the day they were published.
- * - When the time cannot be known (no git, a shallow clone, a file that is not
- *   committed yet) there is no date, rather than a wrong one. CI checks out the
- *   full history for this reason.
+ * - When the time cannot be known (no git, a shallow clone, a file that is new or
+ *   has changes that are not committed) there is no date, rather than a wrong
+ *   one. CI checks out the full history for this reason.
  * - A page that passes `lastUpdated` to BaseLayout keeps its own value.
  */
 import { execFileSync } from 'node:child_process';
@@ -33,13 +33,10 @@ const COLLECTION_SOURCES: Readonly<Record<string, string>> = {
   papers: 'data/papers.bib'
 };
 
-/** Modules under src/data/ that only format structured data. They count as shared parts. */
-const FORMATTERS = new Set(['src/data/service-schema.ts']);
+/** Everything that can change what a page says. */
+const CONTENT = ['src/pages', 'src/data', 'data'];
 
 const UNCHANGED = /^Last-Updated:\s*unchanged\s*$/im;
-
-/** An older commit that changed only comments and does not have that line. */
-const COMMENTS_ONLY = '9aa0ea7833b08fa6354fb34a54577819bb7933b9';
 
 const root = process.cwd();
 
@@ -66,16 +63,18 @@ function commitTimes(): Map<string, string> | null {
     if (git('rev-parse', '--is-shallow-repository').trim() === 'false') {
       const found = new Map<string, string>();
       const log = git(
-        'log', '--format=%x1e%H%x1f%cI%x1f%B%x1f', '--name-only', '--relative',
-        '--', 'src/pages', 'src/data', 'data'
+        'log', '--format=%x1e%cI%x1f%B%x1f', '--name-only', '--relative', '--', ...CONTENT
       );
       for (const record of log.split('\x1e').slice(1)) {
-        const [hash, committed, message = '', files = ''] = record.split('\x1f');
-        if (hash === COMMENTS_ONLY || UNCHANGED.test(message)) continue;
+        const [committed, message = '', files = ''] = record.split('\x1f');
+        if (UNCHANGED.test(message)) continue;
         const time = toJst(committed);
         for (const file of files.split('\n').map((line) => line.trim()).filter(Boolean)) {
           if (time > (found.get(file) ?? '')) found.set(file, time);
         }
+      }
+      for (const file of git('diff', '--name-only', '--relative', 'HEAD', '--', ...CONTENT).split('\n')) {
+        found.delete(file.trim());
       }
       times = found;
     }
@@ -94,6 +93,16 @@ function pageFile(pathname: string): string | undefined {
   );
 }
 
+/**
+ * Whether the page shows what the data module holds. service-schema only formats
+ * structured data, and an article of /zh/guide takes only its title and description
+ * from zh-guide.
+ */
+function shows(page: string, module: string): boolean {
+  if (module === 'src/data/service-schema.ts') return false;
+  return module !== 'src/data/zh-guide.ts' || page === 'src/pages/zh/guide/index.astro';
+}
+
 /** The committed data files a page is built from; undefined for one that cannot be found. */
 function dataFiles(page: string): (string | undefined)[] {
   const source = readFileSync(join(root, page), 'utf8');
@@ -103,7 +112,7 @@ function dataFiles(page: string): (string | undefined)[] {
   const collections = [...source.matchAll(/getCollection\(\s*['"]([^'"]+)['"]/g)].map(
     ([, name]) => COLLECTION_SOURCES[name]
   );
-  return [...imports, ...collections].filter((file) => !file || !FORMATTERS.has(file));
+  return [...imports, ...collections].filter((file) => !file || shows(page, file));
 }
 
 /**

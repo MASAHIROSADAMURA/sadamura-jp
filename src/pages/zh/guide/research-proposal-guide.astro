@@ -2,7 +2,7 @@
 // 記事 2: 研究計画書の書き方。
 // title は記事タイトルに本サイト共通のブランド接尾辞を付したもの。
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { articleJsonLd, guideArticle, GUIDE_DATE } from '@data/zh-guide';
+import { articleJsonLd, guideArticle } from '@data/zh-guide';
 
 const article = guideArticle('research-proposal-guide');
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
@@ -14,7 +14,6 @@ const articleLd = articleJsonLd(article, siteOrigin, pageUrl);
   title={article.title}
   description={article.description}
   keywords={article.keywords}
-  lastUpdated={GUIDE_DATE}
   breadcrumbLabel={article.headline}
 >
   <h1>研究计划书怎么写：日本教授真正在看的是什么</h1>

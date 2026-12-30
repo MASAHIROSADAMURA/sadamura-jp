@@ -4,6 +4,8 @@ export interface ServiceOffer {
   /** Name of the item this price is for. Needed when one service has several prices. */
   name?: string;
   price: string;
+  /** True when the page gives the price as a lower limit (「〜」, "from", 「起」). */
+  from?: boolean;
   description: string;
   /** Set only where the page states whether the item is open for applications. */
   availability?: 'InStock' | 'OutOfStock';
@@ -57,8 +59,9 @@ export function buildServiceLd(
     offers: s.offers.map((o) => ({
       '@type': 'Offer',
       ...(o.name ? { name: o.name } : {}),
-      priceCurrency: 'JPY',
-      price: o.price,
+      ...(o.from
+        ? { priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'JPY', minPrice: o.price } }
+        : { priceCurrency: 'JPY', price: o.price }),
       description: o.description,
       ...(o.availability ? { availability: `https://schema.org/${o.availability}` } : {}),
       url: opts.pageUrl,

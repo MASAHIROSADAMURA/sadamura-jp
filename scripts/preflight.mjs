@@ -7,6 +7,7 @@
  *   - bib2json produces a non-empty papers.json
  *   - astro check passes
  *   - astro build succeeds (writes ./dist)
+ *   - the dates in the sitemap are those the pages show
  *
  * Run via: npm run preflight
  *          OR: node scripts/preflight.mjs
@@ -68,6 +69,11 @@ await step('astro build (static output)', async () => {
   // Astro logs "Build complete" or similar; we just trust the exit code.
   const pages = (stdout.match(/\bpages\b/gi) ?? []).length;
   return pages ? 'dist/ written' : 'build succeeded';
+});
+
+await step('dates in the sitemap match the pages', async () => {
+  const { stdout } = await exec(process.execPath, [path.resolve(root, 'scripts/check-dates.mjs')], { cwd: root });
+  return stdout.trim().replace(/\n/g, ' / ');
 });
 
 console.log('');

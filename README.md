@@ -15,7 +15,8 @@ npm run dev        # http://localhost:4321
 npm run build      # outputs to ./dist
 npm run preview    # serve ./dist locally
 npm run check      # astro check (TypeScript + Astro)
-npm run preflight  # bib + check + build sanity check before push
+npm run check:dates # after a build: the dates in the sitemap are those the pages show
+npm run preflight  # bib + check + build + dates sanity check before push
 ```
 
 Node 22 LTS or newer（`package.json` の `engines.node` は `>=22`、CI も Node 22）.
@@ -25,7 +26,7 @@ Node 22 LTS or newer（`package.json` の `engines.node` は `>=22`、CI も Nod
 ```
 sadamura-jp/
 ├── astro.config.mjs          ← Astro 5.x, i18n (ja default, /en and /zh prefixes), sitemap (404 除外)
-├── package.json              ← scripts: dev / build / preview / bib / check / preflight
+├── package.json              ← scripts: dev / build / preview / bib / check / check:dates / preflight
 ├── tsconfig.json             ← strict + path aliases (@components, @layouts, ...)
 ├── .github/workflows/deploy.yml ← GitHub Pages 自動デプロイ (Node 22)
 ├── data/
@@ -41,7 +42,8 @@ sadamura-jp/
 ├── scripts/
 │   ├── bib2json.mjs          ← data/papers.bib → src/data/papers.json
 │   ├── gen_r8_matching.mjs   ← 検証ラボの照合表（src/data/r8_matching.json）を作る
-│   └── preflight.mjs         ← push 前ローカル検証（bib / check / build）
+│   ├── check-dates.mjs       ← 組んだ後の検査（サイトマップと頁の「最終更新」の日）
+│   └── preflight.mjs         ← push 前ローカル検証（bib / check / build / 日付）
 └── src/
     ├── content/config.ts     ← `papers` collection (file loader, zod schema)
     ├── data/papers.json      ← generated; .gitignored
@@ -132,10 +134,16 @@ GitHub Actions が `bib → json → build → Pages` を回します。
 |---|---|
 | 業績追加 | `data/papers.bib` に `@article{...}` を 1 つ足して push |
 | プロフィール変更 | 該当 `.astro` を編集して push |
-| 頁の「最終更新」 | git の履歴から自動で出る（`src/lib/page-dates.ts`）。頁の言う事を変えない直し（注・リンク・JSON-LD）は、コミットの文に `Last-Updated: unchanged` の行を足すと日が動かない |
 | 言語切替テスト | `npm run dev` → `/` / `/en/` を行き来 |
 | Lighthouse 監査 | `npm run build && npm run preview` → DevTools |
 | 依存更新 | `npm outdated` → `npm update` → `npm run check` で確認 |
+
+### 頁の「最終更新」の日
+
+- 日は git の履歴から出る（`src/lib/page-dates.ts`）。頁のファイルと、頁が `@data/…` や `getCollection` で取り込むデータの、最後のコミットの日。コミットしていない変更が在る間は出ない。
+- 新しい頁は、コミットすれば日が出る。データは `@data/…` の形で取り込む（ほかの書き方は数えない）。content collection を増やす時は、`COLLECTION_SOURCES` に元のファイルを足す。
+- 注・リンク・JSON-LD だけの直しは、字の直しと分けてコミットし、文に `Last-Updated: unchanged` の行を足す（そのコミットは、どの頁の日にも数えない）。
+- 組んだ後に `npm run check:dates` で、サイトマップと頁の日が同じか、日の無い頁が無いかを見る。
 
 ## License
 

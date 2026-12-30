@@ -65,8 +65,8 @@ const faqLd = {
 };
 
 // 構造化データ。name / description / offers の文言は本ページ
-// 本文に合わせ、価格は掲載値と一致させる。「起」表記のものは price に
-// 下限値を置き、範囲であることは offer の description に残す。
+// 本文に合わせ、価格は掲載値と一致させる。「起」表記のものは from: true を
+// 付け、下限の額（minPrice）として出す。
 // 表示は「日元」だが priceCurrency は JPY のまま（機械可読側は変更しない）。
 const areaServed = [
   { '@type': 'Country', name: 'Japan' },
@@ -98,6 +98,7 @@ const serviceDefs: ServiceDef[] = [
     offers: [
       {
         price: '110000',
+        from: true,
         description: '110,000日元起/件（根据调查范围与工作量单独报价、标准交付期5个工作日起）'
       }
     ]

@@ -16,8 +16,7 @@ const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 
 // 構造化データ。ja 版は Service のみ出力し、FAQPage は ja の FAQ 本文が無いため
 // 出さない。name / description / 価格は、本ページの本文と掲載価格に
-// 合わせる。「〜」表記のものは price に下限値を置き、範囲であることは
-// offer の description に残す。
+// 合わせる。「〜」表記のものは from: true を付け、下限の額（minPrice）として出す。
 const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
@@ -61,7 +60,7 @@ const serviceDefs: ServiceDef[] = [
     description:
       '国立国会図書館ほか国内主要アーカイブの一次資料に基づく調査報告書を作成します。調査対象は一般的・抽象的な制度・判例・文献の動向に限ります。特定の紛争・具体的事件に関する調査・法的助言、及び税務相談・個別の税務判断は承っていません（弁護士法第72条・税理士法第52条）。',
     offers: [
-      { price: '110000', description: '¥110,000〜／件（範囲により個別見積・標準納期5営業日〜）' }
+      { price: '110000', from: true, description: '¥110,000〜／件（範囲により個別見積・標準納期5営業日〜）' }
     ]
   },
   {

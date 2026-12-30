@@ -2,7 +2,7 @@
 // 記事 4: 寄宿制中学校の制度と費用。
 // title は記事タイトルに本サイト共通のブランド接尾辞を付したもの。
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { articleJsonLd, guideArticle, GUIDE_DATE } from '@data/zh-guide';
+import { articleJsonLd, guideArticle } from '@data/zh-guide';
 
 const article = guideArticle('japan-boarding-junior-high-schools');
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
@@ -14,7 +14,6 @@ const articleLd = articleJsonLd(article, siteOrigin, pageUrl);
   title={article.title}
   description={article.description}
   keywords={article.keywords}
-  lastUpdated={GUIDE_DATE}
   breadcrumbLabel={article.headline}
 >
   <h1>日本的寄宿制名门初中：制度、费用与报考资格</h1>

@@ -2,7 +2,7 @@
 // 記事 1: 大学院進学の 3 ルートとタイムライン。
 // title は記事タイトルに本サイト共通のブランド接尾辞を付したもの。
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { articleJsonLd, guideArticle, GUIDE_DATE } from '@data/zh-guide';
+import { articleJsonLd, guideArticle } from '@data/zh-guide';
 
 const article = guideArticle('japan-graduate-admissions-routes');
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
@@ -14,7 +14,6 @@ const articleLd = articleJsonLd(article, siteOrigin, pageUrl);
   title={article.title}
   description={article.description}
   keywords={article.keywords}
-  lastUpdated={GUIDE_DATE}
   breadcrumbLabel={article.headline}
 >
   <h1>日本读研全流程：研究生、修士直考、SGU三条路线的区别与时间线</h1>

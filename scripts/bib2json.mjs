@@ -339,7 +339,9 @@ function toItem(e) {
     topics,
     firstAuthor,
     soloAuthor,
-    peerReviewed: (f.peerreview ?? '').trim().toLowerCase() === 'yes'
+    peerReviewed: (f.peerreview ?? '').trim().toLowerCase() === 'yes',
+    // Out online in an earlier year than that of its volume.
+    onlineFirst: (f.onlinefirst ?? '').trim().toLowerCase() === 'yes'
   };
 }
 

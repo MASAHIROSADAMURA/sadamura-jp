@@ -85,11 +85,19 @@ const self = { '@type': 'Person', '@id': `${siteOrigin}/#person`, name: '貞村 
 const personLd = {
   '@context': 'https://schema.org',
   ...self,
+  url: siteOrigin + '/',
+  sameAs: [
+    'https://researchmap.jp/sadamuramasahiro',
+    'https://orcid.org/0009-0008-2248-4583',
+    'https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920'
+  ]
+};
+// Only on the pages that tell who the person is (home and profile).
+const personDetails = {
   alternateName: ['貞村真宏', 'さだむら まさひろ', '贞村真宏', 'Masahiro Sadamura', 'SADAMURA Masahiro'],
   givenName: 'Masahiro',
   familyName: 'Sadamura',
   jobTitle: 'Researcher',
-  url: siteOrigin + '/',
   description: PERSON_DESCRIPTION,
   knowsAbout: [
     'Legal Psychology',
@@ -132,13 +140,9 @@ const personLd = {
     department: { '@type': 'Organization', name: 'Graduate School of Human Sciences' },
     url: 'https://www.hus.osaka-u.ac.jp/'
   },
-  identifier: ['https://orcid.org/0009-0008-2248-4583', 'J-GLOBAL ID: 202001017743669920'],
-  sameAs: [
-    'https://researchmap.jp/sadamuramasahiro',
-    'https://orcid.org/0009-0008-2248-4583',
-    'https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920'
-  ]
+  identifier: ['https://orcid.org/0009-0008-2248-4583', 'J-GLOBAL ID: 202001017743669920']
 };
+const showsPersonDetails = section === '/' || section === '/profile';
 
 // WebSite schema (provides site-wide identity to crawlers and ties pages back
 // to a single canonical site).
@@ -283,7 +287,11 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
 
 <!-- JSON-LD: Person -->
-<script is:inline type="application/ld+json" set:html={JSON.stringify(personLd)} />
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(showsPersonDetails ? { ...personLd, ...personDetails } : personLd)}
+/>
 
 <!-- JSON-LD: WebSite -->
 <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteLd)} />

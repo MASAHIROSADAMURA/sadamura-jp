@@ -55,7 +55,7 @@ const faqLd = {
   }))
 };
 
-// 名と料金は本文に合わせる。「from」の項は price に下限の額を置き、description に書く。
+// 名と料金は本文に合わせる。「from」の項は from: true を付け、下限の額（minPrice）として出す。
 const serviceDefs: ServiceDef[] = [
   {
     id: 'ai-search',
@@ -81,7 +81,7 @@ const serviceDefs: ServiceDef[] = [
     offers: [
       { name: 'Consultation (60 minutes, online)', price: '22000', description: 'Consultation, 60 minutes, online: ¥22,000 (tax included)' },
       { name: 'Trial setup (1 task, 1 computer)', price: '660000', description: 'Trial setup, 1 task, 1 computer, 4 weeks: ¥660,000 (tax included)' },
-      { name: 'Full setup (up to 5 users)', price: '1760000', description: 'Full setup, up to 5 users, 2 to 3 months: from ¥1,760,000 (tax included). If you continue from the trial setup, this includes the trial setup fee' },
+      { name: 'Full setup (up to 5 users)', price: '1760000', from: true, description: 'Full setup, up to 5 users, 2 to 3 months: from ¥1,760,000 (tax included). If you continue from the trial setup, this includes the trial setup fee' },
       { name: 'Maintenance (1 month, up to 3 hours)', price: '66000', description: 'Maintenance, up to 3 hours a month: ¥66,000 per month (tax included)' }
     ]
   }

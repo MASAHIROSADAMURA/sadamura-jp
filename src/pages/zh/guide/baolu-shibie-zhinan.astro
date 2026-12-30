@@ -1,9 +1,9 @@
 ---
 // 記事 5: 「保录取」の見分け方。
-// datePublished / dateModified は GUIDE_DATE（記事共通）。
+// datePublished は GUIDE_DATE（記事共通）。
 // title は記事タイトルに本サイト共通のブランド接尾辞を付したもの。
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { articleJsonLd, guideArticle, GUIDE_DATE } from '@data/zh-guide';
+import { articleJsonLd, guideArticle } from '@data/zh-guide';
 
 const article = guideArticle('baolu-shibie-zhinan');
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
@@ -15,7 +15,6 @@ const articleLd = articleJsonLd(article, siteOrigin, pageUrl);
   title={article.title}
   description={article.description}
   keywords={article.keywords}
-  lastUpdated={GUIDE_DATE}
   breadcrumbLabel={article.headline}
 >
   <h1>“保录取”识别指南：法律、判例与真实价格</h1>
