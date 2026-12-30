@@ -1,6 +1,6 @@
 /* =============================================================================
  *  global.css — sadamura.jp
- *  藍（#165e83）を唯一のアクセントに、本文 = UD デジタル
+ *  緑（#346034）を唯一のアクセントに、本文 = UD デジタル
  *  教科書体・見出し = BIZ UDPGothic の対比で階層を作る。レスポンシブ／ダークモード／
  *  A11y に対応する。
  * ========================================================================== */
@@ -13,9 +13,9 @@
   --color-border:       #1a1a1a;
   --color-faint:        #f4f4f5;
 
-  /* Single accent — 藍 (indigo). Links / heading accents / focus / current.
-     Light: #165e83 → 7.09:1 on #fff (WCAG AA text). No multi-colour. */
-  --color-accent:       #165e83;
+  /* Single accent — 緑 (green). Links / heading accents / focus / current.
+     Light: #346034 → 7.32:1 on #fff (WCAG AA text). No multi-colour. */
+  --color-accent:       #346034;
   --color-on-accent:    #ffffff;
 
   /* 本文 = UD デジタル教科書体（無ければ BIZ UDPGothic に自動フォールバック）。
@@ -50,8 +50,8 @@
     --color-border:       #e5e7eb;
     --color-faint:        #18181b;
 
-    /* Dark accent — lighter 藍. #7fb3d3 → 8.76:1 on #0a0a0a (WCAG AA). */
-    --color-accent:       #7fb3d3;
+    /* Dark accent — lighter 緑. #9ac792 → 10.33:1 on #0a0a0a (WCAG AA). */
+    --color-accent:       #9ac792;
     --color-on-accent:    #0a0a0a;
   }
 }
@@ -130,6 +130,7 @@ main { overflow-wrap: break-word; }
   z-index: 100;
 }
 .skip-link:focus { top: 0; }
+a.skip-link:visited, a.skip-link:hover { color: var(--color-bg); }
 
 /* ---------- Typography — Headings ---------------------------------------- */
 h1, h2, h3, h4, h5, h6 {
@@ -139,7 +140,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
-/* h1: 左寄せ・藍の縦棒 */
+/* h1: 左寄せ・緑の縦棒 */
 h1 {
   font-size: clamp(1.4rem, 4vw, 1.75rem);
   border-left: 4px solid var(--color-accent);
@@ -147,7 +148,7 @@ h1 {
   margin: 0 0 1.5em;
 }
 
-/* h2: 藍の下線 */
+/* h2: 緑の下線 */
 h2 {
   font-size: 1.15rem;
   border-bottom: 2px solid var(--color-accent);
@@ -373,7 +374,7 @@ th {
 .pub-entry strong.self { background: var(--color-faint); padding: 0 0.15em; }
 
 /* ---------- Entry cards (used by zh/index.astro) ------------------------- */
-/* 藍の枠で区切った入口カード。既存トークンのみで構成し、新しい色は導入しない。 */
+/* 緑の枠で区切った入口カード。既存トークンのみで構成し、新しい色は導入しない。 */
 .entry-cards {
   list-style: none;
   margin: 1.5em 0;
@@ -436,7 +437,7 @@ th {
 }
 
 /* ---------- Lab badges (r8-tanto verification chips) --------------------- */
-/* 藍の枠線チップ: 確信度「B」・注記「◎注視」「訂正済」を控えめに縁取る。 */
+/* 緑の枠線チップ: 確信度「B」・注記「◎注視」「訂正済」を控えめに縁取る。 */
 .badge {
   display: inline-block;
   border: 1px solid var(--color-accent);
@@ -473,8 +474,10 @@ th {
 }
 
 /* ---------- Print -------------------------------------------------------- */
-/* インク節約のため白黒に戻す（藍アクセントは黒へ中和）。 */
+/* インク節約のため白黒に戻す（緑アクセントは黒へ中和）。 */
 @media print {
+  /* 暗い画面の設定で刷っても、白い紙に黒い字になるように、色の値を戻す。 */
+  :root { --color-bg: #fff; --color-fg: #000; --color-muted: #444; --color-border: #999; --color-faint: #fff; --color-accent: #000; --color-on-accent: #fff; }
   body { background: #fff; color: #000; }
   .site-header, .site-footer, .pub-filters, .skip-link, .lang-switch { display: none; }
   main { max-width: 100%; padding: 0; }
@@ -483,5 +486,7 @@ th {
   h2 { border-bottom-color: #000; }
   a { text-decoration: underline; color: #000; }
   a::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #666; }
+  a:visited, a:hover { color: #000; }
   .badge { border-color: #000; color: #000; }
+  .service-group, th { background: #fff; color: #000; }
 }

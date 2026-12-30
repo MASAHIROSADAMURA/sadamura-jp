@@ -37,7 +37,7 @@ sadamura-jp/
 │   ├── apple-touch-icon.svg / .png     ← 180×180
 │   ├── og.svg / og.png                 ← 1200×630 OGP 画像
 │   ├── manifest.webmanifest            ← PWA マニフェスト
-│   ├── robots.txt            ← 検索は許可。名を挙げた AI のロボット 7 種は、サービス・法定の表示・/zh/（profile を除く）だけ許可
+│   ├── robots.txt            ← 全部のロボットに、全部のページを許可（AI の学習も）
 │   └── files/                ← 公開 PDF（スライド・ポスター・大会プログラム・受賞資料）
 ├── scripts/
 │   ├── bib2json.mjs          ← data/papers.bib → src/data/papers.json
@@ -48,7 +48,7 @@ sadamura-jp/
     ├── content/config.ts     ← `papers` collection (file loader, zod schema)
     ├── data/papers.json      ← generated; .gitignored
     ├── i18n/                 ← ja.json / en.json / zh.json / index.ts
-    ├── styles/global.css     ← 藍アクセント + UD フォント + ダーク + a11y
+    ├── styles/global.css     ← 緑アクセント + UD フォント + ダーク + a11y
     ├── lib/                  ← page-dates.ts（頁ごとの最終更新の日）/ publications-ld.ts（業績の JSON-LD）
     ├── layouts/BaseLayout.astro
     ├── components/
@@ -99,10 +99,10 @@ GitHub Actions が `bib → json → build → Pages` を回します。
 ## Design rules
 
 - **Pages**: 4 柱 (profile / publications / resources / contact) + top を核に、about・404・services・legal・lab を加えた構成（中国語版は top / profile / services / contact / guide / privacy）。JA / EN / ZH-CN の 3 言語。むやみに増設しない
-- **Colors**: 白黒基調 + **アクセント 1 色＝藍 `#165e83`**（light。dark は `#7fb3d3`）。藍はリンク・見出しアクセント（h1 縦棒 / h2 下線）・現在地/選択状態・focus リング・検証ラボのチップなど。多色化はしない
+- **Colors**: 白黒基調 + **アクセント 1 色＝緑 `#346034`**（light。dark は `#9ac792`）。緑はリンク・見出しアクセント（h1 縦棒 / h2 下線）・現在地/選択状態・focus リング・検証ラボのチップなど。多色化はしない
 - **Fonts**: 本文＝**UD デジタル教科書体**優先（無ければ **BIZ UDPGothic** に自動フォールバック）。見出し・ナビ・表＝**BIZ UDPGothic** のゴシック固定。Web フォントは **BIZ UDPGothic 400/700 のみ Google Fonts から読込**（`display=swap` + preconnect）。中国語の頁は、端末に在る簡体字のフォントを先頭に置く
-- **Headings**: h1 左寄せ + 藍の左縦棒 / h2 藍の下線 / h3 太字のみ
-- **Links / focus**: リンク＝藍・hover で下線強調・visited も藍系 / focus-visible＝藍のリング
+- **Headings**: h1 左寄せ + 緑の左縦棒 / h2 緑の下線 / h3 太字のみ
+- **Links / focus**: リンク＝緑・hover で下線強調・visited も緑系 / focus-visible＝緑のリング
 - **No**: パララックス・カルーセル・大型顔写真・ロゴ・派手なアニメーション（画像は最小）
 
 ## Features
