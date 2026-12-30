@@ -12,18 +12,20 @@ const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 
 // The visible questions and the FAQPage markup both come from this list.
-const faq: { q: string; a: string }[] = [
+const faq: { q: string; a: string; aHtml?: string }[] = [
   {
     "q": "Do I need to collect the court decisions myself?",
     "a": "I collect the decisions that the courts publish. If you want to use decisions from a case-law database, please give me only those that you have the right to use. Please check the database's terms of use to see whether you may give them to me."
   },
   {
     "q": "Do you keep my materials confidential?",
-    "a": "Yes. I keep unpublished materials and data confidential. I can also sign a non-disclosure agreement (NDA). When I receive your materials, I tell you what I will delete and when. After delivery, or after a cancellation, I delete them and then tell you. If we make no contract, I also delete them, and I tell you if you ask. I keep the documents that the law requires, such as quotes and invoices. I handle personal data on an encrypted computer and in storage that only I can open. Please ask me if you need the details. I may use outside services for email, file storage, and payments. Some of these providers are outside Japan."
+    "a": "Yes. I keep unpublished materials and data confidential. I can also sign a non-disclosure agreement (NDA). When I receive your materials, I tell you what I will delete and when. After delivery, or after a cancellation, I delete them and then tell you. If we make no contract, I also delete them, and I tell you if you ask. I keep the documents that the law requires, such as quotes and invoices. I handle personal data on an encrypted computer and in storage that only I can open. Please ask me if you need the details. I may use outside services for email, file storage, and payments. Some of these providers are outside Japan.",
+    "aHtml": "Yes. I keep unpublished materials and data confidential. I can also sign <strong>a non-disclosure agreement (NDA)</strong>. When I receive your materials, I tell you what I will delete and when. After delivery, or after a cancellation, I delete them and then tell you. If we make no contract, I also delete them, and I tell you if you ask. I keep the documents that the law requires, such as quotes and invoices. I handle personal data on an encrypted computer and in storage that only I can open. Please ask me if you need the details. I may use outside services for email, file storage, and payments. Some of these providers are outside Japan."
   },
   {
     "q": "Do you put my materials into generative AI?",
-    "a": "I may use outside generative AI services to code the items and to draft text. First I tell you which service I would use and which part of your materials I would put in. I put your materials in only with your consent. If I do not put them in, the fee and the time may change. If they change, I write this in the quote. If I use AI on decisions that I collected, the report names the service, the task, and what a person checked."
+    "a": "I may use outside generative AI services to code the items and to draft text. First I tell you which service I would use and which part of your materials I would put in. I put your materials in only with your consent. If I do not put them in, the fee and the time may change. If they change, I write this in the quote. If I use AI on decisions that I collected, the report names the service, the task, and what a person checked.",
+    "aHtml": "I may use outside generative AI services to code the items and to draft text. First I tell you which service I would use and which part of your materials I would put in. I put your materials in <strong>only with your consent</strong>. If I do not put them in, the fee and the time may change. If they change, I write this in the quote. If I use AI on decisions that I collected, the report names the service, the task, and what a person checked."
   },
   {
     "q": "Do I need to name the analyst in my paper?",
@@ -88,23 +90,23 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="#fees">Fees</a> / <a href="#examples">Research examples</a> / <a href="#statistics">Statistical consultation and analysis</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
   </p>
   <p>
-    I code court decisions, contracts, internal rules, meeting minutes, free-text survey answers, and other documents. Coding means recording the same set of items for each document. Then I count the results and report the patterns in tables and figures. A basic analysis (up to 50 long documents) is ¥110,000. I quote separately for short survey answers. A statistical consultation (60 minutes) is ¥27,500. I am Masahiro Sadamura. I study court judgments, and I do all the work myself.
+    I code court decisions, contracts, internal rules, meeting minutes, free-text survey answers, and other documents. Coding means recording the same set of items for each document. Then I count the results and <strong>report the patterns in tables and figures</strong>. A <strong>basic analysis (up to 50 long documents) is ¥110,000</strong>. I quote separately for short survey answers. A statistical consultation (60 minutes) is ¥27,500. I am Masahiro Sadamura. I study court judgments, and I do all the work myself.
   </p>
   <p>
-    <strong>I have passed the Japanese bar examination, but I am not a licensed attorney.</strong> I do not predict the outcome of individual cases, and I do not give legal advice (Attorney Act, Art. 72). I also do not accept requests to choose court decisions for a specific case or to apply an analysis to it. What I deliver is a table of the collected documents, coded item by item, and the overall pattern.
+    I have passed the Japanese bar examination, but I am not a licensed attorney. I do not predict the outcome of individual cases, and I do not give legal advice (Attorney Act, Art. 72). I also do not accept requests to choose court decisions for a specific case or to apply an analysis to it. What I deliver is a table of the collected documents, coded item by item, and the overall pattern.
   </p>
   <h2 id="what">What I can do</h2>
   <ul>
-    <li><strong>Researchers and graduate students</strong> (law, psychology, sociology, and other fields): I collect court decisions and code the features of each case and its outcome. Then I use statistics to test how they are related. I also classify meeting minutes and free-text survey answers (content analysis, text mining). I record how I collected the documents and defined the items, so that you can write your methods section</li>
-    <li><strong>Law firms</strong>: For one type of case, I show which facts the courts named and how often each outcome occurred. I give you a data table and summary counts. You can use them for study meetings at your firm, papers, and books</li>
-    <li><strong>Corporate legal departments and research institutions</strong>: I code and count contract clauses, internal rules, meeting minutes, and free-text survey answers. I also compare the results by year and by department</li>
+    <li>Researchers and graduate students (law, psychology, sociology, and other fields): I collect court decisions and code the features of each case and its outcome. Then I use statistics to test how they are related. I also classify meeting minutes and free-text survey answers (content analysis, text mining). I record how I collected the documents and defined the items, <strong>so that you can write your methods section</strong></li>
+    <li>Law firms: For one type of case, I show <strong>which facts the courts named and how often each outcome occurred</strong>. I give you a data table and summary counts. You can use them for study meetings at your firm, papers, and books</li>
+    <li>Corporate legal departments and research institutions: I code and count contract clauses, internal rules, meeting minutes, and free-text survey answers. I also compare the results by year and by department</li>
   </ul>
   <h2 id="deliverables">What you receive</h2>
   <ul>
-    <li><strong>Report</strong>: It gives the question, how I collected and selected the documents, and how I defined and coded the items. It gives the tables, the figures, and the findings. It also states what the data cannot show</li>
-    <li><strong>Data table</strong> (Excel or CSV): Each row is one document with its coded items. You can count the data again yourself</li>
-    <li><strong>Analysis scripts</strong> (R or Python): These are the scripts I used for the analysis. I also write down the data and the environment they need</li>
-    <li><strong>Recheck of the coding</strong>: I code some of the documents a second time. The report shows how often the two results agree</li>
+    <li>Report: It gives the question, how I collected and selected the documents, and how I defined and coded the items. It gives the tables, the figures, and the findings. It also states what the data cannot show</li>
+    <li>Data table (Excel or CSV): Each row is one document with its coded items. You can count the data again yourself</li>
+    <li>Analysis scripts (R or Python): These are the scripts I used for the analysis. I also write down the data and the environment they need</li>
+    <li>Recheck of the coding: I code some of the documents a second time. The report shows <strong>how often the two results agree</strong></li>
   </ul>
   <p>
     The analysis scripts and the recheck of the coding come with the detailed analysis (up to 200 documents) and the large analysis. They do not come with the basic analysis (up to 50 documents). You can choose the detailed analysis even for 50 documents or fewer.
@@ -116,28 +118,28 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>Service</th><th>Fee</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Basic analysis</strong> (up to 50 documents, about 3 weeks): 1 question, a list of items (codebook), summary tables and figures, a report of about 3 pages, and a data table</td><td>¥110,000</td></tr>
-        <tr><td><strong>Detailed analysis</strong> (up to 200 documents, about 2 months): everything in the basic analysis, plus a recheck of the coding, statistical analysis, and analysis scripts</td><td>¥330,000</td></tr>
-        <tr><td><strong>Large analysis</strong> (about 1,000 documents; the quote states the time): classification by machine learning (a recheck of the coding and analysis scripts are included)</td><td>from ¥550,000</td></tr>
-        <tr><td><strong>Statistical consultation</strong> (60 minutes, online)</td><td>¥27,500</td></tr>
-        <tr><td><strong>Statistical analysis</strong> (one question in one study, about 2 weeks): tests or regression (analysis scripts and a draft of the methods and results text are included)</td><td>¥77,000</td></tr>
-        <tr><td><strong>Statistical analysis</strong> (one question in one study, about 3 weeks): SEM or multilevel analysis, with the analysis scripts and a draft of the methods and results text. Or experimental design, with a draft plan and a sample size calculation (without scripts or draft text)</td><td>¥110,000</td></tr>
+        <tr><td>Basic analysis (up to 50 documents, about 3 weeks): 1 question, a list of items (codebook), summary tables and figures, a report of about 3 pages, and a data table</td><td>¥110,000</td></tr>
+        <tr><td>Detailed analysis (up to 200 documents, about 2 months): everything in the basic analysis, plus a recheck of the coding, statistical analysis, and analysis scripts</td><td>¥330,000</td></tr>
+        <tr><td>Large analysis (about 1,000 documents; the quote states the time): classification by machine learning (a recheck of the coding and analysis scripts are included)</td><td>from ¥550,000</td></tr>
+        <tr><td>Statistical consultation (60 minutes, online)</td><td>¥27,500</td></tr>
+        <tr><td>Statistical analysis (one question in one study, about 2 weeks): tests or regression (analysis scripts and a draft of the methods and results text are included)</td><td>¥77,000</td></tr>
+        <tr><td>Statistical analysis (one question in one study, about 3 weeks): SEM or multilevel analysis, with the analysis scripts and a draft of the methods and results text. Or experimental design, with a draft plan and a sample size calculation (without scripts or draft text)</td><td>¥110,000</td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    I count only the long documents I code, such as court decisions and contracts. The fee includes the work of finding and selecting decisions that the courts publish. I quote separately when there are very many candidates, and for short free-text answers. If your materials do not go into generative AI, the fee and the time may change. In every case, I tell you the total before you order. I also quote separately if you change the materials or the question after I start. The same applies if the number of documents goes over the number set in the quote.
+    I count only the long documents I code, such as court decisions and contracts. <strong>The fee includes the work of finding and selecting decisions</strong> that the courts publish. I quote separately when there are very many candidates, and for short free-text answers. If your materials do not go into generative AI, the fee and the time may change. In every case, I tell you the total before you order. I also quote separately if you change the materials or the question after I start. The same applies if the number of documents goes over the number set in the quote.
   </p>
   <p>
-    I subtract the consultation fee (¥27,500) once if you order an analysis for the same study within 6 months, counted from the day of the consultation. This applies to statistical analysis and to data analysis. The quote shows the deduction and the amount you pay.
+    <strong>I subtract the consultation fee (¥27,500) once</strong> if you order an analysis for the same study within 6 months, counted from the day of the consultation. This applies to statistical analysis and to data analysis. The quote shows the deduction and the amount you pay.
   </p>
   <h2 id="steps">Steps and time</h2>
   <ul>
-    <li><strong>Ask</strong>: I ask about your question, the type and number of documents, and your preferred delivery date. Then I send you a quote</li>
-    <li><strong>Design the items</strong>: I make a list of the items I will count (a codebook) and show it to you. If you want to change anything, please tell me at this stage</li>
-    <li><strong>Code</strong>: I code the documents one by one. For the detailed and large analyses, I code some of the documents again and compare the two results</li>
-    <li><strong>Count</strong>: I count the results and make tables and figures. In the detailed and large analyses, I also run the statistical analysis</li>
-    <li><strong>Deliver</strong>: I give you the report and the data table</li>
+    <li>Ask: I ask about your question, the type and number of documents, and your preferred delivery date. Then I send you a quote</li>
+    <li>Design the items: I make a list of the items I will count (a codebook) and <strong>show it to you</strong>. If you want to change anything, please tell me at this stage</li>
+    <li>Code: I code the documents one by one. For the detailed and large analyses, I code some of the documents again and compare the two results</li>
+    <li>Count: I count the results and make tables and figures. In the detailed and large analyses, I also run the statistical analysis</li>
+    <li>Deliver: I give you the report and the data table</li>
   </ul>
   <p>
     The times above are estimates. I count them from the day when I have confirmed your payment and received the necessary materials. The quote states the deadline. When I collect the decisions myself, the deadline includes the time for collecting them. If I cannot take the work right away, the quote also tells you when I can.
@@ -168,10 +170,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <h2 id="statistics">Statistical consultation and analysis</h2>
   <p>
-    A consultation is 60 minutes for ¥27,500. One analysis is from ¥77,000. The <a href="#fees">fee section</a> above gives the time and the rule for subtracting the consultation fee.
+    A <strong>consultation is 60 minutes for ¥27,500</strong>. One analysis is from ¥77,000. The <a href="#fees">fee section</a> above gives the time and the rule for subtracting the consultation fee.
   </p>
   <p>
-    I analyze data from experiments and surveys. The methods are statistical tests, regression, path analysis, and structural equation modeling (SEM, with lavaan in R). I also do multilevel analysis, experimental design, and power analysis. You receive tables and figures of the results, the analysis scripts, and a draft methods and results text for your paper. One analysis answers one question in one study. If you order only experimental design, you receive a draft plan and a sample size calculation. The scripts and the draft text are not included. The quote states the analyses and what you receive. For methods that are not in the fee table, the quote states the fee and the time.
+    I analyze data from experiments and surveys. The methods are statistical tests, regression, path analysis, and structural equation modeling (SEM, with lavaan in R). I also do multilevel analysis, experimental design, and power analysis. You receive tables and figures of the results, <strong>the analysis scripts, and a draft methods and results text</strong> for your paper. One analysis answers one question in one study. If you order only experimental design, you receive a draft plan and a sample size calculation. The scripts and the draft text are not included. The quote states the analyses and what you receive. For methods that are not in the fee table, the quote states the fee and the time.
   </p>
   <p>
     In a consultation (60 minutes, online), you can ask about the analysis plan, statistical power, and replies to reviewers' comments. After I confirm your payment, we choose a date and time together. The consultation takes place within 14 days, counted from the day I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation.
@@ -182,7 +184,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <ul>
     <li>I use computers to study court judgments. I do every step myself, from reading the decisions and designing the items to statistics and machine learning</li>
-    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). These include papers in university bulletins and peer-reviewed conference proceedings</li>
+    <li>I have <strong>23 peer-reviewed publications in psychology and law</strong> (as of December 2026). These include papers in university bulletins and peer-reviewed conference proceedings</li>
     <li>I was a reviewer for the international journal Sage Open (SAGE) in 2026. In 2021, as a student editor, I reviewed work submitted to The University of Tokyo Law Review</li>
   </ul>
   <p>
@@ -194,7 +196,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     faq.map((f) => (
       <>
         <h3>{f.q}</h3>
-        <p>{f.a}</p>
+        <p set:html={f.aHtml ?? f.a} />
       </>
     ))
   }
@@ -207,8 +209,8 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="/en/contact">Inquiry</a> → quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
   </p>
   <ul>
-    <li>Inquiries and quotes are free</li>
-    <li>I accept requests from outside Japan. You can pay by Wise in USD, EUR, GBP, or SGD</li>
+    <li>Inquiries and <strong>quotes are free</strong></li>
+    <li>I accept <strong>requests from outside Japan</strong>. You can pay by Wise in USD, EUR, GBP, or SGD</li>
     <li>After you accept the quote, please pay the full amount before I start. The same applies to law firms. The payment methods are in <a href="/en/services#how-to-order">"How it works" on the Services page</a></li>
     <li>If you use research funds from a university or a research institution, please contact me before the quote. Tell me when you expect to pay, who will pay, and whose name to put on the documents</li>
     <li>The quote states the start date and the deadline. It also states, for each stage of the work, how we settle the fee if you cancel</li>

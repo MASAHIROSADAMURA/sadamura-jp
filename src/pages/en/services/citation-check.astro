@@ -12,14 +12,16 @@ const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 
 // The visible questions and the FAQPage markup both come from this list.
-const faq: { q: string; a: string }[] = [
+const faq: { q: string; a: string; aHtml?: string }[] = [
   {
     "q": "Can you check citations from any generative AI?",
-    "a": "Yes. I accept answers from ChatGPT, Gemini, Claude, Copilot, and any other generative AI. I also accept drafts and research notes written with AI. I check Japanese court decisions and statutes, and scholarship written in Japanese."
+    "a": "Yes. I accept answers from ChatGPT, Gemini, Claude, Copilot, and any other generative AI. I also accept drafts and research notes written with AI. I check Japanese court decisions and statutes, and scholarship written in Japanese.",
+    "aHtml": "Yes. I accept <strong>answers from ChatGPT, Gemini, Claude, Copilot, and any other generative AI</strong>. I also accept drafts and research notes written with AI. I check Japanese court decisions and statutes, and scholarship written in Japanese."
   },
   {
     "q": "If you cannot find a citation, do you report that it does not exist?",
-    "a": "No. I report the result as not confirmed. I show where I looked and where to look next (holding library, subscription database, remote copying). The courts' case-law search does not hold every decision. An empty search result alone does not prove that a source does not exist."
+    "a": "No. I report the result as not confirmed. I show where I looked and where to look next (holding library, subscription database, remote copying). The courts' case-law search does not hold every decision. An empty search result alone does not prove that a source does not exist.",
+    "aHtml": "No. I report the result as not confirmed. I show <strong>where I looked and where to look next</strong> (holding library, subscription database, remote copying). The courts' case-law search does not hold every decision. An empty search result alone does not prove that a source does not exist."
   },
   {
     "q": "Can you also check whether a citation supports my argument?",
@@ -75,29 +77,25 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="#sample">Sample report</a> / <a href="#fees">Fees and time</a> / <a href="#self-check">How to check a citation yourself</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
   </p>
   <p>
-    I check whether the Japanese cases, statutes, and scholarly sources cited by ChatGPT and other generative AI exist. I look up each citation and open the original when I can. I give you the results in a report. The fee is ¥33,000 (tax included) for up to 5 citations. If online checks are enough for up to 5 citations, I deliver within 3 business days. I count them from the business day after I confirm your payment. With a printed source or more than 5 citations, the quote tells you the delivery date. I am Masahiro Sadamura. I study court judgments, and I do all the work myself.
+    I check whether the Japanese cases, statutes, and scholarly sources cited by ChatGPT and other generative AI exist. I <strong>look up each citation and open the original</strong> when I can. I give you the results in a report. The fee is <strong>¥33,000 (tax included) for up to 5 citations</strong>. If online checks are enough for up to 5 citations, I deliver within 3 business days. I count them from the business day after I confirm your payment. With a printed source or more than 5 citations, the quote tells you the delivery date. I am Masahiro Sadamura. I study court judgments, and I do all the work myself.
   </p>
   <p>
     I work for lawyers, law firm staff, corporate legal departments, researchers, and editors. I cover Japanese court decisions and statutes, and scholarship written in Japanese. Examples are papers, books, case commentaries (hanrei hyōshaku), and commentaries by the drafters of a law. For sources that exist only on paper, I check the original at the National Diet Library or another library when I can. When I have seen the original, the report says where to find it. If I have seen only a catalog entry, the report gives any location I know. If your text quotes the source, the report also gives the matching passage when I find it. If I cannot see the original, the report says where I looked and where to look next.
   </p>
   <p>
-    <strong>I have passed the Japanese bar examination, but I am not a licensed attorney.</strong> I check only whether a citation exists and whether it matches the original. I do not give legal advice on individual cases (Attorney Act, Art. 72).
+    I have passed the Japanese bar examination, but I am not a licensed attorney. I check only whether a citation exists and whether it matches the original. I do not give legal advice on individual cases (Attorney Act, Art. 72).
   </p>
   <h2 id="scope">What I check and what I do not check</h2>
   <p>
-    I check citations in AI answers, drafts, research notes, and manuscripts. Examples are a case-law memo, an internal memo, a list of prior studies, and a paper or book manuscript. I also accept citations in documents that relate to a lawsuit or a dispute. For those, please send only the citations and the quoted text. I also check manuscripts when you do not know whether AI was used. The fee is the same.
+    I check citations in AI answers, drafts, research notes, and manuscripts. Examples are a case-law memo, an internal memo, a list of prior studies, and a paper or book manuscript. I also accept citations in documents that relate to a lawsuit or a dispute. For those, please send only the citations and the quoted text. I also check <strong>manuscripts when you do not know whether AI was used</strong>. The fee is the same.
   </p>
-  <p>
-    <strong>What I check</strong>
-  </p>
+  <h3>What I check</h3>
   <ul>
-    <li><strong>Existence</strong>: whether the cited case, statute, or source exists</li>
-    <li><strong>Bibliographic details</strong>: whether they match the original. For a case, I check the court, date, case number, and reporter. For a statute, I check the name of the law and the article, paragraph, and item. For a paper or a book, I check the author, title, journal or book title, volume and issue, pages, and year</li>
-    <li><strong>Quoted text</strong>: whether the words quoted in your document match the original. If I find the passage, I show it and point out any differences. If I cannot find it, I say so</li>
+    <li>Existence: whether the cited case, statute, or source exists</li>
+    <li>Bibliographic details: whether they match the original. For a case, I check the court, date, case number, and reporter. For a statute, I check the name of the law and the article, paragraph, and item. For a paper or a book, I check the author, title, journal or book title, volume and issue, pages, and year</li>
+    <li>Quoted text: whether the words quoted in your document match the original. If I find the passage, <strong>I show it and point out any differences</strong>. If I cannot find it, I say so</li>
   </ul>
-  <p>
-    <strong>What I do not check</strong>
-  </p>
+  <h3>What I do not check</h3>
   <ul>
     <li>Whether an AI summary or explanation matches the content of the original (I do check text quoted from the original)</li>
     <li>Whether the citation supports your argument or conclusion</li>
@@ -106,7 +104,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <h2 id="sample">Sample report</h2>
   <p>
-    For each citation, I report where I looked and what I found. I give the location of the source as far as I know it. If your text quotes the source, I show the passage when I find it. If a decision has headings, I also name the heading above the passage. The AI answer and the report below are fictional examples. Court names, case numbers, authors, and titles are shown as symbols.
+    For each citation, I report <strong>where I looked and what I found</strong>. I give the location of the source as far as I know it. If your text quotes the source, I show the passage when I find it. If a decision has headings, I also name the heading above the passage. The AI answer and the report below are fictional examples. Court names, case numbers, authors, and titles are shown as symbols.
   </p>
   <blockquote>
     <p>Example of an AI answer (fictional): On this point, the ○○ High Court stated "……" in its judgment of ○ ○, Reiwa ○ (Reiwa ○ (Ne) No. ○). The Supreme Court also stated "……" in its judgment of ○ ○, Heisei ○ (Heisei ○ (Ju) No. ○). Article ○, paragraph ○ of the ○○ Act provides "……". Author A, "(title of the paper)," ○○ Journal vol. 12, no. 3, p. 45 (20XX), takes the same view. So does Author B, (title of the book) (○○ Publishing, 20XX), p. ○.</p>
@@ -129,11 +127,11 @@ const servicesLd = buildServiceLd(serviceDefs, {
     </table>
   </div>
   <ul>
-    <li><strong>Exists, matches</strong>: I opened the original. The details and the quoted text both match. If a citation has no quoted text, I check only that the source exists and that the details match. I say so in the report</li>
-    <li><strong>Exists, but the quoted text differs</strong>: The source exists, and the details match. The quoted text is not in the original, or it differs from the original text. If it differs, I put the original text next to it</li>
-    <li><strong>Wrong details</strong>: The source exists. A detail such as the case number, volume, page, or year is wrong, so I give the correct details</li>
-    <li><strong>Existence and details confirmed, text not seen</strong>: A catalog or a similar record confirms the source and its details. I also say where you can see the text, as far as I know</li>
-    <li><strong>Not confirmed</strong>: I did not find the source where I looked. An empty search result alone does not prove that a source does not exist. I report where I looked and where to look next. For a statute, if the cited article or paragraph is not in the law, I write that it is not there. Sometimes the cited case number leads to a different case, or the cited volume and page show a different article. I report this too</li>
+    <li>Exists, matches: I opened the original. The details and the quoted text both match. If a citation has no quoted text, I check only that the source exists and that the details match. I say so in the report</li>
+    <li>Exists, but the quoted text differs: The source exists, and the details match. The quoted text is not in the original, or it differs from the original text. If it differs, I put the original text next to it</li>
+    <li>Wrong details: The source exists. A detail such as the case number, volume, page, or year is wrong, so <strong>I give the correct details</strong></li>
+    <li>Existence and details confirmed, text not seen: A catalog or a similar record confirms the source and its details. I also say where you can see the text, as far as I know</li>
+    <li>Not confirmed: I did not find the source where I looked. An empty search result alone does not prove that a source does not exist. I report where I looked and where to look next. For a statute, if the cited article or paragraph is not in the law, I write that it is not there. Sometimes the cited case number leads to a different case, or the cited volume and page show a different article. I report this too</li>
   </ul>
   <h2 id="fees">Fees and time (tax included)</h2>
   <div class="table-scroll">
@@ -142,8 +140,8 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>Service</th><th>Fee</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Up to 5 citations</strong> (3 business days if online checks are enough): a report with the result for each citation</td><td>¥33,000</td></tr>
-        <tr><td><strong>Each additional citation</strong></td><td>¥5,500</td></tr>
+        <tr><td>Up to 5 citations (<strong>3 business days if online checks are enough</strong>): a report with the result for each citation</td><td>¥33,000</td></tr>
+        <tr><td>Each additional citation</td><td>¥5,500</td></tr>
       </tbody>
     </table>
   </div>
@@ -154,7 +152,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     The 3 business days apply to up to 5 citations that I can report from online checks alone. This includes citations that I could not confirm. Some citations need a printed source, such as a case-law journal, a book, or material that is not digitized. Then, or with more than 5 citations, the quote tells you the delivery date. If I cannot take the work right away, the quote also tells you when I can. The fee does not include the actual cost of copying or ordering printed sources. You pay that cost separately. I tell you the amount and the payment date first, and I order only after you agree.
   </p>
   <p>
-    I count each court decision, each article of a statute, and each scholarly work as one citation. For the same decision or scholarly work, every 3 passages count as one citation. For example, 5 passages count as 2 citations. The same counting rules apply to citations that I could not confirm. Some decisions are only in a subscription database that I cannot open. For these, I report what I could confirm, the name of the database, and any number I found. The quote tells you the number of citations and the total before I start.
+    I count each court decision, each article of a statute, and each scholarly work as one citation. For the same decision or scholarly work, every 3 passages count as one citation. For example, 5 passages count as 2 citations. The same counting rules apply to citations that I could not confirm. Some decisions are only in a subscription database that I cannot open. For these, I report what I could confirm, the name of the database, and any number I found. The quote tells you the number of citations and <strong>the total before I start</strong>.
   </p>
   <p>
     I count the days from the business day after I confirm your payment. Business days exclude Saturdays, Sundays, Japanese public holidays, and the year-end and New Year period (December 29 to January 3).
@@ -170,7 +168,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     For cases, there are U.S. numbers. The Stanford researchers asked 20 models about facts of U.S. federal court cases. Four of these models came out in September 2026: Gemini 3.8 Flash, GPT-6.1 Sol, Claude Sonnet 5.5, and GPT-6 Luna. For these four models, 20% to 62% of the answers differed from the facts (<a href="https://zou-group.github.io/llm-claims-shelf-life/#C067" target="_blank" rel="noopener">public data</a>). These are numbers for U.S. cases. They are not the share of invented cases.
   </p>
   <p>
-    A real citation still needs a check. In a May 2026 <a href="https://blog.citp.princeton.edu/2026/05/27/can-ai-reduce-burdens-on-courts-by-automatically-verifying-citations/" target="_blank" rel="noopener">article</a>, Princeton University researchers sorted errors in case citations into 5 types. The case does not exist. The case name is wrong. The page is wrong. The quotation is wrong. The citation gets the content of the case wrong. They write that a database can find the first two. The other three need the decision itself.
+    A real citation still needs a check. In a May 2026 <a href="https://blog.citp.princeton.edu/2026/05/27/can-ai-reduce-burdens-on-courts-by-automatically-verifying-citations/" target="_blank" rel="noopener">article</a>, Princeton University researchers sorted errors in case citations into 5 types. The case does not exist. The case name is wrong. The page is wrong. The quotation is wrong. The citation gets the content of the case wrong. They write that a database can find the first two. The other three <strong>need the decision itself</strong>.
   </p>
   <p>
     In a 2023 U.S. case, cases that did not exist were submitted to a court. According to the <a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf" target="_blank" rel="noopener">order</a> of a federal court in New York, a lawyer had asked ChatGPT whether the cases were real. ChatGPT answered that they were real and could be found in databases and reporters. Asking the AI again is not a check.
@@ -180,30 +178,30 @@ const servicesLd = buildServiceLd(serviceDefs, {
     You can check a lot yourself with free official tools. Look up the cited case number. Or open the cited volume and page of the journal, or the DOI. Then see what is really there. Some tools and linked pages are in Japanese only.
   </p>
   <ol>
-    <li><strong>Write down the details</strong>: For a case, note the court, the date, the case number, and the reporter. For a statute, note the name, the article, the paragraph, and the date, if you know it. For a paper or a book, note the author, title, journal, volume and issue, pages, and DOI. Copy the Japanese names and the quoted text exactly</li>
-    <li><strong>Search</strong>
+    <li>Write down the details: For a case, note the court, the date, the case number, and the reporter. For a statute, note the name, the article, the paragraph, and the date, if you know it. For a paper or a book, note the author, title, journal, volume and issue, pages, and DOI. Copy the Japanese names and the quoted text exactly</li>
+    <li>Search
       <ul>
-        <li><strong>Cases</strong>: The courts' <a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener">case-law search</a> has a Japanese screen only. Search first by the case number alone, in the row 事件番号. Choose the era, the year, and the code (符号), type the number, and press 検索. For example, Reiwa 5 (Ne) No. 123 has four parts: 令和, 5, ネ, and 123. Case numbers use era years. Reiwa (令和) began in 2019, Heisei (平成) in 1989, and Shōwa (昭和) in 1926. If nothing appears, clear all four parts. Then search by the date (裁判年月日) and the court (裁判所名). If you enter the number and the date together, one wrong character can hide a real case. Also check that the code fits the court. In civil cases, 受 (ju) is a Supreme Court code and ネ (ne) is a High Court code. ワ (wa) is mainly a District Court code. See the courts' <a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">list of codes</a></li>
-        <li><strong>Statutes</strong>: <a href="https://www.japaneselawtranslation.go.jp/en/" target="_blank" rel="noopener">Japanese Law Translation</a> is a Ministry of Justice website. It has English translations of many laws, but not all. The site says that the translations are not official texts and that only the Japanese text has legal effect. You can read the Japanese text in the <a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov law search</a> (Japanese screen only). There you can choose a date and see the text in force on that date. For Acts and Cabinet Orders, the dates start on August 1, 2015. For ministerial ordinances, they start on October 1, 2016. Local ordinances, public notices, and circulars are not included. For older or repealed laws, see the National Diet Library's <a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">index of Japanese laws</a></li>
-        <li><strong>Papers and books</strong>: For a paper with a DOI, add the DOI after https://doi.org/ and open the page. If the DOI already starts with https://doi.org/, open that link. Check that the title and the author match the citation. With no DOI, search by title in <a href="https://cir.nii.ac.jp/?lang=en" target="_blank" rel="noopener">CiNii Research</a>, <a href="https://www.jstage.jst.go.jp/browse/-char/en" target="_blank" rel="noopener">J-STAGE</a>, or <a href="https://ndlsearch.ndl.go.jp/en/" target="_blank" rel="noopener">NDL Search</a>. For a book, use NDL Search or CiNii Research. All three have English screens. A paper with no DOI can still be real</li>
+        <li>Cases: The courts' <a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener">case-law search</a> has a Japanese screen only. Search first by the case number alone, in the row 事件番号. Choose the era, the year, and the code (符号), type the number, and press 検索. For example, Reiwa 5 (Ne) No. 123 has four parts: 令和, 5, ネ, and 123. Case numbers use era years. Reiwa (令和) began in 2019, Heisei (平成) in 1989, and Shōwa (昭和) in 1926. If nothing appears, clear all four parts. Then search by the date (裁判年月日) and the court (裁判所名). If you enter the number and the date together, one wrong character can hide a real case. Also check that the code fits the court. In civil cases, 受 (ju) is a Supreme Court code and ネ (ne) is a High Court code. ワ (wa) is mainly a District Court code. See the courts' <a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">list of codes</a></li>
+        <li>Statutes: <a href="https://www.japaneselawtranslation.go.jp/en/" target="_blank" rel="noopener">Japanese Law Translation</a> is a Ministry of Justice website. It has English translations of many laws, but not all. The site says that the translations are not official texts and that only the Japanese text has legal effect. You can read the Japanese text in the <a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov law search</a> (Japanese screen only). There you can choose a date and see the text in force on that date. For Acts and Cabinet Orders, the dates start on August 1, 2015. For ministerial ordinances, they start on October 1, 2016. Local ordinances, public notices, and circulars are not included. For older or repealed laws, see the National Diet Library's <a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">index of Japanese laws</a></li>
+        <li>Papers and books: For a paper with a DOI, add the DOI after https://doi.org/ and open the page. If the DOI already starts with https://doi.org/, open that link. Check that the title and the author match the citation. With no DOI, search by title in <a href="https://cir.nii.ac.jp/?lang=en" target="_blank" rel="noopener">CiNii Research</a>, <a href="https://www.jstage.jst.go.jp/browse/-char/en" target="_blank" rel="noopener">J-STAGE</a>, or <a href="https://ndlsearch.ndl.go.jp/en/" target="_blank" rel="noopener">NDL Search</a>. For a book, use NDL Search or CiNii Research. All three have English screens. A paper with no DOI can still be real</li>
       </ul>
     </li>
-    <li><strong>If you cannot find it</strong>: An empty search result is not proof that a source does not exist. The courts <a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">say</a> that the case-law search does not hold every decision. The National Diet Library's <a href="https://www.ndl.go.jp/data/sakuin" target="_blank" rel="noopener">Japanese Periodicals Index</a> covers selected journals and, as a rule, articles of 3 pages or more. It does not list court decisions. Open the cited volume, issue, and page at a library or on the journal's official page. If something else is there, the citation is more likely to be false</li>
-    <li><strong>If you find it</strong>: Check whether the quoted text is in the source. You need the quotation in Japanese for this. A translation in your browser helps you find the section, but it cannot confirm the exact words. In a PDF, search for a short phrase from the quotation. An image-only PDF cannot be searched, so someone must read it. In a court decision, also check whether the passage is the court's reasoning or a party's argument</li>
-    <li><strong>Do not ask the AI again</strong>: It may say that a nonexistent source is real, as in the case above</li>
+    <li>If you cannot find it: An empty search result is not proof that a source does not exist. The courts <a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">say</a> that the case-law search does not hold every decision. The National Diet Library's <a href="https://www.ndl.go.jp/data/sakuin" target="_blank" rel="noopener">Japanese Periodicals Index</a> covers selected journals and, as a rule, articles of 3 pages or more. It does not list court decisions. Open the cited volume, issue, and page at a library or on the journal's official page. If something else is there, the citation is more likely to be false</li>
+    <li>If you find it: Check whether the quoted text is in the source. You need the quotation in Japanese for this. A translation in your browser helps you find the section, but it cannot confirm the exact words. In a PDF, search for a short phrase from the quotation. An image-only PDF cannot be searched, so someone must read it. In a court decision, also check whether the passage is the court's reasoning or a party's argument</li>
+    <li>Do not ask the AI again: It may say that a nonexistent source is real, as in the case above</li>
   </ol>
   <p>
     In Google Scholar results, some lines are marked [CITATION]. Other papers cite these sources, but Google has not found them online (<a href="https://scholar.google.com/intl/en/scholar/help.html" target="_blank" rel="noopener">help</a>). Such a line alone does not confirm that the source exists.
   </p>
   <h2 id="steps">How I work</h2>
   <p>
-    The list of citations has the cases, statutes, and sources you want me to check, with the text quoted from them. If your document quotes no text, the source details are enough. If you have only a translation of the quoted text, please say so. I can still check whether the source exists and whether the details match. To check the exact words, I need the Japanese text. Use the same kind of list if you do not know whether AI was used. For a statute, tell me the point in time if you know it. If your document does not relate to a lawsuit or a dispute, you may paste the AI answer. Please remove personal and unpublished information first.
+    The list of citations has the cases, statutes, and sources you want me to check, with the text quoted from them. If your document quotes no text, the source details are enough. If you have only a translation of the quoted text, please say so. <strong>I can still check whether the source exists</strong> and whether the details match. To check the exact words, I need the Japanese text. Use the same kind of list if you do not know whether AI was used. For a statute, tell me the point in time if you know it. If your document does not relate to a lawsuit or a dispute, you may paste the AI answer. Please remove personal and unpublished information first.
   </p>
   <p>
     I keep unpublished manuscripts and materials confidential. I can also sign a non-disclosure agreement (NDA). When I receive your text, I tell you what I will delete and when. After delivery, or after a cancellation, I delete it and then tell you. If we make no contract, I also delete it, and I tell you if you ask. I keep the documents that the law requires, such as quotes and invoices. I handle personal data on an encrypted computer and in storage that only I can open. Please ask me if you need the details. I may use outside services for email, file storage, and payments. Some of these providers are outside Japan.
   </p>
   <p>
-    I open the original or a catalog myself and decide whether a source exists. I never decide from an AI answer. I may use outside generative AI services to look for where a source is held. First I tell you which service I would use and what I would put in. I put in the text you sent only with your consent.
+    I open the original or a catalog myself and decide whether a source exists. I never decide from an AI answer. I may use outside generative AI services to look for where a source is held. First I tell you which service I would use and what I would put in. I put in the text you sent <strong>only with your consent</strong>.
   </p>
 
   <h2 id="faq">Frequently asked questions</h2>
@@ -211,7 +209,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     faq.map((f) => (
       <>
         <h3>{f.q}</h3>
-        <p>{f.a}</p>
+        <p set:html={f.aHtml ?? f.a} />
       </>
     ))
   }
@@ -222,7 +220,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <ul>
     <li>I use computers to study court judgments. I gave an oral presentation at the 15th East Asian Association of Psychology and Law Conference (December 20, 2026). It was a text analysis of 1,012 Japanese judgments on directors' liability</li>
-    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). These include papers in university bulletins and peer-reviewed conference proceedings</li>
+    <li>I have <strong>23 peer-reviewed publications in psychology and law</strong> (as of December 2026). These include papers in university bulletins and peer-reviewed conference proceedings</li>
   </ul>
   <p>
     You can read about my background on the <a href="/en/profile">Profile page</a>. My papers and presentations are on the <a href="/en/publications">Publications page</a>.
@@ -235,8 +233,8 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="/en/contact">Inquiry</a> → quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
   </p>
   <ul>
-    <li>Inquiries and quotes are free</li>
-    <li>I accept requests from outside Japan. You can pay by Wise in USD, EUR, GBP, or SGD</li>
+    <li>Inquiries and <strong>quotes are free</strong></li>
+    <li>I accept <strong>requests from outside Japan</strong>. You can pay by Wise in USD, EUR, GBP, or SGD</li>
     <li>After you accept the quote, please pay the full amount before I start. The same applies to law firms. The payment methods are in <a href="/en/services#how-to-order">"How it works" on the Services page</a></li>
     <li>If you use research funds from a university or a research institution, please contact me before the quote. Tell me when you expect to pay, who will pay, and whose name to put on the documents</li>
     <li>I look at the number of citations and whether I need printed sources. Then I quote the fee and the delivery date</li>
