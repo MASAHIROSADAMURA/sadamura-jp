@@ -15,8 +15,10 @@ export interface ServiceDef {
   serviceType: string;
   /** Omit when the page has no description for the service. */
   description?: string;
-  /** Set only where the languages differ from the page default. */
+  /** Set only where the languages differ from the page default. An empty list leaves the property out. */
   availableLanguage?: string[];
+  /** Set only where the countries differ from the page default. */
+  areaServed?: { '@type': string; name: string }[];
   offers: ServiceOffer[];
 }
 
@@ -43,8 +45,10 @@ export function buildServiceLd(
     description: s.description,
     inLanguage: inLanguage[opts.lang],
     provider: person,
-    areaServed: opts.areaServed,
-    availableLanguage: s.availableLanguage ?? opts.availableLanguage,
+    areaServed: s.areaServed ?? opts.areaServed,
+    ...((s.availableLanguage ?? opts.availableLanguage).length
+      ? { availableLanguage: s.availableLanguage ?? opts.availableLanguage }
+      : {}),
     offers: s.offers.map((o) => ({
       '@type': 'Offer',
       ...(o.name ? { name: o.name } : {}),

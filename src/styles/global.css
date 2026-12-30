@@ -235,6 +235,9 @@ th, td {
   text-align: left;
   vertical-align: top;
 }
+
+/* Long URLs in a cell wrap instead of widening the page on phones. */
+td a { overflow-wrap: anywhere; }
 th {
   background: var(--color-fg);
   color: var(--color-bg);

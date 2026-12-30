@@ -4,14 +4,15 @@ import MailLink from '@components/MailLink.astro';
 import { SERVICES_PAUSED } from '@data/services-status';
 import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
-// en 版のサービス一覧。サービスの区分と価格は ja / zh 版と同じ。
+// en 版のサービス一覧。サービスの区分と価格は ja 版と同じ。zh 版には 1 と 2 の節が無い。
+// 1 の節の料金は /en/services/law-firms にも載せている。
 // 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の brand サフィックス付き。
-const title = 'Research & Academic Services | Masahiro Sadamura';
+const title = 'Services: AI Search for Law Firms, Bar Exam Coaching, Research | Masahiro Sadamura';
 const description =
-  'Japanese bar exam coaching (in Japanese), and Japan research you can verify: citation audits of AI output, research memos built from primary sources at the National Diet Library, academic editing, data analysis, and one-on-one graduate admissions coaching. No outcome is guaranteed; every citation is checked against the original.';
+  'AI search and local AI for law firms. LinkedIn and personal website management for licensed professionals and M&A advisers. Japanese bar exam coaching, AI citation audits, research memos, and graduate admissions coaching. I do the work myself, and I do not guarantee any outcome.';
 const keywords =
-  'Japan legal research,Japanese case law research,AI citation audit,academic editing Japan,Japanese to English translation,data analysis,graduate admissions Japan,research proposal coaching';
+  'AI search for law firms,local AI for law firms,Japan legal research,Japanese case law research,AI citation audit,academic editing Japan,Japanese to English translation,data analysis,graduate admissions Japan,research proposal coaching';
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -31,16 +32,31 @@ const availableLanguage = ['en', 'ja', 'zh'];
 
 const serviceDefs: ServiceDef[] = [
   {
+    id: 'professionals',
+    availableLanguage: [],
+    areaServed: [{ '@type': 'Country', name: 'Japan' }],
+    name: 'LinkedIn and Personal Website Management for Licensed Professionals and M&A Advisers',
+    serviceType: 'LinkedIn and personal website management',
+    description:
+      'Every month, I write and publish your LinkedIn posts and articles for your personal website. I also measure how your name appears in the answers of Google\'s AI search and ChatGPT. I report the results to you.',
+    offers: [
+      { name: 'LinkedIn and personal website (initial fee)', price: '220000', description: 'LinkedIn and personal website, initial fee: ¥220,000 (tax included)' },
+      { name: 'LinkedIn and personal website (1 month)', price: '99000', description: 'LinkedIn and personal website, monthly fee: ¥99,000 (tax included)' },
+      { name: 'LinkedIn only (initial fee)', price: '55000', description: 'LinkedIn only, initial fee: ¥55,000 (tax included)' },
+      { name: 'LinkedIn only (1 month)', price: '55000', description: 'LinkedIn only, monthly fee: ¥55,000 (tax included)' }
+    ]
+  },
+  {
     id: 'citation-audit',
     name: 'AI Citation Audit',
     serviceType: 'AI Citation Audit',
     description:
-      'I check each citation in your AI-generated text against the primary record and deliver a cross-check report: whether the citation exists, whether its bibliographic details match the original, the relevant passage quoted from the source, and where the source is held. I do not assess whether a citation supports your argument.',
+      'I check each citation in AI answers, drafts, and research notes on Japanese law or Japanese-language scholarship. I check it against the primary record. For every citation, I report whether it exists and whether its bibliographic details match the original. When I can confirm the source, I also give the relevant passage quoted from it and report where it is held. If the quoted passage is not in the source, I say so. When I cannot confirm the source, I report what I found and where to look next. I do not assess whether a citation supports your argument or conclusion.',
     offers: [
       {
         price: '33000',
         description:
-          '¥33,000 per request (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day turnaround applies where every citation can be confirmed online; where any citation requires a printed source, a delivery date is quoted individually when the work is accepted'
+          '¥33,000 per request (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day deadline applies when I can report the results from online checks alone. This includes citations that I could not confirm. If I need a printed source, I will tell you the delivery date when I accept the work'
       }
     ]
   },
@@ -49,12 +65,12 @@ const serviceDefs: ServiceDef[] = [
     name: 'Japan Research Memos',
     serviceType: 'Research memo',
     description:
-      'Research reports built from primary sources, limited to general and abstract questions of law, case law, and literature: case-law and scholarship landscapes, legislative history, comparative-law overviews, and evidence reviews in law and psychology. I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72), nor tax advice or individual tax determinations (Certified Public Tax Accountant Act, Art. 52).',
+      'I write research reports built from primary sources. The subjects are limited to general and abstract questions of law, case law, and literature. Examples are overviews of case law and scholarship, legislative history, comparative-law overviews, and evidence reviews in law and psychology. I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72). I also do not handle tax advice or individual tax determinations (Certified Public Tax Accountant Act, Art. 52).',
     offers: [
       {
         price: '110000',
         description:
-          'from ¥110,000 per assignment (individually quoted; standard turnaround from 5 business days)'
+          'from ¥110,000 per assignment (individually quoted; standard delivery time from 5 business days)'
       }
     ]
   },
@@ -63,21 +79,21 @@ const serviceDefs: ServiceDef[] = [
     name: 'Graduate Admissions Coaching (Japan)',
     serviceType: 'Graduate admissions coaching',
     description:
-      'One-on-one coaching for applications to Japanese graduate schools. A research proposal stands or falls on its command of prior research — a mapped review of the Japanese-language literature is built into the package. Sessions available in English, Chinese, or Japanese.',
+      'I offer one-on-one coaching for applications to Japanese graduate schools. The success of a research proposal depends on how well it handles prior research. So the package includes a mapped review of the Japanese-language literature. Sessions are available in English, Chinese, or Japanese.',
     offers: [
       {
         name: 'Initial strategy consultation (60 min, online)',
         price: '33000',
         availability: 'InStock',
         description:
-          'Initial strategy consultation (60 min, online): ¥33,000 — credited in full toward the first instalment if you apply for the Research Proposal Package within six months of the consultation (once only). There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications'
+          'Initial strategy consultation (60 min, online): ¥33,000. If you apply for the Research Proposal Package within six months of the consultation, I credit this fee in full toward the first instalment (once only). There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications'
       },
       {
         name: 'Research Proposal Package (3 months, one-on-one)',
         price: '880000',
         availability: 'OutOfStock',
         description:
-          'Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / 12 rounds of proposal review (additional rounds ¥11,000 each) / professor-contact etiquette / two mock interviews. The fee is payable in three monthly instalments in advance: ¥293,333 for the first two instalments and ¥293,334 for the third (¥880,000 total). Availability: only the initial strategy consultation is open at present. I will begin accepting new applications for the package once the contract documentation is complete; you are welcome to join the waiting list'
+          'Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / 12 rounds of proposal review (additional rounds ¥11,000 each) / professor-contact etiquette / two mock interviews. Please pay the package fee in advance in three monthly instalments. The first two instalments are ¥293,333 each, and the third is ¥293,334 (¥880,000 total). Availability: only the initial strategy consultation is open now. I will begin accepting new applications for the package when the contract documents are complete. You are welcome to join the waiting list'
       }
     ]
   },
@@ -86,7 +102,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Boarding-school Admissions Strategy (La Salle alumnus)',
     serviceType: 'Boarding-school admissions strategy',
     description:
-      "I am a graduate of La Salle High School (Kagoshima) and advise on that school's entrance examination, application planning, interview preparation, and what dormitory life is actually like. Consultations on other boarding schools are also available, from a non-alumnus perspective. Subject tutoring is not offered. This is an independent private service, unaffiliated with the La Salle school corporation.",
+      'I am a graduate of La Salle High School (Kagoshima). I advise on that school\'s entrance examination, application planning, and interview preparation. I also tell you what dormitory life is actually like. Consultations on other boarding schools are also available. For those schools, I do not speak as a graduate. Subject tutoring is not offered. This is an independent private service. It is not affiliated with the La Salle school corporation.',
     offers: [{ price: '55000', description: '¥55,000 / 90 min' }]
   },
   {
@@ -95,7 +111,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Coaching for the Bar Exam, Preliminary Exam, and Law School',
     serviceType: 'Bar exam coaching',
     description:
-      'One-on-one coaching for the Japanese bar examination by a J.D. (University of Tokyo) who has passed the exam, also covering the preliminary examination, law school entrance examinations, and law school term examinations: essay-answer review, short-answer preparation, and study planning. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is conducted in Japanese.',
+      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. It includes answer review, short-answer preparation, and study planning. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
     offers: [
       { name: 'Answer review (one answer)', price: '5500', description: 'Answer review: ¥5,500 per answer' },
       { name: 'One-on-one session (60 min)', price: '11000', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥11,000' }
@@ -119,19 +135,116 @@ const servicesLd = buildServiceLd(serviceDefs, {
 </BaseLayout>
 ) : (
 <BaseLayout title={title} description={description} keywords={keywords}>
-  <h1>Research &amp; Academic Services</h1>
+  <h1>Services</h1>
 
   <p>
-    Much of Japan's legal and scholarly record is hard to reach. Some full-text court decisions, case commentaries (hanrei hyōshaku), legislative-history materials, and decades of print journals exist only on paper or behind subscription databases — <strong>much of it lies outside what general-purpose AI can reach</strong>. I work from the primary sources at the National Diet Library and other major Japanese archives, check each citation against the original, and deliver research you can check.
+    Here are my paid services and their fees.
+  </p>
+  <nav aria-label="On this page">
+    <ul>
+      <li><a href="#law-firms">1. AI Search and Local AI for Law Firms</a></li>
+      <li><a href="#service-professionals">2. LinkedIn and Personal Website Management for Licensed Professionals and M&amp;A Advisers</a></li>
+      <li><a href="#service-bar-exam-coaching">3. Coaching for the Bar Exam, Preliminary Exam, and Law School</a></li>
+      <li><a href="#service-citation-audit">4. AI Citation Audit</a></li>
+      <li><a href="#service-research">5. Japan Research Memos</a></li>
+      <li><a href="#service-admissions-coaching">6. Graduate Admissions Coaching (Japan)</a></li>
+      <li><a href="#service-boarding-school-strategy">7. Boarding-school Admissions Strategy</a></li>
+      <li><a href="#academic-support">8. Academic Editing, Translation, and Data Analysis</a></li>
+      <li><a href="#how-to-order">How it works</a></li>
+    </ul>
+  </nav>
+
+  <p>
+    Much of Japan's legal and scholarly record is hard to reach. Some materials exist only on paper or in subscription databases. These include some full-text court decisions, case commentaries (hanrei hyōshaku), legislative-history materials, and decades of print journals. <strong>General-purpose AI cannot reach much of this material.</strong> I work from the primary sources at the National Diet Library and other major Japanese archives. I check each citation against the original. I deliver research that you can check.
   </p>
 
   <p>
-    I am a researcher in law and psychology with 23 peer-reviewed publications, and a J.D. (University of Tokyo). I have passed the Japanese bar examination but am not a licensed attorney; in Japan, passing the examination does not by itself qualify a person to practice law. Nothing here is legal advice on individual matters. I also do not handle tax advice or individual tax determinations, which in Japan are reserved to licensed tax accountants (<span lang="ja">税理士</span>).
+    I am a researcher in law and psychology with 23 peer-reviewed publications. I hold a J.D. (University of Tokyo). I have passed the Japanese bar examination, but I am not a licensed attorney. In Japan, passing the examination does not by itself qualify a person to practice law. Nothing here is legal advice on individual matters. I also do not handle tax advice or individual tax determinations. In Japan, these are reserved to licensed tax accountants (<span lang="ja">税理士</span>).
   </p>
 
-  <h2>1. Coaching for the Bar Exam, Preliminary Exam, and Law School</h2>
+  <h2 id="law-firms">1. AI Search and Local AI for Law Firms</h2>
   <p>
-    One-on-one coaching for the Japanese bar examination (<span lang="ja">司法試験</span>) by a J.D. (University of Tokyo) who has passed the exam. I read each of your answers myself and work directly on the habits in your writing and the places where your study has stalled, which a lecture hall cannot reach. Coaching is conducted in Japanese.
+    I rewrite the text of law firm websites. The aim is to reach people who use search engines or AI to look for an attorney or a law firm. I base the text on the past work and career information that your firm has already published. I write pages such as practice areas, attorney profiles, and offices in Japanese and English. Before and after the pages are published, I ask Google's AI search and ChatGPT the same questions. Then I compare the answers and report the results to you.
+  </p>
+  <p>
+    I also set up local AI for materials that cannot leave your firm. It runs on a computer in your office. I do all the work for both services myself.
+  </p>
+  <p>
+    <strong>Who it is for</strong>: Law firms. I also accept inquiries from firms of other licensed professionals. For AI search, I do not work for more than one firm in the same practice area at the same time. Before the contract, I check which practice areas and what period this rule covers. I write both in the contract.
+  </p>
+  <h3>AI search: fees (tax included)</h3>
+  <ul>
+    <li>6-month package: <strong>¥660,000</strong>. It includes items such as the first review and text for 5 pages in Japanese and English. It also includes a comparison table with the attorney advertising rules and related rules. Measurement and reports continue for 6 months</li>
+    <li>1-page trial: <strong>¥176,000</strong>. It includes items such as text for 1 page in Japanese and English and a comparison table. I also measure before publication and 1 month after, and I report the results</li>
+    <li>Diagnosis only: <strong>¥110,000</strong></li>
+    <li>Page text only (1 page): <strong>¥132,000</strong> (Japanese and English) / <strong>¥88,000</strong> (Japanese)</li>
+    <li>Measurement and reports only: <strong>¥44,000 per month</strong></li>
+    <li>Please ask your web company or the person in charge at your firm to put the pages on your website. My fees do not include that cost</li>
+  </ul>
+  <h3>Local AI: fees (tax included)</h3>
+  <ul>
+    <li>Consultation (60 minutes, online): <strong>¥22,000</strong> (if you then order the trial setup, I subtract this fee from the trial setup fee)</li>
+    <li>Trial setup (1 task, 4 weeks): <strong>¥660,000</strong></li>
+    <li>Full setup (up to 5 users, 2 to 3 months): <strong>from ¥1,760,000</strong></li>
+    <li>Maintenance (up to 3 hours a month): <strong>¥66,000 per month</strong></li>
+    <li>If you continue from the trial setup, the full setup fee includes the ¥660,000 for the trial setup. My fees do not include the price of the computer</li>
+  </ul>
+  <p>
+    I cannot promise any search ranking. I also cannot promise that your firm's name will appear in AI answers. For the details of the fees and how I work, see the <a href="/en/services/law-firms">page for law firms</a>.
+  </p>
+
+  <h2 id="service-professionals">2. LinkedIn and Personal Website Management for Licensed Professionals and M&amp;A Advisers</h2>
+  <p>
+    Every month, I write and publish your LinkedIn posts and articles for your personal website. I also measure how your name appears in the answers of Google's AI search and ChatGPT. I report the results to you. The aim is to help people find your name when they ask AI about your field. I do all the work myself. You can also publish the LinkedIn posts yourself for the same fee.
+  </p>
+  <p>
+    <strong>Who it is for</strong>: Professionals who accept work under their own names. Examples are certified public accountants, tax accountants, and M&amp;A advisers. I also accept inquiries from attorneys. I do not work for more than one attorney in the same practice area at the same time. I check for overlapping practice areas before the contract.
+  </p>
+  <p>
+    <strong>About me</strong>: I am the principal investigator of a research project on M&amp;A of small and medium-sized enterprises (SMEs). The project studies whether the people who run SMEs accept advice from AI. It is supported by a grant from MAREC, the Small and Medium Sized M&amp;A Research and Education Center at Kobe University. I built this website myself, and I run it in Japanese, English, and Chinese.
+  </p>
+  <h3>Fees (tax included)</h3>
+  <ul>
+    <li>
+      LinkedIn and personal website: initial fee <strong>¥220,000</strong>, monthly fee <strong>¥99,000</strong>
+      <ul>
+        <li>For the initial fee: I measure how your name appears now in the answers of Google's AI search and ChatGPT. I write your profile text (Japanese and English). I also build your personal website (introduction pages in Japanese and English)</li>
+        <li>For the monthly fee: I write and publish 2 LinkedIn posts (1 each in Japanese and English). I also write and publish 1 short article on your personal website. I update the website and draft replies to comments. I check how your name appears in AI answers and send you a 1-page report</li>
+      </ul>
+    </li>
+    <li>
+      LinkedIn only: initial fee <strong>¥55,000</strong>, monthly fee <strong>¥55,000</strong>
+      <ul>
+        <li>For the initial fee: I measure how your name appears now in the answers of Google's AI search and ChatGPT. I write your profile text (Japanese and English)</li>
+        <li>For the monthly fee: I write and publish 2 LinkedIn posts (1 each in Japanese and English). I draft replies to comments, check how your name appears in AI answers, and send you a 1-page report</li>
+      </ul>
+    </li>
+    <li>Please pay the initial fee before I start. The monthly fee starts with the month in which I first deliver drafts of the posts. Each monthly fee is due by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote. The quote also tells you what we do if your personal website is published later</li>
+    <li>Delivery dates: I deliver the profile text within 14 days after I confirm your payment of the initial fee. I deliver the text for your personal website within 1 month. I count from the day when I have confirmed that payment and received all your materials. By the 10th of each month, I deliver that month's drafts and the report for the month before. I deliver the report for the last month by the 10th of the next month</li>
+    <li>When I build a personal website, I ask for a deposit of <strong>¥10,000</strong> at the start. It covers actual costs such as the domain fee (about ¥1,700 to ¥3,400 a year). Once a year, I tell you the balance. When the contract ends, I settle the account and give you a detailed statement</li>
+    <li>There is no fixed term. You can stop at any time. I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. See the <a href="#cancellation">cancellation and refund terms</a></li>
+  </ul>
+  <h3>How I work</h3>
+  <ul>
+    <li><strong>How I publish</strong>: I publish the posts through a post scheduling service that you connect to your LinkedIn account. Before the contract, I tell you which service I use and what I can do through it. I do not receive or keep your LinkedIn password. Please reconnect the service once every 2 months. You can cancel the permission at any time</li>
+    <li><strong>LinkedIn's terms</strong>: LinkedIn may see this method as a breach of its terms of use. LinkedIn may restrict your account, and the restriction may not be removed. If your account is restricted or the permission is cancelled, I stop the scheduled posts. Then we discuss what to do next</li>
+    <li><strong>Posting yourself</strong>: You can also choose to post the text yourself for the same fee. You paste it 2 times a month. In that case, you do not need to connect a scheduling service</li>
+    <li><strong>What I ask you to do</strong>: Please do the first setup (about 1 hour), such as pasting the profile text. Please connect the scheduling service only if I publish the posts for you. Every month, please check the drafts and reply to comments (about 30 minutes). Please also check the content of your personal website</li>
+    <li><strong>Months with no reply</strong>: On both LinkedIn and your personal website, I publish only text that you have checked. If you do not reply, I do not publish the drafts that you have not checked yet. The fee for that month stays the same, because I still give you the drafts, the measurement, and the report</li>
+    <li>I do not send connection requests or messages. I do not make images or videos</li>
+    <li>I give you a comparison table. It shows which parts of the drafts relate to which parts of the rules. The rules include your professional association's advertising rules and the SME M&amp;A Guidelines (by the Japanese government). You decide whether the drafts meet these rules</li>
+    <li>The website and the domain are in your name. When the contract ends, I give you the website files and the rights to manage the site. I also give you a copy of the text I wrote</li>
+    <li>I cannot promise any search ranking. I also cannot promise that your name will appear in AI answers. The fee is fixed. It does not change with the number of inquiries you receive</li>
+    <li>I also use outside generative AI services to make drafts. I put into them only public information and the text that we plan to publish. I do not put in the names of people who wrote comments. If there is anything else that you do not want me to put into these AI services, please tell me first. I will leave it out</li>
+    <li>Note: LinkedIn Corporation is not a partner of this service and has not officially approved it</li>
+  </ul>
+  <p>
+    To order, please use the <a href="/en/contact">contact page</a>. The contract is made when you agree to the quote and I confirm your payment of the initial fee. When I send you a quote, I will tell you when I can take the work.
+  </p>
+
+  <h2 id="service-bar-exam-coaching">3. Coaching for the Bar Exam, Preliminary Exam, and Law School</h2>
+  <p>
+    I offer one-on-one coaching for the Japanese bar examination (<span lang="ja">司法試験</span>). I hold a J.D. (University of Tokyo) and have passed the exam. I read each of your answers myself. I look directly at both how you write your answers and where you are stuck in your studies. Coaching is in Japanese.
   </p>
   <p><strong>Covers</strong>: the bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), law school entrance examinations, and law school term examinations</p>
   <h3>About me</h3>
@@ -151,13 +264,13 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>Student editor, University of Tokyo Law Review</li>
     <li>Anderson Mōri &amp; Tomotsune Scholarship, The University of Tokyo School of Law</li>
     <li>Best Legal Researcher Award (Westlaw Japan)</li>
-    <li>23 peer-reviewed publications as a researcher in law and psychology; reading judgments and putting their logic into words is my daily work</li>
+    <li>I have 23 peer-reviewed publications as a researcher in law and psychology. Reading judgments and putting their logic into words is my daily work</li>
   </ul>
   <h3>How I coach</h3>
   <ul>
-    <li>When I review an answer, I narrow down the one reason your score is not rising. What you get back is not a page of red ink but what to change in your next answer</li>
-    <li>Essays, short-answer questions, and study planning in one place. Subject priorities are planned backward from the days left before the exam</li>
-    <li>Subjects covered: the seven core subjects (constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure) and the elective Private International Law (<span lang="ja">国際私法</span>); other electives are not offered</li>
+    <li>When I review an answer, I focus on one reason your score is not rising. I do not return your answer full of red marks. Instead, I show you what to change in your next answer</li>
+    <li>I cover essays, short-answer questions, and study planning in one place. I decide which subjects come first, based on the days left before the exam</li>
+    <li>Subjects covered: the seven core subjects and the elective Private International Law (<span lang="ja">国際私法</span>). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives</li>
     <li>Candidates via the preliminary examination (<span lang="ja">予備試験</span>) and repeat takers are especially welcome. Sessions are online, so you can join from anywhere</li>
   </ul>
   <h3>Fees</h3>
@@ -166,7 +279,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>One-on-one session (60 min, online; in person in Tokyo by arrangement): <strong>¥11,000</strong></li>
     <li>Each review or session is a separate order. There are no recurring charges</li>
     <li><strong>Credit card payments for these two services are not available yet.</strong> For now, please pay by bank transfer or Wise. When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote</li>
-    <li>Coaching works from exam and hypothetical problems only; no legal advice on actual cases or disputes is given (Attorney Act, Art. 72).</li>
+    <li>Coaching uses exam problems and hypothetical problems only. I do not give legal advice on actual cases or disputes (Attorney Act, Art. 72).</li>
   </ul>
   <h3>How to apply</h3>
   <ol>
@@ -176,85 +289,85 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>For a one-on-one session, we will choose a date together. The session will take place within 14 days after I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation. We can also go over your rewritten answer together</li>
   </ol>
 
-  <h2>2. AI Citation Audit</h2>
+  <h2 id="service-citation-audit">4. AI Citation Audit</h2>
   <p>
-    Generative AI can fabricate Japanese citations — case numbers that do not exist, journal pages that hold a different article; peer-reviewed testing of legal AI tools has reported hallucination rates of 17–33% (Magesh et al., Journal of Empirical Legal Studies 22(2), 216–242, 2025). The study tested three US legal research tools on US-law queries, and its error definition included responses that misinterpret a cited source or cite an inapplicable source. I check each citation in your AI-generated text against the primary record and report, for every citation, whether it exists, whether its bibliographic details match the original, <strong>the relevant passage quoted from the source itself</strong>, and where that source is held.
+    Generative AI can invent Japanese citations. Examples are case numbers that do not exist and journal pages that hold a different article. Peer-reviewed testing of legal AI tools has reported hallucination rates of 17–33% (Magesh et al., Journal of Empirical Legal Studies 22(2), 216–242, 2025). The study tested three US legal research tools on US-law queries. Its definition of an error included responses that misinterpret a cited source or cite a source that does not apply. I check each citation in your AI-generated text against the primary record. For every citation, I report whether it exists and whether its bibliographic details match the original. When I can confirm the source, I also give <strong>the relevant passage quoted from it</strong> and report where it is held. If the quoted passage is not in the source, I say so. When I cannot confirm the source, I report what I found and where to look next.
   </p>
   <ul>
     <li>Scope: AI answers, drafts, and research notes concerning Japanese law or Japanese-language scholarship</li>
     <li>
-      Deliverable: a cross-check report giving, for each citation, (i) whether it exists and whether the bibliographic details match, (ii) <strong>the relevant passage quoted from the original</strong>, and (iii) where the source is held (library, call number, volume and page, URL)
+      Deliverable: a cross-check report. For each citation, it gives the following. (i) Whether the citation exists and whether the bibliographic details match. (ii) <strong>The relevant passage quoted from the original.</strong> (iii) Where the source is held (library, call number, volume and page, URL). I give (ii) and (iii) for the citations whose source I could confirm. If the quoted passage is not in the source, I say so
     </li>
     <li>
-      Fee: <strong>¥33,000 per request</strong> (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day turnaround applies where every citation can be confirmed online; where any citation requires a printed source, a delivery date is quoted individually when the work is accepted
+      Fee: <strong>¥33,000 per request</strong> (up to 5 citations, 3 business days); ¥5,500 per additional citation. The three-day deadline applies when I can report the results from online checks alone. This includes citations that I could not confirm. If I need a printed source, I will tell you the delivery date when I accept the work
     </li>
     <li>
-      Where a citation cannot be confirmed in a publicly available database, it is reported as <strong>not confirmed</strong>, together with the route by which it could be traced (holding library, subscription database, remote copying). The courts' own case-law search does not contain every decision, so a search returning nothing is never reported as proof that a decision does not exist.
+      I check the materials that I can reach. If I still cannot confirm a citation, I report it as <strong>not confirmed</strong>. I also explain where you may be able to find the source (holding library, subscription database, remote copying). The courts' own case-law search does not contain every decision. So when a search returns nothing, I never report this as proof that a decision does not exist.
     </li>
     <li>
-      ⚠️ I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72). The check covers whether a citation exists and whether the wording quoted matches the source. <strong>I do not assess whether a citation supports your argument or conclusion, and I do not judge the legal merits of what it says.</strong>
+      ⚠️ <strong>I do not give legal advice on specific disputes or cases</strong> (Attorney Act, Art. 72). The check covers whether a citation exists and whether the wording quoted matches the source. <strong>I do not assess whether a citation supports your argument or conclusion. I do not judge the legal merits of what it says.</strong> If your document relates to a lawsuit or a dispute, please send me only the citations and the quoted text.
     </li>
     <li>
-      Reports are working documents for your own review; they are not prepared as certificates of fact for submission to third parties.
-    </li>
-  </ul>
-
-  <h2>3. Japan Research Memos</h2>
-  <p>
-    Research reports built from primary sources, <strong>limited to general and abstract questions</strong> of law, case law, and literature: case-law and scholarship landscapes, legislative history, comparative-law overviews, and evidence reviews in law and psychology.
-  </p>
-  <ul>
-    <li>Deliverable: a research memo in English or Japanese — summary, analysis, and a full citation apparatus with source locations</li>
-    <li>Fee: <strong>from ¥110,000 per assignment</strong> (individually quoted; standard turnaround from 5 business days)</li>
-    <li>
-      ⚠️ I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72). Subjects are limited to general and abstract questions of law, case law, and literature, confirmed before engagement. Advice bearing on tax filings or the computation of a tax base, and work on applications to public authorities (residence status, licences, permits), is likewise not offered.
-    </li>
-    <li>
-      Reports are working documents for your own review; they are not prepared as certificates of fact for submission to third parties.
+      Reports are working documents for your own review. I do not prepare them as certificates of fact for submission to third parties.
     </li>
   </ul>
 
-  <h2>4. Graduate Admissions Coaching (Japan)</h2>
+  <h2 id="service-research">5. Japan Research Memos</h2>
   <p>
-    One-on-one coaching for applications to Japanese graduate schools. A research proposal stands or falls on its command of prior research — a mapped review of the Japanese-language literature is built into the package. Sessions available in English, Chinese, or Japanese.
+    I write research reports built from primary sources. The subjects are <strong>limited to general and abstract questions</strong> of law, case law, and literature. Examples are overviews of case law and scholarship, legislative history, comparative-law overviews, and evidence reviews in law and psychology.
+  </p>
+  <ul>
+    <li>Deliverable: a research memo in English or Japanese. It has a summary, an analysis, and full citations with source locations</li>
+    <li>Fee: <strong>from ¥110,000 per assignment</strong> (individually quoted; standard delivery time from 5 business days)</li>
+    <li>
+      ⚠️ I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72). Subjects are limited to general and abstract questions of law, case law, and literature. I confirm the subject before I accept the work. I also do not offer advice relating to tax filings or the computation of a tax base. I do not offer work on applications to public authorities (residence status, licences, permits).
+    </li>
+    <li>
+      Reports are working documents for your own review. I do not prepare them as certificates of fact for submission to third parties.
+    </li>
+  </ul>
+
+  <h2 id="service-admissions-coaching">6. Graduate Admissions Coaching (Japan)</h2>
+  <p>
+    I offer one-on-one coaching for applications to Japanese graduate schools. The success of a research proposal depends on how well it handles prior research. So the package includes a mapped review of the Japanese-language literature. Sessions are available in English, Chinese, or Japanese.
   </p>
   <ul>
     <li>
-      Initial strategy consultation (60 min, online): <strong>¥33,000</strong> — credited in full toward the <strong>first instalment</strong> if you apply for the Research Proposal Package <strong>within six months of the consultation</strong> (once only).<br />There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications. The same rule applies if there is such a time again during the new six months. Such a time means a time when applications for the package are not open to the public. A case where I cannot accept a particular applicant for individual reasons is not such a time.<br />Whether you applied for the package in time depends on the date (Japan time) when your email saying that you wish to apply reaches me. Joining the waiting list is not an application. An email that reaches me while I am not accepting new applications is not an application for the package. This is true even if it says that you wish to apply. Please send an application email again after I begin or resume accepting new applications. If you applied in time, the credit applies even if the quotation, the delivery of the contract documents, or your payment comes after the deadline.<br />If the package is then cancelled during the cooling-off period or terminated mid-term, the credited consultation fee enters the settlement
+      Initial strategy consultation (60 min, online): <strong>¥33,000</strong>. If you apply for the Research Proposal Package <strong>within six months of the consultation</strong>, I credit this fee in full toward the <strong>first instalment</strong> (once only).<br />There may be a time within those six months when I am not accepting new applications for the package. In that case, I count six months again from the day when I begin or resume accepting new applications. The same rule applies if there is such a time again during the new six months. This rule applies only when applications for the package are not open to the public. It does not apply when I cannot accept one applicant for individual reasons.<br />Whether you applied for the package in time depends on the date (Japan time) when your email saying that you wish to apply reaches me. Joining the waiting list is not an application. An email that reaches me while I am not accepting new applications is not an application for the package. This is true even if it says that you wish to apply. Please send an application email again after I begin or resume accepting new applications. If you applied in time, the credit applies even if the quote, the delivery of the contract documents, or your payment comes after the deadline.<br />If the package is then cancelled during the cooling-off period or terminated mid-term, I include the credited consultation fee in the settlement
     </li>
     <li>
       Research Proposal Package (3 months, one-on-one): <strong>¥880,000</strong> — prior-research map / <strong>12 coaching sessions</strong> / <strong>12 rounds of proposal review</strong> (additional rounds ¥11,000 each) / professor-contact etiquette / <strong>two mock interviews</strong>
     </li>
     <li>
-      <strong>Payment</strong>: the package fee is payable in <strong>three monthly instalments in advance: ¥293,333 for the first two instalments and ¥293,334 for the third (¥880,000 total)</strong>. Every other service remains payable in full before work begins.
+      <strong>Payment</strong>: please pay the package fee <strong>in advance in three monthly instalments. The first two instalments are ¥293,333 each, and the third is ¥293,334 (¥880,000 total).</strong> For the other services, except services 1 and 2, please pay in full before the work starts.
     </li>
     <li>
       (Instalment terms for the Research Proposal Package) Cash price and instalment price are both ¥880,000; no instalment fee (0% rate); payment period approx. 2 months; 3 payments.
     </li>
     <li>
-      <strong>Availability</strong>: only the initial strategy consultation is open at present. I will begin accepting new applications for the package once the contract documentation is complete; you are welcome to join the waiting list.
+      <strong>Availability</strong>: only the initial strategy consultation is open now. I will begin accepting new applications for the package when the contract documents are complete. You are welcome to join the waiting list.
     </li>
     <li>
-      Continuous courses are contracted on written terms. Where the contract is a "specified continuous service" under the Specified Commercial Transactions Act, the statutory pre-contract and contract documents are issued; where it is not, an equivalent written statement of terms is issued. Visa and immigration procedures are the exclusive work of licensed professionals and are not offered here.
+      Continuous courses are contracted on written terms. If the contract is a "specified continuous service" under the Specified Commercial Transactions Act, I issue the statutory pre-contract and contract documents. If it is not, I issue an equivalent written statement of terms. Visa and immigration procedures are the exclusive work of licensed professionals. I do not offer them here.
     </li>
     <li>
-      <strong>I cannot coach applicants to the graduate school where I am enrolled (The University of Osaka).</strong> I take no part in its admissions process, and I do not introduce, recommend, or broker contact with particular faculty members anywhere.
+      <strong>I cannot coach applicants to the graduate school where I am enrolled (The University of Osaka).</strong> I take no part in its admissions process. I also do not introduce, recommend, or arrange contact with particular faculty members anywhere.
     </li>
   </ul>
 
-  <h2>5. Boarding-school Admissions Strategy</h2>
+  <h2 id="service-boarding-school-strategy">7. Boarding-school Admissions Strategy</h2>
   <p>
-    I am a graduate of La Salle High School (Kagoshima) and advise on that school's entrance examination, application planning, interview preparation, and what dormitory life is actually like. Consultations on other boarding schools are also available, from a non-alumnus perspective.
+    I am a graduate of La Salle High School (Kagoshima). I advise on that school's entrance examination, application planning, and interview preparation. I also tell you what dormitory life is actually like. Consultations on other boarding schools are also available. For those schools, I do not speak as a graduate.
   </p>
   <ul>
     <li>Fee: <strong>¥55,000 / 90 min</strong></li>
     <li>Subject tutoring is not offered.</li>
     <li>
-      <strong>This is an independent private service, unaffiliated with the La Salle school corporation</strong> — not endorsed, partnered, or recommended by the school.
+      <strong>This is an independent private service. It is not affiliated with the La Salle school corporation.</strong> The school does not endorse it, partner with it, or recommend it.
     </li>
   </ul>
 
-  <h2>6. Academic Editing, Translation, and Data Analysis</h2>
+  <h2 id="academic-support">8. Academic Editing, Translation, and Data Analysis</h2>
   <ul>
     <li>
       <strong>Academic English editing</strong> — from ¥80,000 per paper (approx. 5,000 words). By a published researcher: terminology, argument structure, and reviewer-response strategy, not just grammar
@@ -265,34 +378,38 @@ const servicesLd = buildServiceLd(serviceDefs, {
     </li>
     <li>Individual quotes; recurring arrangements for labs and institutions on request</li>
     <li>
-      Delivery deadlines are stated in the quotation. They are counted from the day when the contract starts; see the <a href="/legal" hreflang="ja">legal disclosures</a>.
+      Delivery deadlines are stated in the quote. They are counted from the day when the contract starts; see the <a href="/legal" hreflang="ja">legal disclosures</a>.
     </li>
   </ul>
 
-  <h2>How it works</h2>
+  <h2 id="how-to-order">How it works</h2>
   <p>
-    <a href="/en/contact">Inquiry</a> → quote (1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
+    The ordering steps below are for services 3 to 8. The cancellation terms below also apply to services 1 and 2. For the steps of service 1, see the <a href="/en/services/law-firms">page for law firms</a>. For service 2, see <a href="#service-professionals">section 2</a>.
   </p>
   <p>
-    When you reply to the quotation, I confirm your consent to receiving the acceptance and payment-receipt notice by e-mail.
+    <a href="/en/contact">Inquiry</a> → quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
+  </p>
+  <p>
+    When you reply to my quote, I ask if I may send you a notice by email. The notice says that I have accepted your order and received your payment.
   </p>
   <ul>
-    <li>Inquiries and quotations are <strong>free of charge</strong>.</li>
-    <li><strong>A summary of the cancellation, refund, and mid-term termination terms is set out in the quotation.</strong></li>
-    <li><strong>If you cancel:</strong> You will get a full refund if I have not started the work. If I have started, the refund depends on how much work I have done. My quote will tell you what counts as the start. After delivery, or after a session or consultation has ended, there is generally no refund. To cancel, please email <MailLink />. If your contract is a "specified continuous service" (see section 4), your cooling-off and mid-term cancellation rights under Japanese law come first.</li>
-    <li><strong>If my work has an error or is not what we agreed on:</strong> Please email me and tell me where the problem is. I will check it. Then I will correct it, or do the necessary part again, for free. This is separate from the one round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score, an admission result, or a publication decision alone does not count as a problem. Your other legal rights stay the same. For example, you can ask for a lower price or end the contract when the law allows it.</li>
+    <li>Inquiries and quotes are <strong>free of charge</strong>.</li>
+    <li><strong>A summary of the cancellation, refund, and mid-term termination terms is set out in the quote.</strong></li>
+    <li id="cancellation"><strong>If you cancel:</strong> You will get a full refund if I have not started the work. If I have started, the refund depends on how much work I have done. My quote will tell you what counts as the start. After delivery, or after a session or consultation has ended, there is generally no refund. To cancel, please email <MailLink />. If your contract is a "specified continuous service" (see section 6), your cooling-off and mid-term cancellation rights under Japanese law come first. If I provide two or more items, my quote also explains how we settle the fee if you cancel before I finish. You can stop monthly work in services 1 and 2 at any time. I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you have already paid for those months, I refund that amount. If you stop before the monthly fees begin, we settle only the initial fee.</li>
+    <li><strong>If my work has an error or is not what we agreed on:</strong> Please email me and tell me where the problem is. I will check it. Then I will correct it, or do the necessary part again, for free. This does not count as a round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score, an admission result, or a publication decision alone does not count as a problem. Your other legal rights stay the same. For example, you can ask for a lower price or end the contract when the law allows it.</li>
     <li>Payment: bank transfer (Japan) / Wise (USD, EUR, GBP, SGD) / Alipay &amp; WeChat Pay (coming soon). All prices are in Japanese yen.</li>
-    <li>Credit card payments are not available yet. When they start, they will be only for the answer reviews and one-on-one sessions in section 1. You will enter your card details on Stripe's payment page. Your card details will be sent in encrypted form, and I will not receive your full card number. Please do not send your card number by email. Your card will be charged when you complete the payment. Your card statement will usually show my name as <span lang="ja">貞村真宏</span>, <span lang="ja">サダムラマサヒロ</span>, or SADAMURA. The name may be different, depending on your card company and when you check.</li>
+    <li>For service 1, the contract sets when you pay and when I start. For service 2, please pay the initial fee before I start. After that, please pay each monthly fee by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote.</li>
+    <li>Credit card payments are not available yet. When they start, they will be only for the answer reviews and one-on-one sessions in section 3. You will enter your card details on Stripe's payment page. Your card details will be sent in encrypted form, and I will not receive your full card number. Please do not send your card number by email. Your card will be charged when you complete the payment. Your card statement will usually show my name as <span lang="ja">貞村真宏</span>, <span lang="ja">サダムラマサヒロ</span>, or SADAMURA. The name may be different, depending on your card company and when you check.</li>
     <li>Payments are accepted from the contracting party only. If you pay by card, please use a card in your own name.</li>
     <li>
-      <strong>Prices shown are the total amount payable.</strong> Bank and international transfer fees are not included, so please pay them yourself. I am not a registered qualified-invoice issuer, so a Japanese qualified invoice (<span lang="ja">適格請求書</span>) cannot be issued.
+      <strong>The prices shown include tax. Prices with "from" are the lowest prices.</strong> Bank and international transfer fees are not included, so please pay them yourself. I am not a registered qualified-invoice issuer, so a Japanese qualified invoice (<span lang="ja">適格請求書</span>) cannot be issued.
     </li>
   </ul>
 
   <h2>Notes</h2>
   <ul>
-    <li>No outcome — acceptance, admission, or publication — is guaranteed, and nothing here implies otherwise.</li>
-    <li>Unpublished data and drafts are held in confidence (NDA available).</li>
+    <li>I do not guarantee any outcome (acceptance, admission, or publication). Nothing here implies a guarantee.</li>
+    <li>I keep unpublished data and drafts confidential (NDA available).</li>
     <li>
       Governed by the laws of Japan (for consumer contracts, the mandatory consumer protections of the consumer's habitual residence remain unaffected). To the extent permitted by law, the parties agree to the jurisdiction of the Tokyo District Court in the first instance.
     </li>

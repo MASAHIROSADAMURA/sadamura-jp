@@ -1,0 +1,284 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+
+// 法律事務所向けのサービスの頁の英語版。中身は /services/law-firms と同じ。
+// 英語の頁だけに在る字は、/legal が日本語だけである事の案内。
+const title = 'AI Search and Local AI for Law Firms | Masahiro Sadamura';
+const description =
+  'I write the text of law firm websites in Japanese and English. I compare the answers of Google\'s AI search and ChatGPT before and after publication. I also set up local AI that runs inside your firm. I hold a J.D. (University of Tokyo) and have passed the Japanese bar examination, but I am not an attorney. Fees are listed.';
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// よくあるご質問。本文と FAQPage の構造化データを、この配列から作る。
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    q: 'Will our firm\'s name always appear in AI answers?',
+    a: 'I cannot promise that. The answers can change even for the same question. Companies such as Google and OpenAI decide which pages their AI uses.'
+  },
+  {
+    q: 'Do we need to change our current web company?',
+    a: 'No, you do not. I give you the text and either written instructions or files that your web company can use as they are. So please ask your current web company to publish the pages. My fees do not include that cost.'
+  },
+  {
+    q: 'Do we need to make a special file for AI search, such as llms.txt?',
+    a: 'According to Google\'s official guide, you do not need to make a special file for Google Search or its AI answers.',
+    aHtml: 'According to Google\'s <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en" target="_blank" rel="noopener">official guide</a>, you do not need to make a special file for Google Search or its AI answers.'
+  },
+  {
+    q: 'Do you also work for other firms in the same practice area at the same time?',
+    a: 'For AI search, I do not work for more than one firm in the same practice area at the same time. Before the contract, I check which practice areas and what period this rule covers. I write both in the contract.'
+  },
+  {
+    q: 'Do you use generative AI to write the text?',
+    a: 'I use outside generative AI services for research and for making drafts. I put into them only public information and content that we plan to put on the pages. I do not put in client information or matters that have not been made public. If there is anything that you do not want me to put into these AI services, please tell me first. I will leave it out. I check the text myself. I also compare the facts with the original pages before I give you the text.'
+  },
+  {
+    q: 'Can you issue a Japanese qualified invoice (適格請求書)?',
+    qHtml: 'Can you issue a Japanese qualified invoice (<span lang="ja">適格請求書</span>)?',
+    a: 'I cannot issue one, because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included).'
+  }
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  inLanguage: 'en',
+  isPartOf: { '@id': `${siteOrigin}/#website` },
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a }
+  }))
+};
+
+// 名と料金は本文に合わせる。「from」の項は price に下限の額を置き、description に書く。
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'ai-search',
+    name: 'AI search for law firms',
+    serviceType: 'AI search',
+    description:
+      'I rewrite the text of law firm websites. The aim is to reach people who use search engines or AI to look for an attorney or a law firm. I base the text on the past work and career information that your firm has already published. I write pages such as practice areas, attorney profiles, and offices in Japanese and English. Before and after the pages are published, I ask Google\'s AI search and ChatGPT the same questions. Then I compare the answers and report the results to you.',
+    offers: [
+      { name: '6-month package', price: '660000', description: '6-month package: ¥660,000 (tax included)' },
+      { name: '1-page trial', price: '176000', description: '1-page trial: ¥176,000 (tax included)' },
+      { name: 'Diagnosis only', price: '110000', description: 'Diagnosis only: ¥110,000 (tax included; 10 business days)' },
+      { name: 'Page text only (1 page, Japanese and English)', price: '132000', description: 'Page text only, 1 page, Japanese and English: ¥132,000 (tax included)' },
+      { name: 'Page text only (1 page, Japanese)', price: '88000', description: 'Page text only, 1 page, Japanese: ¥88,000 (tax included)' },
+      { name: 'Measurement and reports only (1 month)', price: '44000', description: 'Measurement and reports only: ¥44,000 per month (tax included)' }
+    ]
+  },
+  {
+    id: 'local-ai',
+    name: 'Local AI for law firms',
+    serviceType: 'Local AI setup',
+    description:
+      'Local AI suits work with materials that must stay inside your firm. The reason may be confidentiality or a promise to a client. In both the trial setup and the full setup, I keep the materials for each case separate. Then I use fictional cases to test whether information from another case appears in an answer.',
+    offers: [
+      { name: 'Consultation (60 minutes, online)', price: '22000', description: 'Consultation, 60 minutes, online: ¥22,000 (tax included)' },
+      { name: 'Trial setup (1 task, 1 computer)', price: '660000', description: 'Trial setup, 1 task, 1 computer, 4 weeks: ¥660,000 (tax included)' },
+      { name: 'Full setup (up to 5 users)', price: '1760000', description: 'Full setup, up to 5 users, 2 to 3 months: from ¥1,760,000 (tax included). If you continue from the trial setup, this includes the trial setup fee' },
+      { name: 'Maintenance (1 month, up to 3 hours)', price: '66000', description: 'Maintenance, up to 3 hours a month: ¥66,000 per month (tax included)' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
+  areaServed: [{ '@type': 'Country', name: 'Japan' }],
+  availableLanguage: []
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <h1>AI Search and Local AI for Law Firms</h1>
+  <p>
+    <a href="#ai-search-fees">AI search fees</a> / <a href="#local-ai-fees">Local AI fees</a> / <a href="#how-to-order">How to order</a>
+  </p>
+  <p>
+    I rewrite the text of law firm websites. The aim is to reach people who use search engines or AI to look for an attorney or a law firm. I base the text on the past work and career information that your firm has already published. I write it in Japanese and English. Before and after the pages are published, I ask Google's AI search (AI Mode) and ChatGPT the same questions. Then I compare the answers.
+  </p>
+  <p>
+    I also set up local AI for materials that cannot leave your firm. It runs on a computer in your office. I, <a href="#about-me">Masahiro Sadamura</a>, do all the work for both services myself. I do not subcontract.
+  </p>
+  <p>
+    Google explains that its AI answers are based on the index and ranking of its regular search. So revising the content of your pages prepares them for both Google's regular search and its AI search.
+  </p>
+  <p>
+    I cannot promise any search ranking. I also cannot promise that your firm's name will appear in AI answers.
+  </p>
+  <p>
+    <strong>I have passed the Japanese bar examination, but I am not an attorney.</strong> I do not give legal advice on individual cases (Attorney Act, Art. 72). In my AI search work, I have no contact with people who consult your firm. I do not handle their information either.
+  </p>
+
+  <h2>AI search: how I work</h2>
+  <p>
+    These are the steps of the 6-month package. The <a href="#ai-search-fees">fee table</a> shows what the other plans include.
+  </p>
+  <ol>
+    <li><strong>Review</strong> (10 business days from the start): I prepare 10 questions that people looking for a firm to hire may ask. I ask both Google's AI search and ChatGPT each question 3 times. I count how many times your firm's name appears in the answers. On your website, I check the page list for search engines, the titles and descriptions, and the content of each page. Then I give you a report that shows what to fix and in what order</li>
+    <li><strong>Write</strong> (within 1 month from the start, including the time for step 1): I write the text in Japanese and English. I base it on the past work and career information that your firm has already published. The text is for pages such as practice areas, attorney profiles, and offices. I ask the attorneys at your firm to check the facts and the wording. If you want to change any part, please tell me at the draft stage</li>
+    <li><strong>Publish</strong>: Please ask your web company or the person in charge at your firm to put the text on the pages. I provide written instructions for this work. The pages are published only after your attorneys have finished their check</li>
+    <li><strong>Measure</strong> (6 months from the month when you tell me the publication date. If you tell me on or after the 16th, I count from the next month): Every month, I ask the same 10 questions again. I ask both Google's AI search and ChatGPT each question 3 times. I compare the results with the first review. By the last day of each month, I report in writing. If you let me view Google's management tool (Search Console), I also report its numbers. The answers can change even for the same question. So the number of times your firm's name appears is only a rough guide. The fee does not include regular meetings to discuss the reports</li>
+  </ol>
+  <h3>What I ask your firm to do</h3>
+  <ul>
+    <li>Tell me what kinds of legal matters your firm handles</li>
+    <li>Check the text before publication, and decide whether it meets the attorney advertising rules</li>
+    <li>Ask your web company or the person in charge at your firm to publish the pages. Then tell me the publication date</li>
+    <li>If you want the numbers from Google Search Console in the reports, give me permission to view them</li>
+  </ul>
+
+  <h2 id="ai-search-fees">AI search: fees (tax included)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>6-month package</strong> (text: 1 month from the start)<br />• The first review<br />• Text for 5 pages in Japanese and English<br />• Page titles and descriptions (the scope is set after the first review)<br />• A page list for search engines<br />• Suggested corrections to basic information (mismatches such as addresses and staff numbers on your official website, and a check of your Google Maps listing)<br />• Written instructions for your web company (for 1 of the 5 pages, files that your web company can use as they are)<br />• A comparison table with the attorney advertising rules and related rules<br />• Measurement and reports for 6 months<br />• Copies of our contract and of the payment records</td>
+          <td><strong>¥660,000</strong></td>
+        </tr>
+        <tr>
+          <td><strong>1-page trial</strong> (text: 14 days after we make the contract and I receive all your materials)<br />• Text for 1 page in Japanese and English<br />• Files that your web company can use as they are<br />• A comparison table with the attorney advertising rules and related rules<br />• Measurement and reports before publication and 1 month after (4 questions, 3 times each on Google's AI search and ChatGPT)</td>
+          <td><strong>¥176,000</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Diagnosis only</strong> (10 business days)<br />I do the first review and give you a report that shows what to fix and in what order</td>
+          <td><strong>¥110,000</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Page text only</strong> (1 page; 14 days after we make the contract and I receive all your materials)<br />• The text<br />• Written instructions for your web company<br />• A comparison table with the attorney advertising rules and related rules</td>
+          <td><strong>¥132,000</strong> (Japanese and English)<br /><strong>¥88,000</strong> (Japanese)</td>
+        </tr>
+        <tr>
+          <td><strong>Measurement and reports only</strong> (by the last day of each month)<br />10 questions, 3 times each on Google's AI search and ChatGPT</td>
+          <td><strong>¥44,000 per month</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    My fees do not include the cost of publishing the pages on your website (your web company's fees). Here are the details of the package fee. The text and the written instructions are ¥396,000. Measurement and reports are ¥44,000 per month for 6 months.
+  </p>
+  <p>
+    When the pages are published over several months, the contract sets the month in which measurement starts. If you stop the package before the end, I do not charge for the remaining months of measurement and reports. If you have already paid for those months, I refund that amount. For the text and the written instructions, the fee depends on how much work I have done. At the end of the 6 months, we discuss whether to continue. A contract for measurement and reports only has no fixed term.
+  </p>
+  <p>
+    The fee is a fixed amount for the work. It does not change with the number of inquiries or orders, or with results. I give all of the text and the comparison tables to your firm.
+  </p>
+
+  <h2>Comparison table with the attorney advertising rules</h2>
+  <p>
+    The advertising rules for attorneys also cover a law firm's web pages that aim to get clients. These are rules of the Japan Federation of Bar Associations (JFBA), the national bar association. I give you a comparison table with sources. It shows which parts of the text relate to which articles of the rules and the guidelines. The attorneys at your firm decide whether the text meets the rules and whether to publish it.
+  </p>
+  <p>
+    Under Article 11 of the rules, certain items must be kept for 3 years after the advertising ends. They include the advertisements, contracts with advertising service providers, and records of payments made and received. For contracts and payment records, this has applied since July 2026. I give you copies of our contract and of the payment records, so that you can keep them. Please keep the pages before and after the rewrite at your firm. Please also keep records of how they were published and of your transactions with your web company.
+  </p>
+
+  <h2>Local AI: how I work</h2>
+  <p>
+    If all the materials for your work may go into cloud AI, you may not need local AI. Local AI suits work with materials that must stay inside your firm. The reason may be confidentiality or a promise to a client.
+  </p>
+  <ol>
+    <li><strong>Consultation</strong> (60 minutes, online): We meet at an agreed time within 14 days after you apply. If no date works for you in that time, we can talk about a later date or a cancellation. You tell me what kinds of materials your firm handles, and I sort them into groups. The groups are public materials, materials that can go outside after processing, and materials that cannot go outside. Then I show which part cloud AI can cover. The attorneys at your firm decide which materials may go into cloud AI</li>
+    <li><strong>Trial setup</strong> (after the contract, 4 weeks from the day the computer is ready to use): The trial covers 1 task. Examples are searching your firm's document templates and turning recordings into text. I run the AI on 1 computer at your firm. I give you the results of the accuracy test and an operation manual. I also give you a record of the network check. It shows that, under the settings on the day of the check, the AI processing made no connections to the outside</li>
+    <li><strong>Full setup</strong> (2 to 3 months): I set what each user can see. I set the system to record questions and answers. I also make it possible to back up the data. Training is included</li>
+    <li><strong>Maintenance</strong> (every month): I update the system, handle problems, and review the settings. For an update, I connect the system to the outside only during the work. After the work, I check again that the AI processing makes no connections to the outside. I also check again that the materials are still separated by case. I record the results of both checks</li>
+  </ol>
+  <p>
+    In both the trial setup and the full setup, I keep the materials for each case separate. Then I use fictional cases to test whether information from another case appears in an answer. I record the results of the test. For building and testing, I use published court decisions and fictional materials.
+  </p>
+  <p>
+    I do not receive or keep case records. People at your firm load the real materials into the system. I do maintenance with a member of your firm present. I do not open the content of the materials or the records of questions and answers. Before the setup, I explain the scope of the connection to the outside during updates. I also explain when a member of your firm needs to be present. Please use the AI's answers only after an attorney has checked them.
+  </p>
+
+  <h2 id="local-ai-fees">Local AI: fees (tax included)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Consultation (60 minutes, online)</td>
+          <td><strong>¥22,000</strong> (if you then order the trial setup, I subtract this fee from the trial setup fee)</td>
+        </tr>
+        <tr>
+          <td>Trial setup (1 task, 1 computer)</td>
+          <td><strong>¥660,000</strong></td>
+        </tr>
+        <tr>
+          <td>Full setup (up to 5 users)</td>
+          <td><strong>from ¥1,760,000</strong> (if you continue from the trial setup, this amount includes the ¥660,000 for the trial setup)</td>
+        </tr>
+        <tr>
+          <td>Maintenance (up to 3 hours a month)</td>
+          <td><strong>¥66,000 per month</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Please provide the computer in your firm's name. My fees do not include its price. At the consultation, I tell you how powerful the computer needs to be. I also tell you about how much it costs.
+  </p>
+  <p>
+    Maintenance has no fixed term. If you stop, you pay nothing for the months after that. I do not offer 24-hour support for failures. I also do not connect the system with accounting or billing systems.
+  </p>
+
+  <h2 id="about-me">About me</h2>
+  <p>
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). I have passed the Japanese bar examination, but I am not an attorney. I do this work as my own private business. It is not part of the university's work.
+  </p>
+  <ul>
+    <li>I use computers to study court judgments. I gave an oral presentation at the 15th East Asian Association of Psychology and Law Conference (December 20, 2026). It was a text analysis of 1,012 Japanese judgments on directors' liability</li>
+    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). The number includes university bulletins and peer-reviewed conference proceedings</li>
+    <li>I built this website myself, and I run it in Japanese, English, and Chinese</li>
+    <li>I built a local AI system to sort my own email. I compared 4 publicly available models on the same 50 emails (April 2026)</li>
+  </ul>
+  <p>
+    You can read about my background on the <a href="/en/profile">Profile</a> page. My papers and presentations are on the <a href="/en/publications">Publications</a> page.
+  </p>
+
+  <h2>Frequently asked questions</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="how-to-order">How to order</h2>
+  <p>
+    <a href="/en/contact">Inquiry</a> → free quote (usually 1 to 2 business days) → draft contract and draft schedule → contract (including confidentiality) → start of work
+  </p>
+  <ul>
+    <li>Inquiries and quotes are free. Only the quote for the full setup of local AI comes later. I give it after the consultation (60 minutes, ¥22,000) or after the trial setup</li>
+    <li>In your first email, please tell me which service you want and which pages you want me to work on. For local AI, please tell me the task you want to use it for. Please do not send case materials or client information</li>
+    <li>The contract sets when you pay and when I start the work</li>
+    <li>If there are actual costs in addition to the fee, I tell you the amount first. I receive the money only after you agree. When the contract ends, I settle the account and give you a detailed statement</li>
+    <li>You can read the <a href="/en/services#cancellation">cancellation and refund terms</a> in English. For the full details, see the <a href="/legal" hreflang="ja">legal disclosures (Japanese)</a></li>
+  </ul>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}
