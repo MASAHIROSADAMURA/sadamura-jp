@@ -41,7 +41,8 @@ const papers = defineCollection({
     publisher: z.string().nullable(),
     topics: z.array(z.string()),
     firstAuthor: z.boolean(),
-    soloAuthor: z.boolean()
+    soloAuthor: z.boolean(),
+    peerReviewed: z.boolean()
   })
 });
 

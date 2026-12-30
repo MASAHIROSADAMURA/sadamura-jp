@@ -43,11 +43,16 @@ export function buildServiceLd(
     name: s.name,
     serviceType: s.serviceType,
     description: s.description,
-    inLanguage: inLanguage[opts.lang],
+    mainEntityOfPage: { '@type': 'WebPage', '@id': opts.pageUrl, inLanguage: inLanguage[opts.lang] },
     provider: person,
     areaServed: s.areaServed ?? opts.areaServed,
     ...((s.availableLanguage ?? opts.availableLanguage).length
-      ? { availableLanguage: s.availableLanguage ?? opts.availableLanguage }
+      ? {
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            availableLanguage: s.availableLanguage ?? opts.availableLanguage
+          }
+        }
       : {}),
     offers: s.offers.map((o) => ({
       '@type': 'Offer',

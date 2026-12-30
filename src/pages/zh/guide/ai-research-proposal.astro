@@ -1,19 +1,21 @@
 ---
 // 記事 3: AI 下書きを原典で裏打ちする話。OG 画像はサイト既定。
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { articleJsonLd, guideArticle, GUIDE_DATE } from '@data/zh-guide';
+import { articleJsonLd, guideArticle } from '@data/zh-guide';
 
 const article = guideArticle('ai-research-proposal');
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
-const articleLd = articleJsonLd(article, siteOrigin, pageUrl);
+// 公開の後に直した記事。本文末尾の日付と Article の dateModified に使う。
+const UPDATED = '2026-12-30';
+const articleLd = articleJsonLd(article, siteOrigin, pageUrl, UPDATED);
 ---
 
 <BaseLayout
   title={article.title}
   description={article.description}
   keywords={article.keywords}
-  lastUpdated="2026-12-30"
+  lastUpdated={UPDATED}
   breadcrumbLabel={article.headline}
 >
   <h1>用AI写研究计划书会被看穿吗——AI幻觉、日文文献与“原典核实”的方法</h1>

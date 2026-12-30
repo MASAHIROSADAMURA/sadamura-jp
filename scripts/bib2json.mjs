@@ -338,7 +338,8 @@ function toItem(e) {
     publisher: f.publisher ? decodeLatex(f.publisher) : null,
     topics,
     firstAuthor,
-    soloAuthor
+    soloAuthor,
+    peerReviewed: (f.peerreview ?? '').trim().toLowerCase() === 'yes'
   };
 }
 

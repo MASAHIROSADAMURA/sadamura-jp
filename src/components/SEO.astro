@@ -1,12 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
+import { peerReviewedArticlesLd } from '@/lib/publications-ld';
 import {
   defaultLang,
   langTag,
   ogLocale,
   localesForPath,
   localizedPath,
+  normalizePath,
   servedPath,
   stripLangPrefix,
+  useTranslations,
   type Lang
 } from '@i18n/index';
 
@@ -28,9 +32,13 @@ export interface Props {
    * crumb reads as the article title instead of the raw slug.
    */
   breadcrumbLabel?: string;
+  /** When the content of the page last changed (ISO 8601). */
+  lastModified?: string;
 }
 
-const { title, description, image, canonicalPath, lang, keywords, breadcrumbLabel } = Astro.props;
+const { title, description, image, canonicalPath, lang, keywords, breadcrumbLabel, lastModified } =
+  Astro.props;
+const t = useTranslations(lang);
 
 // Search-engine ownership verification meta tags.
 // Add the token via `.env` (PUBLIC_GOOGLE_SITE_VERIFICATION, PUBLIC_BING_SITE_VERIFICATION).
@@ -43,6 +51,10 @@ const pathname = canonicalPath ?? Astro.url.pathname;
 const basePath = stripLangPrefix(pathname);
 const canonical = new URL(servedPath(lang, basePath), siteOrigin).toString();
 const ogImage = new URL(image ?? '/og.png', siteOrigin).toString();
+/** Locale-stripped path without the trailing slash, e.g. `/profile`. */
+const section = normalizePath(basePath);
+const ogType =
+  section === '/profile' ? 'profile' : section.startsWith('/guide/') ? 'article' : 'website';
 
 // hreflang set — only the locales in which this page is actually published
 // (see `routeLocales` in src/i18n/index.ts). Includes a self-reference, which
@@ -67,12 +79,13 @@ const xDefault = pageLocales.includes(defaultLang)
 const PERSON_DESCRIPTION =
   '法心理学の研究者。量刑判断における福祉的支援情報の機能を研究しています。大阪大学大学院人間科学研究科。';
 
+/** Reference to the person below, for the nodes that name them. */
+const self = { '@type': 'Person', '@id': `${siteOrigin}/#person`, name: '貞村 真宏' };
+
 const personLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${siteOrigin}/#person`,
-  name: '貞村 真宏',
-  alternateName: ['Masahiro Sadamura', 'SADAMURA Masahiro'],
+  ...self,
+  alternateName: ['貞村真宏', 'さだむら まさひろ', '贞村真宏', 'Masahiro Sadamura', 'SADAMURA Masahiro'],
   givenName: 'Masahiro',
   familyName: 'Sadamura',
   jobTitle: 'Researcher',
@@ -87,47 +100,92 @@ const personLd = {
     'Natural Language Processing',
     'Explainable AI',
     'Law and Psychology',
-    'Mixed-Methods Research'
+    'Mixed-Methods Research',
+    // The words of the profile page (ja).
+    '法心理学',
+    '法と心理学',
+    '量刑判断',
+    '福祉的支援',
+    '刑事司法',
+    '焦点的関心理論',
+    '判決文の自然言語処理',
+    '説明可能 AI（SHAP）',
+    '混合研究法',
+    '中小企業の第三者承継（中小 M&A）'
   ],
   knowsLanguage: ['ja', 'en', 'zh'],
   alumniOf: [
     {
       '@type': 'EducationalOrganization',
       name: 'Waseda University',
-      department: 'School of Political Science and Economics'
+      department: { '@type': 'Organization', name: 'School of Political Science and Economics' }
     },
     {
       '@type': 'EducationalOrganization',
       name: 'The University of Tokyo',
-      department: 'Graduate Schools for Law and Politics'
+      department: { '@type': 'Organization', name: 'Graduate Schools for Law and Politics' }
     }
   ],
   affiliation: {
     '@type': 'EducationalOrganization',
     name: 'The University of Osaka',
-    department: 'Graduate School of Human Sciences',
+    department: { '@type': 'Organization', name: 'Graduate School of Human Sciences' },
     url: 'https://www.hus.osaka-u.ac.jp/'
   },
+  identifier: ['https://orcid.org/0009-0008-2248-4583', 'J-GLOBAL ID: 202001017743669920'],
   sameAs: [
     'https://researchmap.jp/sadamuramasahiro',
-    'https://orcid.org/0009-0008-2248-4583'
+    'https://orcid.org/0009-0008-2248-4583',
+    'https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920'
   ]
 };
 
 // WebSite schema (provides site-wide identity to crawlers and ties pages back
 // to a single canonical site).
+const SITE_NAME = 'Masahiro Sadamura — 貞村真宏';
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${siteOrigin}/#website`,
   url: siteOrigin + '/',
-  name: 'Masahiro Sadamura — 貞村真宏',
+  name: SITE_NAME,
   inLanguage: { ja: 'ja-JP', en: 'en-US', zh: 'zh-CN' }[lang],
   publisher: { '@id': `${siteOrigin}/#person` },
   copyrightHolder: { '@id': `${siteOrigin}/#person` },
   copyrightYear: new Date().getUTCFullYear(),
   license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 };
+
+// The page itself, on the pages that are about one thing: the person (profile) or
+// the list of articles (publications). `mainEntity` says what that thing is.
+const pageLd = (type: string, main: object) => ({
+  '@context': 'https://schema.org',
+  '@type': type,
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: langTag[lang],
+  isPartOf: { '@id': `${siteOrigin}/#website` },
+  ...(lastModified ? { dateModified: lastModified } : {}),
+  ...main
+});
+let mainPageLd: object | null = null;
+if (section === '/profile') {
+  mainPageLd = pageLd('ProfilePage', { mainEntity: self });
+} else if (section === '/publications') {
+  const papers = (await getCollection('papers')).map((entry) => entry.data);
+  const articles = peerReviewedArticlesLd(papers, lang, siteOrigin, self);
+  mainPageLd = pageLd('CollectionPage', {
+    about: self,
+    mainEntity: {
+      '@type': 'ItemList',
+      name: t('pub.type.article'),
+      numberOfItems: articles.length,
+      itemListElement: articles.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item }))
+    }
+  });
+}
 
 // BreadcrumbList — derived from the canonical path. The home page omits
 // the list (a single-item breadcrumb is meaningless).
@@ -159,7 +217,9 @@ for (const [idx, seg] of usableSegments.entries()) {
   const isLast = idx === usableSegments.length - 1;
   if (!isLast && noIndexSegments.has(seg)) continue;
   const label = (isLast ? breadcrumbLabel : undefined) ?? segmentLabels[seg]?.[lang] ?? seg;
-  crumbs.push({ name: label, href: crumbPath });
+  // Each crumb points at the URL the page is served from: the last one is this
+  // page (its canonical path), the others are directory indexes ending in `/`.
+  crumbs.push({ name: label, href: isLast ? pathname : `${crumbPath}/` });
 }
 const breadcrumbLd = crumbs.length > 1 ? {
   '@context': 'https://schema.org',
@@ -184,6 +244,7 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 <meta name="description" content={description} />
 {keywords && <meta name="keywords" content={keywords} />}
 <meta name="author" content="Masahiro Sadamura" />
+{section === '/404' && <meta name="robots" content="noindex" />}
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href={canonical} />
 {alternates.map((a) => (
@@ -192,11 +253,22 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
 <!-- Open Graph -->
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+{ogType === 'article' && lastModified && (
+  <meta property="article:modified_time" content={lastModified} />
+)}
 <meta property="og:image" content={ogImage} />
+{!image && (
+  <Fragment>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('brand.long')} />
+  </Fragment>
+)}
 <meta property="og:locale" content={ogLocale[lang]} />
 {altOgLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
 
@@ -215,6 +287,11 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 
 <!-- JSON-LD: WebSite -->
 <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+
+<!-- JSON-LD: ProfilePage / CollectionPage (profile and publications only) -->
+{mainPageLd && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(mainPageLd)} />
+)}
 
 <!-- JSON-LD: BreadcrumbList (omitted on home) -->
 {breadcrumbLd && (

@@ -47,13 +47,14 @@ sadamura-jp/
     ├── data/papers.json      ← generated; .gitignored
     ├── i18n/                 ← ja.json / en.json / zh.json / index.ts
     ├── styles/global.css     ← 藍アクセント + UD フォント + ダーク + a11y
+    ├── lib/                  ← page-dates.ts（頁ごとの最終更新の日）/ publications-ld.ts（業績の JSON-LD）
     ├── layouts/BaseLayout.astro
     ├── components/
     │   ├── Header.astro      ← brand + Nav + LangSwitch
     │   ├── Nav.astro         ← 言語ごとのメニュー
     │   ├── LangSwitch.astro  ← JA / EN / ZH
     │   ├── Footer.astro      ← CC BY-NC-SA + RSS + about
-    │   ├── SEO.astro         ← OGP / Twitter / JSON-LD (Person / WebSite / Breadcrumb)
+    │   ├── SEO.astro         ← OGP / Twitter / JSON-LD (Person / WebSite / ProfilePage / 業績の一覧 / Breadcrumb)
     │   └── PaperEntry.astro  ← 1 引用エントリ（フィルタ用 data-attr 込）
     ├── data/zh-guide.ts      ← /zh/guide 記事メタの正本（title/headline/description/keywords）
     └── pages/                ← 各ページ（JA / EN / ZH-CN）
@@ -109,7 +110,7 @@ GitHub Actions が `bib → json → build → Pages` を回します。
 - `prefers-reduced-motion` 対応
 - OGP + Twitter Card + JSON-LD Person schema
 - hreflang ja / en / zh-CN + canonical
-- Sitemap + RSS
+- Sitemap（`lastmod` は頁の「最終更新」と同じ日）+ RSS
 - Print stylesheet
 - WCAG 2.1 AA を目標（skip link / focus-visible / keyboard nav）
 
@@ -131,6 +132,7 @@ GitHub Actions が `bib → json → build → Pages` を回します。
 |---|---|
 | 業績追加 | `data/papers.bib` に `@article{...}` を 1 つ足して push |
 | プロフィール変更 | 該当 `.astro` を編集して push |
+| 頁の「最終更新」 | git の履歴から自動で出る（`src/lib/page-dates.ts`）。頁の言う事を変えない直し（注・リンク・JSON-LD）は、コミットの文に `Last-Updated: unchanged` の行を足すと日が動かない |
 | 言語切替テスト | `npm run dev` → `/` / `/en/` を行き来 |
 | Lighthouse 監査 | `npm run build && npm run preview` → DevTools |
 | 依存更新 | `npm outdated` → `npm update` → `npm run check` で確認 |

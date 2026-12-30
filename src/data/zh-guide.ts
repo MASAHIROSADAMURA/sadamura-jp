@@ -26,7 +26,7 @@ export interface GuideArticle {
   keywords: string;
 }
 
-/** 公開日＝更新日。Article の datePublished / dateModified と本文末尾の日付に使う。 */
+/** 公開日。公開の後に直していない記事では、更新日（dateModified と本文末尾の日付）にも使う。 */
 export const GUIDE_DATE = '2026-07-31';
 
 export const guideArticles: GuideArticle[] = [
@@ -87,7 +87,12 @@ export function guideArticle(slug: string): GuideArticle {
  * isPartOf は既存の WebSite（`#website`）を参照するだけで、SEO.astro が出す
  * Person / WebSite / BreadcrumbList には手を触れない。
  */
-export function articleJsonLd(article: GuideArticle, siteOrigin: string, pageUrl: string) {
+export function articleJsonLd(
+  article: GuideArticle,
+  siteOrigin: string,
+  pageUrl: string,
+  dateModified: string = GUIDE_DATE
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -99,7 +104,7 @@ export function articleJsonLd(article: GuideArticle, siteOrigin: string, pageUrl
     keywords: article.keywords,
     inLanguage: 'zh-CN',
     datePublished: GUIDE_DATE,
-    dateModified: GUIDE_DATE,
+    dateModified,
     author: { '@id': `${siteOrigin}/#person` },
     publisher: { '@id': `${siteOrigin}/#person` },
     isPartOf: { '@id': `${siteOrigin}/#website` },
