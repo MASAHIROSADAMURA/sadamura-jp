@@ -21,7 +21,8 @@ const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
 ];
-const availableLanguage = ['ja', 'zh', 'en'];
+// 対応する言語は、頁に書いてある仕事にだけ付ける。
+const availableLanguage: string[] = [];
 
 const serviceDefs: ServiceDef[] = [
   {
@@ -58,13 +59,14 @@ const serviceDefs: ServiceDef[] = [
     name: 'リサーチ（文献・判例・立法資料の調査）',
     serviceType: 'リサーチ',
     description:
-      '国立国会図書館ほか国内主要アーカイブの一次資料に基づく調査報告書を作成します。調査対象は一般的・抽象的な制度・判例・文献の動向に限ります。特定の紛争・具体的事件に関する調査・法的助言、及び税務相談・個別の税務判断は承っていません（弁護士法第72条・税理士法第52条）。',
+      '国立国会図書館ほか国内主要アーカイブの一次資料に基づく調査報告書を作成します。調査対象は一般的・抽象的な制度・判例・文献の動向に限ります。特定の紛争・具体的事件に関する調査・法的助言、及び税務相談・個別の税務判断は承っていません（弁護士法第72条）。',
     offers: [
       { price: '110000', from: true, description: '¥110,000〜／件（範囲により個別見積・標準納期5営業日〜）' }
     ]
   },
   {
     id: 'admissions-coaching',
+    availableLanguage: ['ja', 'zh', 'en'],
     name: '大学院進学 個別指導（研究計画書・出願戦略）',
     serviceType: '大学院進学 個別指導',
     description:

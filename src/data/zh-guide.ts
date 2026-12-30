@@ -28,8 +28,8 @@ export interface GuideArticle {
   keywords: string;
 }
 
-/** 公開日。更新日は、頁の下の「最后更新」と同じ値を git の履歴から出す（src/lib/page-dates.ts）。 */
-export const GUIDE_DATE = '2026-07-31';
+/** 公開日（5 本とも、サイトに初めて載った日）。更新日は、頁の下の「最后更新」と同じ値を git の履歴から出す（src/lib/page-dates.ts）。 */
+export const GUIDE_DATE = '2026-08-08';
 
 export const guideArticles: GuideArticle[] = [
   {

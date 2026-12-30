@@ -72,7 +72,8 @@ const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
 ];
-const availableLanguage = ['zh', 'ja', 'en'];
+// 対応する言語は、頁に書いてある仕事にだけ付ける。
+const availableLanguage: string[] = [];
 
 const serviceDefs: ServiceDef[] = [
   {
@@ -94,7 +95,7 @@ const serviceDefs: ServiceDef[] = [
     name: '文献・制度调研',
     serviceType: '文献调研',
     description:
-      '基于国立国会图书馆等第一手资料的调查报告（要旨、分析、全部出处）。调查对象限于一般性、抽象性的制度、判例与文献动向。标准交付期5个工作日起。不含任何个案法律意见：涉及具体纠纷、案件的委托恕不受理（日本《弁護士法》〔律师法〕第72条）；亦不承接税务咨询与个案税务判断（日本《税理士法》第52条）。',
+      '基于国立国会图书馆等第一手资料的调查报告（要旨、分析、全部出处）。调查对象限于一般性、抽象性的制度、判例与文献动向。标准交付期5个工作日起。不含任何个案法律意见：涉及具体纠纷、案件的委托恕不受理（日本《弁護士法》〔律师法〕第72条）；亦不承接税务咨询与个案税务判断。',
     offers: [
       {
         price: '110000',
@@ -105,6 +106,7 @@ const serviceDefs: ServiceDef[] = [
   },
   {
     id: 'admissions-coaching',
+    availableLanguage: ['zh', 'ja', 'en'],
     name: '大学院升学一对一指导',
     serviceType: '大学院升学指导',
     description:

@@ -85,6 +85,7 @@ const self = { '@type': 'Person', '@id': `${siteOrigin}/#person`, name: '貞村 
 const personLd = {
   '@context': 'https://schema.org',
   ...self,
+  alternateName: ['Masahiro Sadamura'],
   url: siteOrigin + '/',
   sameAs: [
     'https://researchmap.jp/sadamuramasahiro',
@@ -92,13 +93,23 @@ const personLd = {
     'https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920'
   ]
 };
-// Only on the pages that tell who the person is (home and profile).
+// What the home page and the profile pages both say about the person.
+const personIntro = {
+  jobTitle: 'Researcher',
+  description: PERSON_DESCRIPTION,
+  affiliation: {
+    '@type': 'EducationalOrganization',
+    name: 'The University of Osaka',
+    department: { '@type': 'Organization', name: 'Graduate School of Human Sciences' },
+    url: 'https://www.hus.osaka-u.ac.jp/'
+  }
+};
+// Only on the profile pages, which show all of this.
 const personDetails = {
+  ...personIntro,
   alternateName: ['貞村真宏', 'さだむら まさひろ', '贞村真宏', 'Masahiro Sadamura', 'SADAMURA Masahiro'],
   givenName: 'Masahiro',
   familyName: 'Sadamura',
-  jobTitle: 'Researcher',
-  description: PERSON_DESCRIPTION,
   knowsAbout: [
     'Legal Psychology',
     'Sentencing Decisions',
@@ -134,15 +145,9 @@ const personDetails = {
       department: { '@type': 'Organization', name: 'Graduate Schools for Law and Politics' }
     }
   ],
-  affiliation: {
-    '@type': 'EducationalOrganization',
-    name: 'The University of Osaka',
-    department: { '@type': 'Organization', name: 'Graduate School of Human Sciences' },
-    url: 'https://www.hus.osaka-u.ac.jp/'
-  },
   identifier: ['https://orcid.org/0009-0008-2248-4583', 'J-GLOBAL ID: 202001017743669920']
 };
-const showsPersonDetails = section === '/' || section === '/profile';
+const personExtra = section === '/profile' ? personDetails : section === '/' ? personIntro : {};
 
 // WebSite schema (provides site-wide identity to crawlers and ties pages back
 // to a single canonical site).
@@ -290,7 +295,7 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 <script
   is:inline
   type="application/ld+json"
-  set:html={JSON.stringify(showsPersonDetails ? { ...personLd, ...personDetails } : personLd)}
+  set:html={JSON.stringify({ ...personLd, ...personExtra })}
 />
 
 <!-- JSON-LD: WebSite -->

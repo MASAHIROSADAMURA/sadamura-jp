@@ -27,7 +27,8 @@ const areaServed = [
   { '@type': 'Country', name: 'Japan' },
   { '@type': 'Country', name: 'China' }
 ];
-const availableLanguage = ['en', 'ja', 'zh'];
+// Only the services whose text names the languages carry them.
+const availableLanguage: string[] = [];
 
 const serviceDefs: ServiceDef[] = [
   {
@@ -64,7 +65,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Japan Research Memos',
     serviceType: 'Research memo',
     description:
-      'I write research reports built from primary sources. The subjects are limited to general and abstract questions of law, case law, and literature. Examples are overviews of case law and scholarship, legislative history, comparative-law overviews, and evidence reviews in law and psychology. I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72). I also do not handle tax advice or individual tax determinations (Certified Public Tax Accountant Act, Art. 52).',
+      'I write research reports built from primary sources. The subjects are limited to general and abstract questions of law, case law, and literature. Examples are overviews of case law and scholarship, legislative history, comparative-law overviews, and evidence reviews in law and psychology. I do not accept work relating to specific disputes or pending matters (Attorney Act, Art. 72). I also do not handle tax advice or individual tax determinations.',
     offers: [
       {
         price: '110000',
@@ -76,6 +77,7 @@ const serviceDefs: ServiceDef[] = [
   },
   {
     id: 'admissions-coaching',
+    availableLanguage: ['en', 'ja', 'zh'],
     name: 'Graduate Admissions Coaching (Japan)',
     serviceType: 'Graduate admissions coaching',
     description:
