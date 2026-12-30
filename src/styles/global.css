@@ -19,13 +19,16 @@
   --color-on-accent:    #ffffff;
 
   /* 本文 = UD デジタル教科書体（無ければ BIZ UDPGothic に自動フォールバック）。
-     見出し・ナビ・表 = BIZ UDPGothic のゴシック固定（本文=教科書体との対比で階層）。 */
+     見出し・ナビ・表 = BIZ UDPGothic のゴシック固定（本文=教科書体との対比で階層）。
+     「BIZ UDPゴシック」は、Windows に入っている同じ字の日本語の名。英語の名だけだと、
+     入っている字が同じ名の Web フォントに置き換わり、読み込みを待つ間に別の字を
+     はさんで行の折り返しが 2 回動く。日本語の名は Web フォントに無いので置き換わらない。 */
   --font-body:
     "UD デジタル 教科書体 N-R", "UD Digi Kyokasho N-R",
-    "BIZ UDPGothic", "Hiragino Sans",
+    "BIZ UDPゴシック", "BIZ UDPGothic", "Hiragino Sans",
     "Noto Sans JP", sans-serif;
   --font-heading:
-    "BIZ UDPGothic", "Hiragino Sans",
+    "BIZ UDPゴシック", "BIZ UDPGothic", "Hiragino Sans",
     "Noto Sans JP", sans-serif;
   --font-mono:
     "JetBrains Mono", "SFMono-Regular", Consolas,
@@ -109,6 +112,11 @@ main {
   margin: 0 auto;
   padding: var(--gutter);
 }
+
+/* URLs and hashes have no break points. Let them wrap at the edge of the
+   column instead of pushing the page wider than a phone screen; other text
+   breaks where it would anyway. */
+main { overflow-wrap: break-word; }
 
 /* ---------- Skip Link ----------------------------------------------------- */
 .skip-link {

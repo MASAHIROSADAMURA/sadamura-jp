@@ -101,5 +101,10 @@ const updated = lastModified?.slice(0, 10);
       )}
     </main>
     <Footer />
+    {/* Links are prefetched when they come into view (astro.config.mjs). Leave the
+        PDFs out: they are large, and most readers open none of them. */}
+    <script is:inline>
+      for (const a of document.querySelectorAll('a[href*=".pdf"]')) a.dataset.astroPrefetch = 'false';
+    </script>
   </body>
 </html>
