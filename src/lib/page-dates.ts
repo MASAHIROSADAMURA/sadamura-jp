@@ -13,7 +13,7 @@
  *   keep the day they were published.
  * - When the time cannot be known (no git, a shallow clone, a file that is new or
  *   has changes that are not committed) there is no date, rather than a wrong
- *   one. CI checks out the full history for this reason.
+ *   one. The build fetches the full history for this reason (scripts/full-history.mjs).
  * - A page that passes `lastUpdated` to BaseLayout keeps its own value.
  */
 import { execFileSync } from 'node:child_process';
