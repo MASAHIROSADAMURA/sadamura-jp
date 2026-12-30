@@ -103,7 +103,7 @@ const serviceDefs: ServiceDef[] = [
     serviceType: 'Boarding-school admissions strategy',
     description:
       'I am a graduate of La Salle High School (Kagoshima). I advise on that school\'s entrance examination, application planning, and interview preparation. I also tell you what dormitory life is actually like. Consultations on other boarding schools are also available. For those schools, I do not speak as a graduate. Subject tutoring is not offered. This is an independent private service. It is not affiliated with the La Salle school corporation.',
-    offers: [{ price: '55000', description: '¥55,000 / 90 min' }]
+    offers: [{ price: '5500', description: '¥5,500 / 90 min' }]
   },
   {
     id: 'bar-exam-coaching',
@@ -111,10 +111,10 @@ const serviceDefs: ServiceDef[] = [
     name: 'Coaching for the Bar Exam, Preliminary Exam, and Law School',
     serviceType: 'Bar exam coaching',
     description:
-      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. It includes answer review, short-answer preparation, and study planning. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
+      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. It includes answer review, short-answer preparation, and study planning. I also welcome people who did not major in law. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
     offers: [
-      { name: 'Answer review (one answer)', price: '5500', description: 'Answer review: ¥5,500 per answer' },
-      { name: 'One-on-one session (60 min)', price: '11000', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥11,000' }
+      { name: 'Answer review (one answer)', price: '2200', description: 'Answer review: ¥2,200 per answer' },
+      { name: 'One-on-one session (60 min)', price: '5500', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥5,500' }
     ]
   }
 ];
@@ -244,9 +244,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
 
   <h2 id="service-bar-exam-coaching">3. Coaching for the Bar Exam, Preliminary Exam, and Law School</h2>
   <p>
-    I offer one-on-one coaching for the Japanese bar examination (<span lang="ja">司法試験</span>). I hold a J.D. (University of Tokyo) and have passed the exam. I read each of your answers myself. I look directly at both how you write your answers and where you are stuck in your studies. Coaching is in Japanese.
+    I offer one-on-one coaching for the Japanese bar examination (<span lang="ja">司法試験</span>). I hold a J.D. (University of Tokyo) and have passed the exam. I read each of your answers myself. I look directly at both how you write your answers and where you are stuck in your studies. <strong>I also welcome people who did not major in law.</strong> I coach both applicants to the three-year course (<span lang="ja">法学未修者コース</span>) and current students. Coaching is in Japanese.
   </p>
-  <p><strong>Covers</strong>: the bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), law school entrance examinations, and law school term examinations</p>
+  <p><strong>Covers</strong>: the bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), law school entrance examinations (three-year and two-year courses), and law school term examinations</p>
   <h3>About me</h3>
   <ul>
     <li>J.D., The University of Tokyo School of Law</li>
@@ -268,6 +268,8 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <h3>How I coach</h3>
   <ul>
+    <li><strong>If law is new to you, we can start with the basics.</strong> The basics are how to find and use the statutes, what legal terms mean, and how to build an answer. I adjust each lesson to your level. My first degree is in economics. I passed the entrance exams for the three-year course at the University of Tokyo, Kyoto University, and Waseda University</li>
+    <li>For the three-year course entrance exam, I review your short essays. One essay counts as one answer. We can work on your statement of purpose together in a one-on-one session</li>
     <li>When I review an answer, I focus on one reason your score is not rising. I do not return your answer full of red marks. Instead, I show you what to change in your next answer</li>
     <li>I cover essays, short-answer questions, and study planning in one place. I decide which subjects come first, based on the days left before the exam</li>
     <li>Subjects covered: the seven core subjects and the elective Private International Law (<span lang="ja">国際私法</span>). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives</li>
@@ -275,11 +277,11 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <h3>Fees</h3>
   <ul>
-    <li>Answer review: <strong>¥5,500 per answer</strong> (returned with corrections and comments within 7 days after I receive the question and your answer). One answer means the answer to one question. The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
-    <li>One-on-one session (60 min, online; in person in Tokyo by arrangement): <strong>¥11,000</strong></li>
+    <li>Answer review: <strong>¥2,200 per answer</strong> (returned with corrections and comments within 7 days after I receive the question and your answer). One answer means the answer to one question. The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
+    <li>One-on-one session (60 min, online; in person in Tokyo by arrangement): <strong>¥5,500</strong></li>
     <li>Each review or session is a separate order. There are no recurring charges</li>
     <li><strong>Credit card payments for these two services are not available yet.</strong> For now, please pay by bank transfer or Wise. When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote</li>
-    <li>Coaching uses exam problems and hypothetical problems only. I do not give legal advice on actual cases or disputes (Attorney Act, Art. 72).</li>
+    <li>For answer practice, we use only exam questions and sample cases. I do not give legal advice on actual cases or disputes (Attorney Act, Art. 72).</li>
   </ul>
   <h3>How to apply</h3>
   <ol>
@@ -360,7 +362,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     I am a graduate of La Salle High School (Kagoshima). I advise on that school's entrance examination, application planning, and interview preparation. I also tell you what dormitory life is actually like. Consultations on other boarding schools are also available. For those schools, I do not speak as a graduate.
   </p>
   <ul>
-    <li>Fee: <strong>¥55,000 / 90 min</strong></li>
+    <li>Fee: <strong>¥5,500 / 90 min</strong>. You book one session at a time. You can also book more sessions later at the same price. For example, we can talk before the application, before the move to the dormitory, or after school starts</li>
     <li>Subject tutoring is not offered.</li>
     <li>
       <strong>This is an independent private service. It is not affiliated with the La Salle school corporation.</strong> The school does not endorse it, partner with it, or recommend it.
