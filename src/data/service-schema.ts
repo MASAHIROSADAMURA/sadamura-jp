@@ -47,7 +47,8 @@ export function buildServiceLd(
     description: s.description,
     mainEntityOfPage: { '@type': 'WebPage', '@id': opts.pageUrl, inLanguage: inLanguage[opts.lang] },
     provider: person,
-    areaServed: s.areaServed ?? opts.areaServed,
+    // No list of countries when it is empty (requests come from many countries).
+    ...((s.areaServed ?? opts.areaServed).length ? { areaServed: s.areaServed ?? opts.areaServed } : {}),
     ...((s.availableLanguage ?? opts.availableLanguage).length
       ? {
           availableChannel: {
