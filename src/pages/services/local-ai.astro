@@ -38,7 +38,7 @@ const faq: { q: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "インターネットにつなぎますか",
-    "a": "AIの処理は、事務所の中のパソコンで行います。保守の更新で外とつなぐのは、作業の間だけです。更新の時に外とつなぐ範囲と、立ち会っていただく作業は、導入の前にご説明します。試験導入では、確認した日の設定で、AIの処理が外部へ通信していないことを確認して、記録をお渡しします。更新が終わった後にも、もう一度確認して記録します。"
+    "a": "AIの処理は、事務所の中のパソコンで行います。保守の更新で外とつなぐのは、作業の間だけです。更新の時に外とつなぐ範囲と、立ち会っていただく作業は、導入の前にご説明します。試験導入では、AIが外部と通信していないことを、その日の設定で確認し、記録をお渡しします。更新が終わった後にも、もう一度確認して記録します。"
   },
   {
     "q": "本導入の料金は、何人分ですか",
@@ -149,12 +149,12 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <div class="table-scroll">
     <table class="stack-table">
       <thead>
-        <tr><th>箇所</th><th>元の文</th><th>AIの案（［印］のない所も確認します）</th><th>弁護士の方の直し</th></tr>
+        <tr><th>箇所</th><th>元の文</th><th>AIの案（［印］のない所も、弁護士の方が確認します）</th><th>弁護士の方の直し</th></tr>
       </thead>
       <tbody>
-        <tr><td data-label="箇所">前文</td><td data-label="元の文">見本観光株式会社（以下、甲）と株式会社見本清掃（以下、乙）は、次のとおり契約する。</td><td data-label="AIの案（［印］のない所も確認します）"><span style="white-space: nowrap;">【会社A】</span>（以下、甲）と<span style="white-space: nowrap;">【会社B】</span>（以下、乙）は、次のとおり契約する。</td><td data-label="弁護士の方の直し">直しはありません</td></tr>
-        <tr><td data-label="箇所">第1条</td><td data-label="元の文">甲は、乙に、甲が見本県見本町1丁目2番3号で営む施設（県内で唯一の水族館）の清掃を委託し、月額275,000円を支払う。</td><td data-label="AIの案（［印］のない所も確認します）">甲は、乙に、甲が<span style="white-space: nowrap;">【住所1】</span>で営む施設（［印］県内で唯一の水族館）の清掃を委託し、月額<span style="white-space: nowrap;">【金額1】</span>を支払う。</td><td data-label="弁護士の方の直し">印の付いたかっこ書きを削りました。名前が無くても、甲がどの会社か分かりそうなためです</td></tr>
-        <tr><td data-label="箇所">末尾</td><td data-label="元の文">2027年4月1日　甲　見本観光株式会社　乙　株式会社見本清掃</td><td data-label="AIの案（［印］のない所も確認します）"><span style="white-space: nowrap;">【日付1】</span>　甲　<span style="white-space: nowrap;">【会社A】</span>　乙　<span style="white-space: nowrap;">【会社B】</span></td><td data-label="弁護士の方の直し">直しはありません</td></tr>
+        <tr><td data-label="箇所">前文</td><td data-label="元の文">見本観光株式会社（以下、甲）と株式会社見本清掃（以下、乙）は、次のとおり契約する。</td><td data-label="AIの案（［印］のない所も、弁護士の方が確認します）"><span style="white-space: nowrap;">【会社A】</span>（以下、甲）と<span style="white-space: nowrap;">【会社B】</span>（以下、乙）は、次のとおり契約する。</td><td data-label="弁護士の方の直し">直しはありません</td></tr>
+        <tr><td data-label="箇所">第1条</td><td data-label="元の文">甲は、乙に、甲が見本県見本町1丁目2番3号で営む施設（県内で唯一の水族館）の清掃を委託し、月額275,000円を支払う。</td><td data-label="AIの案（［印］のない所も、弁護士の方が確認します）">甲は、乙に、甲が<span style="white-space: nowrap;">【住所1】</span>で営む施設（［印］県内で唯一の水族館）の清掃を委託し、月額<span style="white-space: nowrap;">【金額1】</span>を支払う。</td><td data-label="弁護士の方の直し">印の付いたかっこ書きを削りました。名前が無くても、甲がどの会社か分かりそうなためです</td></tr>
+        <tr><td data-label="箇所">末尾</td><td data-label="元の文">2027年4月1日　甲　見本観光株式会社　乙　株式会社見本清掃</td><td data-label="AIの案（［印］のない所も、弁護士の方が確認します）"><span style="white-space: nowrap;">【日付1】</span>　甲　<span style="white-space: nowrap;">【会社A】</span>　乙　<span style="white-space: nowrap;">【会社B】</span></td><td data-label="弁護士の方の直し">直しはありません</td></tr>
       </tbody>
     </table>
   </div>
@@ -203,7 +203,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     東京弁護士会の会報LIBRAの特集は、事務所の中で動かすAIでも、設定や運用によっては外部との通信を伴う場合があることを挙げています。事務所で共通のAIを使う場合の注意も書いています。ある事件の情報がAIの学習や参照の対象になると、ほかの弁護士が別の事件で同じAIを使ったときに、その情報が出力される可能性がある、という点です。外部への通信と、事件ごとの資料の分かれ方を確認して記録するのは、このためです。
   </p>
   <p>
-    下は、外部への通信を確認した記録の見本です。はじめの3つが、試験導入でお渡しする記録に当たります。4つ目は、保守の更新の後に確認した時の記録です。説明のために作ったもので、事務所も、日付も、数も、架空です。
+    下は、AIが外部と通信していないかを確認した記録の見本です。はじめの3つが、試験導入でお渡しする記録に当たります。4つ目は、保守の更新の後に確認した時の記録です。説明のために作ったもので、事務所も、日付も、数も、架空です。
   </p>
   <ul>
     <li>事務所: 見本法律事務所（架空）</li>
