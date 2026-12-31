@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 士業とFAの方のLinkedIn・個人サイトの運用代行の頁。料金と条件は /services の同じ名の節にも載せている（同じ中身にする）。
 const title = "会計士・税理士・FAのLinkedIn運用代行と個人サイト制作 | 貞村真宏";
 const description =
-  "会計士、税理士、FA（M&Aの助言者）のLinkedInの投稿を、毎月、日本語と英語で1本ずつ書いて載せます。LinkedInだけの形は初回も毎月も¥55,000、個人サイト付きは初回¥220,000、毎月¥99,000です（税込）。GoogleのAI検索とChatGPTの答えにお名前がどう出るかを、毎月ご報告します。";
+  "会計士、税理士、FA（M&Aの助言者）のLinkedInの投稿を、毎月、日英で1本ずつ書き、ご確認の後に載せます。LinkedInだけの形は初回も毎月も¥55,000、個人サイト付きは初回¥220,000、毎月¥99,000です（税込）。GoogleのAI検索とChatGPTの答えにお名前がどう出るかを、毎月ご報告します。";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -83,10 +83,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <KeepUnits>
   <h1>会計士・税理士・FAのLinkedIn運用代行と個人サイト制作</h1>
   <p class="page-toc">
-    <a href="#sample">お渡しするものの見本</a>／<a href="#fees">料金</a>／<a href="#steps">進め方と日数</a>／<a href="#terms">LinkedInの規約と載せ方</a>／<a href="#faq">よくあるご質問</a>／<a href="#how-to-order">お申し込みまで</a>
+    <a href="#sample">お渡しするものの見本</a>／<a href="#fees">料金</a>／<a href="#steps">進め方と日数</a>／<a href="#terms">LinkedInの規約と載せ方</a>／<a href="#ad-rules">広告の決まりとの対照表</a>／<a href="#faq">よくあるご質問</a>／<a href="#how-to-order">お申し込みまで</a>
   </p>
   <p>
-    会計士、税理士、FA（M&amp;Aの助言者）など、ご自身の名前で仕事を受ける方のLinkedInの投稿と、個人サイトの記事を、毎月書いて載せます。GoogleのAI検索とChatGPTの答えに<strong>お名前がどう出るかを測り、毎月1ページでご報告します</strong>。料金は、<strong>LinkedInだけの形が初回も毎月も¥55,000</strong>、個人サイト付きの形が初回¥220,000、毎月¥99,000です（税込）。貞村真宏が一人で担当します。
+    会計士、税理士、FA（M&amp;Aの助言者）など、ご自身の名前で仕事を受ける方のLinkedInの投稿と、個人サイトの記事を、毎月書き、ご確認の後に載せます（LinkedInは、ご自分で載せることも選べます）。GoogleのAI検索とChatGPTの答えに<strong>お名前がどう出るかを測り、毎月1ページでご報告します</strong>。料金は、<strong>LinkedInだけの形が初回も毎月も¥55,000</strong>、個人サイト付きの形が初回¥220,000、毎月¥99,000です（税込）。貞村真宏が一人で担当します。
   </p>
   <p>
     目指すのは、ご専門の分野をAI検索で尋ねた人が、答えの中でお名前を見つけられることです。検索の順位も、AIの答えにお名前が出ることも、お約束できません。
@@ -110,12 +110,12 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>見出し（後・英語）: <span lang="en">Certified public tax accountant for family business succession | Share valuation for manufacturers and wholesalers in Japan | Osaka</span></li>
     <li>自己紹介の頭の2文（前）: ○○税理士事務所の代表です。幅広い税務のご相談に、親身に対応いたします。</li>
     <li>自己紹介の頭の2文（後・日本語）: 会社を子や親族に引き継ぐ経営者の方から、ご相談を受けています。引き継ぎの数年前から、自社株の評価と相続税の試算をします。</li>
-    <li>自己紹介の頭の2文（後・英語）: <span lang="en">I advise owners in Japan who pass their company to their family. From a few years before the handover, I value the shares and estimate the inheritance tax.</span></li>
+    <li>自己紹介の頭の2文（後・英語）: <span lang="en">I advise owners in Japan who pass their company to their family. I start to value the shares and estimate the inheritance tax a few years before the handover.</span></li>
   </ul>
   <h4>例2 FA（架空）</h4>
   <ul>
     <li>見出し（前）: M&amp;Aアドバイザー｜株式会社○○</li>
-    <li>見出し（後・日本語）: 後継者のいない製造業の会社を売る時の、売り手側のFA｜事業承継のM&amp;A｜名古屋</li>
+    <li>見出し（後・日本語）: 後継者のいない製造業の中小企業の、売り手側のFA｜事業承継のM&amp;A｜名古屋</li>
     <li>見出し（後・英語）: <span lang="en">Sell-side M&amp;A advisor for small manufacturers in Japan | Business succession | Nagoya</span></li>
     <li>自己紹介の頭の2文（前）: 中小企業のM&amp;Aを支援しています。豊富な経験と幅広いネットワークで、最適なお相手をご紹介します。</li>
     <li>自己紹介の頭の2文（後・日本語）: 後継者のいない、製造業の中小企業の経営者の方に、会社を売る時の助言をしています。売り手の側だけに付き、買い手からは報酬を受け取りません。</li>
@@ -213,7 +213,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <p>
     当方が載せる形は、LinkedInの<a href="https://jp.linkedin.com/legal/user-agreement" target="_blank" rel="noopener">利用規約</a>に触れると見られることがあります。アカウントの利用を制限され、その制限が解かれないおそれも否定できません。制限されたときや、許可を取り消されたときは、予約してある投稿を止めて、その後の進め方をご相談します。
   </p>
-  <h2>広告の決まりとの対照表</h2>
+  <h2 id="ad-rules">広告の決まりとの対照表</h2>
   <p>
     原稿のどの箇所が、所属する会（日本公認会計士協会や税理士会など）の<strong>広告の決まりや中小M&amp;Aガイドライン</strong>のどこに関わるかを、対照表にしてお渡しします。合うかどうかは、ご本人にご判断いただきます。
   </p>
