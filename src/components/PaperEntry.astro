@@ -89,7 +89,7 @@ function pdfLabel(pdfType: Paper['pdfType'], pdfPage: number | null, lang: Lang)
     const page = pdfPage === null ? '' : `（第${pdfPage}页）`;
     const zh: Record<string, string> = {
       aam: 'PDF（录用稿）',
-      abstracts: `论文集 PDF${page}`,
+      abstracts: `会议论文摘要集 PDF${page}`,
       program: pdfPage === null ? '大会日程' : `大会日程 PDF${page}`,
       researchgate: '全文（ResearchGate）',
       slides: '幻灯片 PDF',
