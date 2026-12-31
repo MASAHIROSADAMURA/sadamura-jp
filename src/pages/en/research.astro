@@ -20,7 +20,7 @@ const description =
   </p>
   <ul>
     <li>Question 1: How does information that a defendant has welfare support work in sentencing (deciding the punishment)?</li>
-    <li>Question 2: Do courts judge directors' decisions by the results that they came to know later?</li>
+    <li>Question 2: Do courts use later results to judge directors' earlier decisions?</li>
     <li>Question 3: Do owner-managers accept advice from AI?</li>
   </ul>
   <h2 id="q1">Question 1: How does information that a defendant has welfare support work in sentencing?</h2>
@@ -29,7 +29,7 @@ const description =
   </p>
   <h3>Why it matters</h3>
   <p>
-    Some countries have a permanent system that studies a defendant's circumstances before sentencing and reports them to the court. One example is the pre-sentence investigation (PSI) system in the United States. Another is the pre-sentence report (PSR) in the United Kingdom (England and Wales). Criminal trials of adults in Japan have no such system. In Japan, information about welfare support reaches the court mainly through the evidence that the defense counsel presents. Welfare support means, for example, that family members watch over the person or that welfare professionals are involved. Whether the information reaches the court also depends on the resources and skill of the defense counsel. So this research studies how support information is linked to the outcome. The outcome is an unsuspended prison sentence or a suspended sentence. With a suspended sentence, the person does not go to prison if he or she passes a set period without trouble.
+    Some countries have a permanent system that studies a defendant's circumstances before sentencing and reports them to the court. One example is the pre-sentence investigation (PSI) system in the United States. In the United Kingdom (England and Wales), courts use pre-sentence reports (PSRs). Criminal trials of adults in Japan have no such system. In Japan, information about welfare support reaches the court mainly through the evidence that the defense counsel presents. Welfare support means, for example, that family members watch over the person or that welfare professionals are involved. Whether the information reaches the court also depends on the resources and skill of the defense counsel. So this research studies how support information is linked to the outcome. The outcome is an unsuspended prison sentence or a suspended sentence. With a suspended sentence, the person does not go to prison if the suspension is not cancelled.
   </p>
   <h3>What the study did</h3>
   <ul>
@@ -38,7 +38,7 @@ const description =
   </ul>
   <h3>What the study found</h3>
   <p>
-    Japan has no system that studies defendants before sentencing. Even so, support information was part of the reasoning for the choice between an unsuspended and a suspended sentence. The decisions for 208 of the 398 people (52.3%) mentioned welfare support. Most of the supporters were family members.
+    Japan has no permanent system of pre-sentence reports in criminal trials of adults. Even so, support information was part of the reasons that the decisions gave for an unsuspended or a suspended sentence. The decisions for 208 of the 398 people (52.3%) mentioned welfare support. Most of the supporters were family members.
   </p>
   <div class="table-scroll">
     <table class="stack-table">
@@ -53,9 +53,9 @@ const description =
     </table>
   </div>
   <ul>
-    <li>First, the team divided the defendants only by whether the decision mentioned welfare support. For defendants with a mention, the odds of an unsuspended prison sentence were 0.63 times the odds for defendants without one. The odds are the number of people with an unsuspended sentence divided by the number with a suspended sentence. The 95% confidence interval, which shows the range of the estimate, was 0.42 to 0.94. Two more facts were known for 284 people. One is the sentence that the prosecutor asked for, in months. The other is the number of prior convictions. In a separate calculation, the team took these two into account. The odds of an unsuspended prison sentence still tended to be lower for people with a mention</li>
+    <li>First, the team divided the defendants only by whether the decision mentioned welfare support. For defendants with a mention, the odds of an unsuspended prison sentence were 0.63 times the odds for defendants without one. The odds are the number of people with an unsuspended sentence divided by the number with a suspended sentence. The 95% confidence interval was 0.42 to 0.94. It shows how uncertain the estimate is. Two more facts were known for 284 people. One is the sentence that the prosecutor asked for, in months. The other is the number of prior convictions. In a separate calculation, the team took these two into account. The odds of an unsuspended prison sentence still tended to be lower for people with a mention</li>
     <li>However, the team then left out two groups of people. The first group could probably not receive a fully suspended sentence. The second group committed the offense during the period of a suspended sentence. After this, the relationship was no longer statistically significant. With the number of people in this study, the team could not confirm a difference between emotional support and structural support</li>
-    <li>A simple model used how often terms appear and the number of prior convictions. It told unsuspended and suspended sentences apart well. The AUC, which shows this ability, was 0.90. An AUC of 0.5 means chance, and 1.0 means perfect. It is not the rate of correct answers. Before the analysis, the team chose 59 terms and term combinations about welfare support. A person checked 100 places where they appear. In about 60% of these places, the term was used in the sense of welfare support. The model used 9 of the 59 for its predictions. Of these 9, 8 were on the side of suspended sentences. These terms showed only a weak and unstable tendency to gather near the top in importance</li>
+    <li>The next results are from the 1,954 decisions with the word <span lang="ja">窃盗</span> (theft). A simple model used how often terms appear and the number of prior convictions. It told unsuspended and suspended sentences apart well. The AUC, which shows this ability, was 0.90. An AUC of 0.5 means chance, and 1.0 means perfect. It is not the rate of correct answers. Before the analysis, the team chose 59 terms and term combinations about welfare support. A person checked 100 places where they appear. In about 60% of these places, the term was used in the sense of welfare support. The model used 9 of the 59 for its predictions. Of these 9, 8 were on the side of suspended sentences. These terms showed only a weak and unstable tendency to gather near the top in importance</li>
     <li>The team also used BERT, a language model that reads context. The team cut the text into small pieces and measured how much each piece affected the prediction. On average, the pieces that match welfare support terms affected the prediction about 1.85 times as much as the other pieces. The other pieces include particles and similar small words</li>
   </ul>
   <h3>What is still unknown</h3>
@@ -74,11 +74,11 @@ const description =
   </ul>
   <h3>Related paper</h3>
   <ul>
-    <li>Masahiro Sadamura, Tomoya Mukai, and Eiichiro Watamura. "Whose Sentencing World? Machine Learning, Integrated Gradients, and the Data Provenance Problem in Japanese Criminal Judgments." Proceedings of JADH2026, 2026, pp. 27-28 (peer-reviewed proceedings paper). The oral presentation above (November 28, 2026) updated the numbers and the analysis of terms. <a href="https://researchmap.jp/sadamuramasahiro/published_papers/54932772/attachment_file.pdf" target="_blank" rel="noopener">Proceedings (PDF)</a></li>
+    <li>Masahiro Sadamura, Tomoya Mukai, and Eiichiro Watamura. "Whose Sentencing World? Machine Learning, Integrated Gradients, and the Data Provenance Problem in Japanese Criminal Judgments." Proceedings of JADH2026, 2026, pp. 27-28 (peer-reviewed proceedings paper). The oral presentation above (November 28, 2026) updated the numbers and the analysis of terms. <a href="https://researchmap.jp/sadamuramasahiro/published_papers/54932772/attachment_file.pdf" target="_blank" rel="noopener">Proceedings (PDF)</a> (If the PDF does not open, please <a href="/en/contact/">contact me</a> for a copy.)</li>
   </ul>
-  <h2 id="q2">Question 2: Do courts judge directors' decisions by the results that they came to know later?</h2>
+  <h2 id="q2">Question 2: Do courts use later results to judge directors' earlier decisions?</h2>
   <p>
-    Masahiro Sadamura studies the business judgment rule and hindsight bias. In this study, he analyzed 1,012 Japanese court decisions on the liability of company directors. <strong>Some decisions contain terms such as <span lang="ja">破綻</span> (collapse) or <span lang="ja">倒産</span> (bankruptcy). The analysis found no tendency for courts to find a breach of duty more easily in these decisions</strong>. This is not proof that judges have no hindsight bias. He presented the study at the 15th East Asian Association of Psychology and Law Conference on December 20, 2026.
+    Masahiro Sadamura studies the business judgment rule and hindsight bias. In this study, he analyzed 1,012 Japanese court decisions on the liability of company directors. <strong>Some decisions contain terms such as <span lang="ja">破綻</span> (collapse) or <span lang="ja">倒産</span> (bankruptcy). The analysis found no tendency for courts to find a breach of duty more often in these decisions</strong>. This is not proof that judges have no hindsight bias. He presented the study at the 15th East Asian Association of Psychology and Law Conference on December 20, 2026.
   </p>
   <h3>Why it matters</h3>
   <p>
@@ -86,7 +86,7 @@ const description =
   </p>
   <h3>What the study did</h3>
   <p>
-    Sadamura collected decisions on directors' liability from a case-law database. He selected those that met his criteria and kept one decision for each dispute. This left 1,012 decisions. The court found a breach of duty in 557 decisions. The other 455 include 72 decisions in which the court did not decide on a breach of duty. Several language models judged separately which group each decision belongs to. Sadamura decided some of them himself. He also checked 50 decisions without seeing these judgments. His result matched in 48 of them.
+    Sadamura collected decisions on directors' liability from a case-law database. He selected those that met his criteria and kept one decision for each dispute. This left 1,012 decisions. The court found a breach of duty in 557 decisions. The other 455 include 72 decisions in which the court did not decide on a breach of duty. Several language models classified each decision separately. Sadamura classified some of the decisions himself. He also classified 50 decisions without seeing the earlier results. The two results matched in 48 of them.
   </p>
   <p>
     He chose 60 terms from court decisions, case commentaries, and the Companies Act. He put them into 5 categories, such as the decision-making process and the seriousness of the result. He counted how often the terms appear per 10,000 characters of a decision. Then he compared the decisions that found a breach of duty with the other decisions. The court knows the result in every case. So he compared decisions by whether their text has terms about the seriousness of the result. If the business judgment rule works as a safeguard against hindsight, two predictions follow.
@@ -97,7 +97,7 @@ const description =
   </ol>
   <h3>What the study found</h3>
   <ul>
-    <li>Prediction 1 was partly supported. Five terms are related to the decision-making process, such as <span lang="ja">検討</span> and <span lang="ja">審議</span>. They were on the side of decisions that did not find a breach of duty. This was true every time when he divided the data into 5 parts and left out one part at a time. However, the link was weak. It could not be confirmed when the cases were divided by type</li>
+    <li>Prediction 1 was partly supported. Five terms about the decision-making process were linked to the 455 decisions without a finding of a breach of duty. Two of them are <span lang="ja">検討</span> (examination) and <span lang="ja">審議</span> (deliberation). This was true every time when he divided the data into 5 parts and left out one part at a time. However, the link was weak. It could not be confirmed when the cases were divided by type</li>
     <li>He sorted the 5,977 uses of <span lang="ja">検討</span> by context. The term appears more often in decisions that did not find a breach of duty. This extra part came mainly from two sources. One is the parties' arguments and evidence. The other is findings of fact that the directors had considered the matter. The part from the courts' own reasoning was rather small</li>
     <li>He also looked at the 16 terms in the decision-making process category as a group, not term by term. He compared decisions with at least one of these terms and decisions with none. The result did not go so far as to show a difference in findings of a breach of duty. The odds ratio was 0.70 (95% confidence interval 0.43 to 1.15). An odds ratio of 1 means no difference</li>
     <li>The results did not conflict with Prediction 2. In the 390 decisions with terms about the seriousness of the result, courts found a breach of duty in 54.4%. In the 622 decisions without such terms, the rate was 55.5%. The odds ratio was 0.96 (95% confidence interval 0.74 to 1.23). A small difference is still possible</li>
@@ -115,12 +115,12 @@ const description =
     Masahiro Sadamura (Graduate School of Human Sciences, The University of Osaka) is the principal investigator of this project. Some small and medium-sized enterprises (SMEs) have no successor and are handed over to a third party. The project asks whether owner-managers accept AI advice in this situation. He is now preparing the study.
   </p>
   <p>
-    A handover to a third party outside the company is called third-party succession. It is a form of SME M&amp;A, and it is a high-stakes decision. The owner-manager decides the future of the company. <strong>He studies this decision with the experimental methods that he developed in his sentencing research</strong>.
+    A handover to a third party outside the company is called third-party succession. It is a form of SME M&amp;A, and it is a high-stakes decision. The owner-manager decides the future of the company. <strong>Sadamura will study this decision with the experimental methods from his sentencing research</strong>.
   </p>
   <p>
     The project is supported by a Research Grant (5th call) from MAREC (October 2026 to September 2027). MAREC is the Small and Medium Sized M&amp;A Research and Education Center, Graduate School of Business Administration, Kobe University. The project title is "Will Owner-Managers Accept AI Advice on Business Succession? An Experimental Study of Advice Taking in Third-Party Succession of SMEs without Successors."
   </p>
-  <h2 id="joint">Joint research led by other researchers</h2>
+  <h2 id="joint">Joint research with other first authors</h2>
   <h3>Real-name reporting of specified juveniles</h3>
   <p>
     In Japanese law, people aged 18 and 19 are called "specified juveniles" (<span lang="ja">特定少年</span>). How do citizens respond when the media report their real names? How is real-name reporting related to sentencing? This research studies these two points. The two papers below received paper awards from academic societies. The first received the Outstanding Paper Award of the Japan Society for Research on Emotions in 2026. The second received the Takuma Award of the Japan Society of Personality Psychology in 2025.
@@ -143,11 +143,8 @@ const description =
   </p>
   <ul>
     <li>Tomoya Mukai, Chantal Pioch, Masahiro Sadamura, Karin Tozuka, Yui Fukushima, and Ikuo Aizawa. "Comparing Attitudes toward Sexual Consent between Japan and Canada." Sexes, 2024. <a href="https://doi.org/10.3390/sexes5020004" target="_blank" rel="noopener">DOI</a></li>
-    <li>Tomoya Mukai, Yuma Matsuki, and Masahiro Sadamura (in Japanese). <span lang="ja">実験社会心理学研究</span>, 2023. <a href="https://doi.org/10.2130/jjesp.2210" target="_blank" rel="noopener">DOI</a></li>
+    <li>Tomoya Mukai, Yuma Matsuki, and Masahiro Sadamura. <span lang="ja">性犯罪被害者の性的前歴および職業が量刑判断に及ぼす影響</span>—「<span lang="ja">レイプ・シールド法」導入の是非をめぐる議論を背景に</span>— (in Japanese). <span lang="ja">実験社会心理学研究</span>, 2023. <a href="https://doi.org/10.2130/jjesp.2210" target="_blank" rel="noopener">DOI</a></li>
   </ul>
-  <p>
-    &gt; <span lang="ja">性犯罪被害者の性的前歴および職業が量刑判断に及ぼす影響</span>—「<span lang="ja">レイプ・シールド法」導入の是非をめぐる議論を背景に</span>—
-  </p>
   <h3>Other topics</h3>
   <p>
     There is also joint research on other topics. They are sentencing of defendants with disabilities, emotion terms in court decisions, support for the death penalty, and punishment for animal cruelty.
@@ -161,7 +158,7 @@ const description =
   </ul>
   <h2 id="terms">Terms</h2>
   <ul>
-    <li>Welfare support (<span lang="ja">福祉的支援</span>): support for the daily life of a person accused of a crime. In this research, it means two things. One is emotional support: family members or an employer offer to supervise or take in the person. The other is structural support: welfare professionals or facilities are involved</li>
+    <li>Welfare support (<span lang="ja">福祉的支援</span>): support for the daily life of a person accused of a crime. In this research, it means two things. One is emotional support: family members, an employer, or others offer to supervise or take in the person. The other is structural support: welfare professionals or facilities are involved</li>
     <li>Redeemability (<span lang="ja">更生可能性</span>): the expectation, as seen by the person who judges, that a defendant can turn his or her life around</li>
   </ul>
   <h2 id="contact">Media requests, talks, and joint research</h2>

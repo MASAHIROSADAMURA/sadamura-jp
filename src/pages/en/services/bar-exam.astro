@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 司法試験・予備試験・法科大学院の受験指導の頁の英語版。中身は /services/bar-exam と同じ。料金は /en/services の同じ名の節にも載せている（同じ値にする）。
 const title = "Answer Review for the Japanese Bar Exam | Masahiro Sadamura";
 const description =
-  "Answer review in Japanese for the Japanese bar exam, preliminary exam, and law school exams: ¥2,200 per answer. One-on-one session (60 min): ¥5,500.";
+  "Answer reviews and one-on-one sessions in Japanese for the Japanese bar exam, preliminary exam, and law school exams. ¥2,200 per answer, ¥5,500 per 60-minute session.";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -29,7 +29,7 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Do I need to keep ordering?",
-    "a": "No. Each review or session is a separate order. There are no recurring charges."
+    "a": "No. You can order just one review or one session. There are no recurring charges."
   },
   {
     "q": "How many days does an answer review take?",
@@ -37,7 +37,7 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Can I pay by credit card?",
-    "a": "Credit card payments for answer reviews and one-on-one sessions are not available yet. For now, please pay by bank transfer or Wise. When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote."
+    "a": "Credit card payments for answer reviews and one-on-one sessions are not available yet. For now, please pay by bank transfer in Japan, or by Wise for international transfers (USD, EUR, GBP, or SGD). When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote."
   }
 ];
 const faqLd = {
@@ -53,7 +53,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Coaching for the Bar Exam, Preliminary Exam, and Law School',
     serviceType: 'Bar exam coaching',
     description:
-      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. It includes answer review, short-answer preparation, and study planning. I also welcome people who did not major in law. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
+      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. You can order answer reviews and one-on-one sessions separately. Sessions can cover short-answer questions and study planning. I also welcome people who did not major in law. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
     offers: [
       { name: 'Answer review (one answer)', price: '2200', description: 'Answer review: ¥2,200 per answer' },
       { name: 'One-on-one session (60 min)', price: '5500', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥5,500' }
@@ -86,7 +86,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     I review answers for the Japanese bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), and law school entrance and term examinations. The preliminary examination is a route to the bar exam without law school. I read each answer myself, and I coach you one-on-one. <strong>People who did not major in law and repeat takers can also order, from a single review or session</strong>. The fees are <strong>¥2,200 per answer for an answer review and ¥5,500 for a 60-minute one-on-one session</strong> (tax included). I return a reviewed answer within 7 days, counted from the day I receive both the question and your answer. I am Masahiro Sadamura. I hold a J.D. (University of Tokyo) and have passed the bar exam. I do all the work myself. Coaching is in Japanese.
   </p>
   <p>
-    Japanese law schools have two courses. The three-year course (<span lang="ja">法学未修者コース</span>) is for people who have not studied law. The two-year course is for people who have. I also coach students in the three-year course. I also welcome candidates on the preliminary examination route. I look for the habits in how you write answers. When your studies are stuck, we think together about what to do next.
+    Japanese law schools have two courses. The three-year course (<span lang="ja">法学未修者コース</span>) is mainly for people who have not studied law. The two-year course is for people who have. I also coach students in the three-year course. I also welcome candidates on the preliminary examination route. I look for the habits in how you write answers. When your studies are stuck, we think together about what to do next.
   </p>
   <p>
     I have passed the Japanese bar examination, but I am not a licensed attorney. For answer practice, we use only exam questions and sample cases. I do not give legal advice on actual cases or disputes (Attorney Act, Art. 72).
@@ -109,7 +109,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
     <li>For the three-year course entrance exam, one short essay counts as one answer</li>
-    <li>Each review or session is a separate order. There are no recurring charges</li>
+    <li>Both services are in Japanese. You can order just one review or one session. There are no recurring charges</li>
   </ul>
   <h2 id="for-beginners">If law is new to you</h2>
   <p>
@@ -132,7 +132,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>Stage</th><th>What I can do</th></tr>
       </thead>
       <tbody>
-        <tr><td>Before the law school entrance exam</td><td>Review of short essays (one essay counts as one answer). We work on your statement of purpose together in a one-on-one session</td></tr>
+        <tr><td>Before the law school entrance exam</td><td>Review of short essays (one essay counts as one answer). We review your statement of purpose together in a one-on-one session</td></tr>
         <tr><td>After you enter law school</td><td>Review of term exam answers (the same fee). In one-on-one sessions, we work on how to find and use the statutes and how to build an answer</td></tr>
         <tr><td>Before the preliminary exam or the bar exam</td><td>Review of answers. In one-on-one sessions, we work on short-answer questions and study planning</td></tr>
       </tbody>
@@ -146,14 +146,14 @@ const servicesLd = buildServiceLd(serviceDefs, {
     For an answer in a law subject, I check these five points.
   </p>
   <ol>
-    <li>Does it answer the question? Does the conclusion match what the question asks? For example, the question asks whether a person "can assert" a right. Does the answer end with "The contract is valid"?</li>
+    <li>Does it answer the question? Does the conclusion match what the question asks? For example, the question asks whether a person "can assert" a right. An answer that only says "The contract is valid" does not answer this question.</li>
     <li>Does it cite the articles? Does the answer cover every relevant article and give the article number? Does it say "under Article 177 of the Civil Code," and not just "under the provisions of the Civil Code"?</li>
     <li>Does it give the right meaning of the words? Does the answer say what the words of the article mean, in line with case law? Before it says that someone "is not a third party," does it say who a "third party" is?</li>
     <li>Does it apply the law to the facts? Does the answer only copy the facts from the question? Or does it also say why the facts fit the meaning of the words?</li>
-    <li>Order and length: Does the answer give more space to the important points? Can you finish that length within the time limit? Does the central point of the question end in two or three lines?</li>
+    <li>Order and length: Does the answer give more space to the important points? Can you finish that length within the time limit? Does the answer give only two or three lines to the main issue?</li>
   </ol>
   <p>
-    For both law answers and short essays, <strong>I focus on one reason your score is not rising</strong>. I do not return your answer full of red marks. Instead, I show you <strong>what to change in your next answer</strong>. One point is easier to check in your next answer than a long list of points.
+    For both law answers and short essays, <strong>I focus on one point in your answer that may be costing you marks</strong>. I do not return your answer full of red marks. Instead, I show you <strong>what to change in your next answer</strong>. One point is easier to check in your next answer than a long list of points.
   </p>
   <h2 id="sample">Sample review</h2>
   <p>
@@ -189,13 +189,13 @@ const servicesLd = buildServiceLd(serviceDefs, {
     The reason your score is not rising: You do not write the meaning of "third party." You reach your conclusion from "no need to protect" in sentence 3. If you write the meaning of "third party" first, you have to think about one question. Is a person who only knew of the first sale also a "third party"? You skipped this step, so your conclusion is also the opposite of the case law.
   </p>
   <p>
-    The case law: Article 177 of the <a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">Civil Code</a> is about real rights in real estate. A person may acquire, lose, or change such a right. Without registration, the person cannot assert this against a "third party." The case law limits the meaning of "third party" in two ways. The person must be someone other than the parties and their general successors, such as heirs. The person must also have a legitimate interest in asserting the lack of registration. This comes from a judgment of the Great Court of Cassation (<span lang="ja">大審院</span>) of December 15, 1908. In an answer, you write the two conditions like this: 「<span lang="ja">当事者及びその包括承継人以外の者で、登記の欠缺（けんけつ）を主張する正当の利益を有する者」</span>.
+    The case law: Article 177 of the <a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">Civil Code</a> is about real rights in real estate. A person may acquire, lose, or change such a right. Without registration, the person cannot assert this against a "third party." The case law limits the meaning of "third party" in two ways. A "third party" must be someone other than the parties and their general successors, such as heirs. The person must also have a legitimate interest in asserting the lack of registration. This comes from a judgment of the Great Court of Cassation (<span lang="ja">大審院</span>) of December 15, 1908. In an answer, you write the two conditions like this: 「<span lang="ja">当事者及びその包括承継人以外の者で、登記の欠缺（けんけつ）を主張する正当の利益を有する者」</span>.
   </p>
   <p>
     In general, it does not matter whether the person knew of the first sale (<a href="https://www.courts.go.jp/hanrei/53828/detail2/index.html" target="_blank" rel="noopener">Supreme Court, judgment of December 21, 1965</a>). Mere knowledge is seen as within the range of free competition. However, some people fall outside the meaning of "third party." They knew of the first sale. In addition, it would be against good faith for them to assert the lack of registration. Such a person is called a <span lang="ja">背信的悪意者</span> (haishinteki akuisha). This comes from <a href="https://www.courts.go.jp/hanrei/54084/detail2/index.html" target="_blank" rel="noopener">a Supreme Court judgment of August 2, 1968</a>. In that case, the second buyer knew that someone else had bought the land first. The second buyer took advantage of the lack of registration. The aim was to sell the land to the first buyer at a high price. The Court treated the second buyer as such a person.
   </p>
   <p>
-    C only knew of the first sale, so C is a "third party." B cannot assert ownership against C.
+    C bought the same land and only knew of the first sale. So C is a "third party," and B cannot assert ownership against C.
   </p>
   <p>
     What to change in your next answer: The conclusion may come to you first. Even so, please write in this order: the words of the article, their meaning, the application to the facts, and the conclusion. Use the fact that C "knew" after you write the meaning of the words.
@@ -218,15 +218,15 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>You can ask about <strong>essays, short-answer questions, and study planning in one place</strong></li>
     <li>I decide which subjects come first, <strong>based on the days left before the exam</strong></li>
     <li>We can also go over your rewritten answer together</li>
-    <li>For the three-year course entrance exam, we work on your statement of purpose together</li>
+    <li>For the three-year course entrance exam, we review your statement of purpose together</li>
   </ul>
   <h2 id="subjects">Subjects</h2>
   <p>
-    I cover the seven core subjects and the elective Private International Law (<span lang="ja">国際私法</span>). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives. For the three-year course entrance exam, I review short essays. Sessions are online, so <strong>you can join from anywhere</strong>.
+    I cover the seven core subjects and the elective Private International Law (<span lang="ja">国際私法</span>). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives. For the three-year course entrance exam, I review short essays. Sessions are online, so <strong>you can join from anywhere in Japan</strong>.
   </p>
   <h2 id="how-to-order">How to apply</h2>
   <p>
-    In your first email, please tell me which exam you are preparing for. Please also tell me what you would like: an answer review or a one-on-one session. Please send your answer after you pay. I accept answers to exam questions and answers to sample cases. I also accept inquiries from parents. If a parent will pay, please tell me that as well.
+    In your first email, please tell me which exam you are preparing for. Please also tell me what you would like: an answer review or a one-on-one session. Please send your answer after you pay. I accept answers to exam questions and answers to sample cases. I also accept inquiries from parents and guardians. If a parent or guardian will pay, please tell me that as well.
   </p>
   <p>
     <a href="/en/contact">Inquiry</a> through the contact page → <strong>free quote (usually 1 to 2 business days)</strong> → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → I return the reviewed answer, or we hold the session.
@@ -237,11 +237,11 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>For an answer review, please pay first. Then email me the question and your answer as a PDF or Word file. I will return your answer with corrections and comments within 7 days, counted from the day I receive both</li>
     <li>One round of minor revisions to the returned review, such as wording, is free. If you want a review of a rewritten answer, please order it as a new answer</li>
     <li>For a one-on-one session, we will choose a date together. The session will take place within 14 days, counted from the day I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation</li>
-    <li>The name on the payment must match the name on the contract. If a parent pays, the parent makes the contract</li>
+    <li>The name on the payment must match the name on the contract. If a parent or guardian pays, that person makes the contract</li>
     <li>Bank and international transfer fees are not included, so please pay them yourself</li>
     <li>When you reply to my quote, I ask if I may send you a notice by email. The notice says that I have accepted your order and received your payment (Specified Commercial Transactions Act, Art. 13, para. 2)</li>
     <li>The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page. A summary of the cancellation, refund, and mid-term termination terms is set out in the quote. The full terms are in the cancellation and refund section of the <a href="/legal#cancellation" hreflang="ja">legal disclosures (Japanese)</a></li>
-    <li>You may cancel for your own reasons. You will get a full refund of my fee if I have not started the work. If I have started, you pay for the work I have done, and I return the rest of your payment. After I return a reviewed answer, or after a session has ended, there is generally no refund. My review or session may have an error, or it may not be what we agreed on. Then I will correct it, or do the necessary part again, for free. This does not count as the round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score alone does not count as a problem</li>
+    <li>You may cancel for your own reasons. You will get a full refund of my fee if I have not started the work. The quote tells you what counts as the start. If I have started, you pay for the work I have done, and I return the rest of your payment. After I return a reviewed answer, or after a session has ended, there is generally no refund. My review or session may have an error, or it may not be what we agreed on. Then I will correct it, or do the necessary part again, for free. This does not count as the round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score alone does not count as a problem</li>
   </ul>
 
   <h2 id="faq">Frequently asked questions</h2>
