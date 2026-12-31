@@ -48,6 +48,7 @@ export const routeLocales: Record<string, readonly Lang[]> = {
   '/services/bar-exam': ['ja'],
   '/services/data-analysis': ['ja', 'en'],
   '/services/citation-check': ['ja', 'en'],
+  '/services/manuscript': ['ja'],
   '/legal': ['ja'],
   // 中文の個人情報告知。ja / en 版は無く、日本語の /legal・/about が
   // 対応する内容を持つため、zh 単独ルートとして登録する。
