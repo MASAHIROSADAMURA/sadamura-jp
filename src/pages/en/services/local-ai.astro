@@ -1,0 +1,311 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// 法律事務所向けのローカルAIの頁の英語版。中身は /services/local-ai と同じ（額・条件も同じにする）。
+const title = "Local AI Setup and Fees for Law Firms | Masahiro Sadamura";
+const description =
+  "I set up local AI inside your law firm, also for anonymizing documents. Consultation: ¥22,000. Trial setup: ¥660,000 including the consultation. Computer extra.";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// The visible questions and the FAQPage markup both come from this list.
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "How is local AI different from cloud AI?",
+    "a": "When you put text or materials into cloud AI, it sends them to the provider's servers. It processes them there. Local AI processes them on a computer in your office. If all the materials for your work may go into cloud AI, you may not need local AI. In the first consultation, I show which part cloud AI can cover."
+  },
+  {
+    "q": "Do we need to give you our case records or show them to you?",
+    "a": "No, you do not. I do not receive or keep case records. For building and testing, I use published court decisions and fictional materials. People at your firm load the real materials into the system. I do maintenance with a member of your firm present. I do not open the content of the materials or the records of questions and answers."
+  },
+  {
+    "q": "Can the AI's answers be wrong?",
+    "a": "Yes, they can. Please use the AI's answers only after an attorney has checked them. In the trial setup, I test the accuracy on 1 task. I give you the results of the accuracy test.",
+    "aHtml": "Yes, they can. Please use the AI's answers only after an attorney has checked them. <strong>In the trial setup, I test the accuracy on 1 task</strong>. I give you the results of the accuracy test."
+  },
+  {
+    "q": "If we remove the names, may we put a document into cloud AI?",
+    "a": "The attorneys at your firm decide this. Even after you remove the names, some expressions may still show who a person is. Examples are a job title and an unusual series of events. Here, anonymization means replacing names and other details with symbols. Its purpose is not to make \"anonymously processed information\" (匿名加工情報) or \"pseudonymously processed information\" (仮名加工情報). These are terms in the Act on the Protection of Personal Information (個人情報保護法).",
+    "aHtml": "The attorneys at your firm decide this. Even after you remove the names, some expressions may still show who a person is. Examples are a job title and an unusual series of events. Here, anonymization means replacing names and other details with symbols. Its purpose is not to make \"anonymously processed information\" (<span lang=\"ja\">匿名加工情報</span>) or \"pseudonymously processed information\" (<span lang=\"ja\">仮名加工情報</span>). These are terms in the Act on the Protection of Personal Information (<span lang=\"ja\">個人情報保護法</span>)."
+  },
+  {
+    "q": "Can we leave anonymization entirely to the AI?",
+    "a": "No, you cannot. The AI can miss details. The AI only makes a draft. An attorney checks the whole text, including the parts without marks, and corrects it. In the trial setup, I test the AI with fictional materials. I count the details that need symbols and how many of them the AI found. I give you the results."
+  },
+  {
+    "q": "Does it connect to the internet?",
+    "a": "The AI processing runs on a computer in your office. For a maintenance update, I connect the system to the outside only during the work. Before the setup, I explain the scope of this connection and the work that needs a member of your firm present. In the trial setup, I check that the AI processing makes no connections to the outside under the settings on that day. I give you a record of this check. After an update is finished, I check again and record the results."
+  },
+  {
+    "q": "How many people does the full setup fee cover?",
+    "a": "The fee for the full setup (from ¥1,760,000) is for up to 5 users. I give the quote for the full setup after the consultation (60 minutes, ¥22,000) or after the trial setup."
+  },
+  {
+    "q": "Can we stop before the end?",
+    "a": "You can stop maintenance at any time. I work until the end of the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the legal disclosures (Japanese).",
+    "aHtml": "You can stop maintenance at any time. I work until the end of the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the <a href=\"/legal\" hreflang=\"ja\">legal disclosures (Japanese)</a>."
+  },
+  {
+    "q": "Can you issue a Japanese qualified invoice (適格請求書)?",
+    "a": "I cannot issue one, because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included).",
+    "qHtml": "Can you issue a Japanese qualified invoice (<span lang=\"ja\">適格請求書</span>)?"
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// The names and the fees match the text on this page.
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'local-ai',
+    name: 'Local AI for law firms',
+    serviceType: 'Local AI setup',
+    description:
+      'Local AI suits work with materials that must stay inside your firm. The reason may be confidentiality or a promise to a client. You can also choose document anonymization as the task for the trial setup. In both the trial setup and the full setup, I separate the materials that the AI can use by case. Then I use fictional cases to test whether information from another case appears in an answer.',
+    offers: [
+      { name: 'Consultation (60 minutes, online)', price: '22000', description: 'Consultation, 60 minutes, online: ¥22,000 (tax included)' },
+      { name: 'Trial setup (1 task, 1 computer)', price: '660000', description: 'Trial setup, 1 task, 1 computer, 4 weeks after the contract, from the day the computer is ready to use: ¥660,000 (tax included). This includes the consultation fee. The price of the computer is extra' },
+      { name: 'Full setup (up to 5 users)', price: '1760000', from: true, description: 'Full setup, up to 5 users, 2 to 3 months: from ¥1,760,000 (tax included). If you continue from the trial setup, this includes the trial setup fee' },
+      { name: 'Maintenance (1 month, up to 3 hours)', price: '66000', description: 'Maintenance, up to 3 hours a month: ¥66,000 per month (tax included)' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
+  areaServed: [{ '@type': 'Country', name: 'Japan' }],
+  availableLanguage: []
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>Local AI Setup and Fees for Law Firms</h1>
+  <p class="page-toc">
+    <a href="#which-ai">Local AI or cloud AI</a> / <a href="#anonymize">Anonymization</a> / <a href="#steps">How I work</a> / <a href="#record-sample">Sample record</a> / <a href="#local-ai-fees">Fees</a> / <a href="#local-ai-computer">The computer</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
+  </p>
+  <p>
+    I set up local AI for law firms. It runs on a computer in your office. Local AI suits work with <strong>materials that must stay inside your firm</strong>. The reason may be confidentiality or a promise to a client. You can also choose anonymization as the task for your trial setup. The AI makes a draft that replaces names and amounts in documents with symbols. <strong>A consultation (60 minutes) is ¥22,000</strong>. A trial setup for 1 task is ¥660,000, and this amount includes the consultation fee (tax included). My fees do not include the price of the computer. After the contract, the trial setup takes 4 weeks from the day the computer is ready to use. I am Masahiro Sadamura. I study court judgments, and I do all the work myself. I do not subcontract.
+  </p>
+  <p>
+    I have passed the Japanese bar examination, but I am not an attorney. I do not give legal advice on individual cases (Attorney Act, Art. 72). I do not receive or keep case records. People at your firm load the real materials into the system.
+  </p>
+  <h2 id="which-ai">Work that suits local AI and work that cloud AI can cover</h2>
+  <p>
+    Local AI is AI that runs on a computer in your office. It is also called a local LLM or on-premises generative AI. When you put text or materials into cloud AI, it sends them to the provider's servers. It processes them there. If all the materials for your work may go into cloud AI, you may not need local AI. Examples of tasks for local AI are <strong>searching your firm's document templates and turning recordings into text</strong>. Another example is answering questions based on the materials for each case. Anonymizing documents is also an example.
+  </p>
+  <p>
+    I work for law firms. Firms of other licensed professionals are also welcome to contact me.
+  </p>
+  <p>
+    In the first consultation, I sort your materials into the 3 groups below. Then I show which part cloud AI can cover. The table shows examples of how to sort materials. The same kind of material may belong to a different group. It depends on your promises to clients and on your firm's rules.
+  </p>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>Group</th><th>Examples of law firm materials</th><th>Rough guide to which AI to use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Group">Public materials</td><td data-label="Examples of law firm materials">Court decisions that the courts publish / Laws and regulations, and materials published by government agencies / Text on your firm's website</td><td data-label="Rough guide to which AI to use">Cloud AI may be enough</td></tr>
+        <tr><td data-label="Group">Materials that can go outside after processing</td><td data-label="Examples of law firm materials">Templates made from your firm's documents, with all case content removed / Consultation notes and questions rewritten so that the text does not show the people or the case / Contract clauses with names, amounts, and dates replaced by symbols, and with no content that shows the parties or the case</td><td data-label="Rough guide to which AI to use">If you can process them that far, cloud AI may be enough</td></tr>
+        <tr><td data-label="Group">Materials that cannot go outside</td><td data-label="Examples of law firm materials">Case records (such as complaints, briefs, and copies of evidence) / Your firm's templates and past documents that still have case content / Recordings of consultations and meetings / Contracts and internal documents received from clients / Materials that your firm promised a client to keep inside the firm</td><td data-label="Rough guide to which AI to use">Local AI suits these materials</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Removing names is not always enough. The content of a case can still show who the parties are. The Tokyo Bar Association (<span lang="ja">東京弁護士会</span>) publishes a bulletin called LIBRA. A <a href="https://www.toben.or.jp/message/libra/pdf/2026_0708/P02-18.pdf" target="_blank" rel="noopener">feature in its July-August 2026 issue</a> (in Japanese) makes the same point. A risk may remain even after you make the data anonymous or more general. The feature says that firms should then also consider not entering the data at all.
+  </p>
+  <p>
+    <a href="https://laws.e-gov.go.jp/law/324AC1000000205#Mp-Ch_4-At_23" target="_blank" rel="noopener">Article 23 of the Attorney Act (<span lang="ja">弁護士法</span>)</a> (in Japanese) is about secrets that attorneys learn in their work. An attorney has the right and the duty to keep them. The <a href="https://www.nichibenren.or.jp/library/pdf/jfba_info/rules/kaiki/kaiki_no_070.pdf" target="_blank" rel="noopener">Basic Rules on the Duties of Practicing Attorneys (<span lang="ja">弁護士職務基本規程</span>)</a> (in Japanese) also have an Article 23. It covers secrets about clients that an attorney learns in their work. Without a good reason, the attorney must not tell them to others or use them. The <a href="https://www.nichibenren.or.jp/library/pdf/jfba_info/rules/kaiki/kaiki_no_117.pdf" target="_blank" rel="noopener">Rules on Information Security for Attorneys (<span lang="ja">弁護士情報セキュリティ規程</span>)</a> (in Japanese) took effect in June 2024. They require attorneys to set basic methods for handling the information they use in their work. The methods must fit the size and the work of their firm.
+  </p>
+  <h2 id="anonymize">Local AI for anonymization</h2>
+  <p>
+    On a computer in your office, this local AI makes a draft that replaces names, company names, and amounts in contracts and other documents with <strong>symbols (anonymization)</strong>. The trial setup for anonymization covers 1 task on 1 computer and costs <strong>¥660,000</strong> (tax and the consultation fee are included, and the computer is extra). When you use cloud AI, the steps are as follows.
+  </p>
+  <ol>
+    <li>A member of your firm puts the original document into the local AI in your office</li>
+    <li>The AI finds names, company names, addresses, phone numbers, dates, amounts, case numbers, account numbers, and similar details. It makes a draft with symbols in place of these details. It also makes a table that matches each symbol with the original words. Some expressions are not names, but they may still show who a person is. Examples are a job title and the only facility of its kind in an area. The AI marks such expressions. The AI can miss details. It can also fail to mark some expressions</li>
+    <li>An attorney checks the whole text, including the parts without marks. The attorney corrects missed details and parts where the content shows the parties or the case. The attorneys at your firm also decide whether the text may go outside</li>
+    <li>A member of your firm pastes into cloud AI <strong>only the text that an attorney has approved for use outside</strong></li>
+    <li>Your firm copies the reply into a document inside your office. There, you compare it with the table and change the symbols back to the original words. You do not send the original document or the table outside</li>
+  </ol>
+  <p>
+    Below is a fictional example of a contract. I made it to explain the steps. The same company name in the opening and the end has the same symbol.
+  </p>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>Part</th><th>Original text</th><th>Draft by the AI (you also check the parts without [Mark])</th><th>Corrections by the attorney</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Part">Opening</td><td data-label="Original text">Sample Tourism Co., Ltd. (the "Client") and Sample Cleaning Co., Ltd. (the "Contractor") make this contract.</td><td data-label="Draft by the AI (you also check the parts without [Mark])">[Company A] (the "Client") and [Company B] (the "Contractor") make this contract.</td><td data-label="Corrections by the attorney">No corrections</td></tr>
+        <tr><td data-label="Part">Article 1</td><td data-label="Original text">The Client asks the Contractor to clean the facility that the Client runs at 1-2-3 Sample Town, Sample Prefecture (the only aquarium in the prefecture). The Client pays ¥275,000 per month.</td><td data-label="Draft by the AI (you also check the parts without [Mark])">The Client asks the Contractor to clean the facility that the Client runs at [Address 1] ([Mark] the only aquarium in the prefecture). The Client pays [Amount 1] per month.</td><td data-label="Corrections by the attorney">The attorney deleted the marked words in parentheses. Even without a name, they may show which company the Client is</td></tr>
+        <tr><td data-label="Part">End</td><td data-label="Original text">April 1, 2027 / Client: Sample Tourism Co., Ltd. / Contractor: Sample Cleaning Co., Ltd.</td><td data-label="Draft by the AI (you also check the parts without [Mark])">[Date 1] / Client: [Company A] / Contractor: [Company B]</td><td data-label="Corrections by the attorney">No corrections</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    This is the table of symbols for the example.
+  </p>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>Symbol</th><th>Original words (only inside your office)</th><th>Where it appears</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Symbol">[Company A]</td><td data-label="Original words (only inside your office)">Sample Tourism Co., Ltd.</td><td data-label="Where it appears">Opening and end</td></tr>
+        <tr><td data-label="Symbol">[Company B]</td><td data-label="Original words (only inside your office)">Sample Cleaning Co., Ltd.</td><td data-label="Where it appears">Opening and end</td></tr>
+        <tr><td data-label="Symbol">[Address 1]</td><td data-label="Original words (only inside your office)">1-2-3 Sample Town, Sample Prefecture</td><td data-label="Where it appears">Article 1</td></tr>
+        <tr><td data-label="Symbol">[Amount 1]</td><td data-label="Original words (only inside your office)">¥275,000</td><td data-label="Where it appears">Article 1</td></tr>
+        <tr><td data-label="Symbol">[Date 1]</td><td data-label="Original words (only inside your office)">April 1, 2027</td><td data-label="Where it appears">End</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    In the trial setup, I test the AI with fictional materials. I count the details that need symbols and how many of them the AI found. I give you the results.
+  </p>
+  <p>
+    In the first consultation (60 minutes, ¥22,000), we decide which kinds of documents to cover. Examples are Word files, PDF files, and text made from recordings. The trial setup uses 1 computer, and it processes 1 document at a time. If you want more computers, or a record of who used the AI and when, I accept that work as the full setup.
+  </p>
+  <h2 id="steps">Local AI: how I work</h2>
+  <ol>
+    <li>Consultation (60 minutes, online): We meet at an agreed time within 14 days after you apply. If no date works for you in that time, we can talk about a later date or a cancellation. You tell me what kinds of materials your firm handles, and I sort them into groups. The groups are public materials, materials that can go outside after processing, and materials that cannot go outside. Then I show <strong>which part cloud AI can cover</strong>. The attorneys at your firm decide which materials may go into cloud AI</li>
+    <li>Trial setup (after the contract, 4 weeks from the day the computer is ready to use): I accept this work after the consultation. The trial covers 1 task. Examples are searching your firm's document templates, turning recordings into text, and anonymizing documents. I run the AI on 1 computer at your firm. I give you the results of the accuracy test and an operation manual. I also give you <strong>a record of the network check</strong>. It shows that, under the settings on the day of the check, the AI processing made no connections to the outside</li>
+    <li>Full setup (2 to 3 months): I set what each user can see. I set the system to record questions and answers. I also make it possible to back up the data. I also train your staff to use the system</li>
+    <li>Maintenance (every month): I update the system, handle problems, and review the settings. For an update, I connect the system to the outside only during the work. After the work, I check again that the AI processing makes no connections to the outside. I also check again that the materials are still separated by case. I record the results of both checks</li>
+  </ol>
+  <p>
+    In both the trial setup and the full setup, I separate the materials that the AI can use by case. Then I use fictional cases to test whether information from another case appears in an answer. I record the results of the test. For building and testing, I use published court decisions and fictional materials.
+  </p>
+  <p>
+    I do not receive or keep case records. People at your firm load the real materials into the system. I do maintenance with a member of your firm present. I <strong>do not open the content of the materials or the records of questions and answers</strong>. Before the setup, I explain the scope of the connection to the outside during updates. I also explain when a member of your firm needs to be present. Please use the AI's answers only after an attorney has checked them.
+  </p>
+  <p>
+    If your firm is in Tokyo, I visit your office for the setup and the maintenance. For firms in other areas, and for remote work, we discuss this before the contract. If there are travel costs, I tell you the amount first.
+  </p>
+  <h2 id="record-sample">Sample of the record I give you</h2>
+  <p>
+    Even AI that runs inside a firm may connect to the outside. It depends on the settings and on how the AI is used. The feature in LIBRA makes this point. It also has a warning for firms that share one AI. It explains what can happen when the AI learns from or refers to information about one case. That information may appear in the output when another attorney uses the same AI for a different case. This is why I check connections to the outside and the separation of materials by case. I record the results of both checks.
+  </p>
+  <p>
+    Below is a sample record of the network check. The first 3 rows of the table match the record that I give you in the trial setup. Row 4 is a record of the check after a maintenance update. I made this sample to explain the record. The firm, the dates, and the numbers are fictional.
+  </p>
+  <ul>
+    <li>Firm: Sample Law Office (fictional)</li>
+    <li>Task: searching the firm's document templates</li>
+    <li>Machine: 1 Mac Studio</li>
+    <li>AI software and model: ○○ (version ○.○) and ○○ (name and version of the model)</li>
+    <li>Operating system: macOS ○○.○</li>
+  </ul>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>Date of check</th><th>Machine and settings</th><th>How I checked</th><th>Result</th><th>Checked by</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Date of check">June 2, 20XX</td><td data-label="Machine and settings">The LAN cable was unplugged, and Wi-Fi was off</td><td data-label="How I checked">I entered 20 test questions and watched whether answers came out</td><td data-label="Result">Answers came out for all 20 questions</td><td data-label="Checked by">Masahiro Sadamura</td></tr>
+        <tr><td data-label="Date of check">Same day</td><td data-label="Machine and settings">The computer was connected to the firm's network. The exit to the internet stayed closed</td><td data-label="How I checked">I entered 20 questions and loaded fictional materials (from 10:00 to 11:00). During that time, I recorded the attempts by the AI software to connect to the outside. I used ○○ (name of the recording tool)</td><td data-label="Result">There were 0 attempts to connect to the outside</td><td data-label="Checked by">Masahiro Sadamura</td></tr>
+        <tr><td data-label="Date of check">Same day</td><td data-label="Machine and settings">Settings of the AI software</td><td data-label="How I checked">On the screen, I checked the settings of functions that connect to the outside automatically, such as automatic updates</td><td data-label="Result">They were off</td><td data-label="Checked by">Masahiro Sadamura</td></tr>
+        <tr><td data-label="Date of check">July 1, 20XX</td><td data-label="Machine and settings">Settings after a maintenance update was finished and the connection for the update was cut</td><td data-label="How I checked">I did the 3 checks above again</td><td data-label="Result">All 3 results were the same as before</td><td data-label="Checked by">Masahiro Sadamura (with a member of the firm present)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>The record shows the results under the settings on the day of the check. In maintenance, I check again after an update is finished, and I record the results</li>
+    <li>The checks in the table are examples. "Answers came out" shows that the AI ran. It does not show that the answers were correct. In the trial setup, I also give you the results of the accuracy test</li>
+  </ul>
+  <h2 id="local-ai-fees">Local AI: fees (tax included)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Consultation (60 minutes, online)</td><td>¥22,000 (<strong>if you then order the trial setup, I subtract this fee from the trial setup fee</strong>)</td></tr>
+        <tr><td>Trial setup (1 task, 1 computer)</td><td><strong>¥660,000</strong></td></tr>
+        <tr><td>Full setup (up to 5 users)</td><td>from ¥1,760,000 (if you continue from the trial setup, this amount includes the ¥660,000 for the trial setup)</td></tr>
+        <tr><td>Maintenance (up to 3 hours a month)</td><td>¥66,000 per month</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    After the contract, the trial setup takes 4 weeks from the day the computer is ready to use. The full setup takes 2 to 3 months.
+  </p>
+  <p>
+    You can keep using the AI from the trial setup after the 4 weeks. If you need updates, or help with a problem that starts later, please order maintenance.
+  </p>
+  <p>
+    Maintenance has no fixed term. If you stop, you pay nothing for the months after that. I do not offer 24-hour support for failures. I also do not connect the system with accounting or billing systems.
+  </p>
+  <h3 id="local-ai-computer">The computer</h3>
+  <ul>
+    <li>My fees do not include the price of the computer. At the consultation, I tell you how powerful the computer needs to be. I also tell you about how much it costs</li>
+    <li>I normally order the computer for your firm. I pay the seller first. I usually suggest a Mac Studio. We discuss which model to use. We think about your firm's rules and the computers you already use. If you already have a computer that is powerful enough, we can use it</li>
+    <li>The quote shows the computer's model, its specifications, and the total cost, including delivery. I order the computer only after we have a contract and you approve the total. If the total becomes higher than the quote, I get your approval again before I order</li>
+    <li>The computer is delivered to your firm. Your firm owns it. You pay me back <strong>exactly what I paid the seller</strong>. I give you a copy of the seller's invoice. I also give you a statement of what I paid for your firm. The contract says when you pay me. It also explains the warranty and repairs of the computer itself</li>
+    <li>If the computer arrives late because of low stock, the setup also starts later. The setup starts when the computer is ready to use</li>
+    <li>Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. The seller's rules decide whether we can cancel or return the order. If the seller gives a refund, I take that amount off the bill or return it to you</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="about-me">About me</h2>
+  <p>
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). <strong>I worked on the office staff of law firms for more than six years in total</strong>. I helped with criminal defense cases and with civil cases such as bankruptcy. In that work, I organized case records and helped prepare documents. I have passed the Japanese bar examination, but I am not an attorney. I do this work as my own private business. It is not part of the university's work.
+  </p>
+  <ul>
+    <li>I use computers to study court judgments. I gave an oral presentation at the 15th East Asian Association of Psychology and Law Conference (December 20, 2026). It was a text analysis of 1,012 Japanese judgments on directors' liability</li>
+    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). The number includes university bulletins and peer-reviewed conference proceedings</li>
+  </ul>
+  <p>
+    You can read about my background on the <a href="/en/profile">Profile</a> page. My papers and presentations are on the <a href="/en/publications">Publications</a> page.
+  </p>
+  <h2 id="how-to-order">How to order</h2>
+  <p>
+    In your first email, please say that you want a consultation about local AI. Please also tell me the task you want to use it for. Please do not send case materials or client information.
+  </p>
+  <p>
+    <a href="/en/contact">Inquiry</a> → <strong>free quote (usually 1 to 2 business days)</strong> → draft contract and draft schedule → order and contract (including confidentiality) → start of work
+  </p>
+  <ul>
+    <li>Please start with the consultation (60 minutes, ¥22,000). If you then order the trial setup, I subtract the consultation fee from the trial setup fee</li>
+    <li>Inquiries and quotes are free. If you buy a new computer, the quote also shows its total cost, including delivery. Only the quote for the full setup comes later. I give it after the consultation or after the trial setup</li>
+    <li>The contract sets when you pay and when I start the work</li>
+    <li>If I order the computer, you do not pay me for it in advance. The contract says when you pay me back. If there are other actual costs, I tell you the amount first. I receive the money only after you agree. When the contract ends, I settle the money I received and give you a detailed statement</li>
+    <li>You can read the <a href="/en/services#cancellation">cancellation and refund terms</a> in English. For the full details, see the <a href="/legal" hreflang="ja">legal disclosures (Japanese)</a></li>
+  </ul>
+  <p>
+    For rewriting website text and for AI search measurement, see the <a href="/en/services/law-firms">AI search page for law firms</a>.
+  </p>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}

@@ -6,7 +6,7 @@ import { SERVICES_PAUSED } from '@data/services-status';
 import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // en 版のサービス一覧。サービスの区分と価格は ja 版と同じ。zh 版には 1 と 2 の節が無い。
-// 1 の節の料金は /en/services/law-firms にも載せている。
+// 料金は、仕事ごとの頁にも載せている（/en/services/law-firms・local-ai・linkedin・data-analysis・citation-check）。同じ値にする。
 // 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の brand サフィックス付き。
 const title = "Services and Fees: Japan Research, AI Search | Masahiro Sadamura";
@@ -35,7 +35,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'LinkedIn and Personal Website Management for Licensed Professionals and M&A Advisers',
     serviceType: 'LinkedIn and personal website management',
     description:
-      'Every month, I write and publish your LinkedIn posts and articles for your personal website. I also measure how your name appears in the answers of Google\'s AI search and ChatGPT. I report the results to you.',
+      'Every month, I write your LinkedIn posts. On the plan with a personal website, I also write a short article for it. I publish only text that you have checked. I also measure how your name appears in the answers of Google\'s AI search and ChatGPT. I report the results to you.',
     offers: [
       { name: 'LinkedIn and personal website (initial fee)', price: '220000', description: 'LinkedIn and personal website, initial fee: ¥220,000 (tax included)' },
       { name: 'LinkedIn and personal website (1 month)', price: '99000', description: 'LinkedIn and personal website, monthly fee: ¥99,000 (tax included)' },
@@ -138,15 +138,16 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <h1>Services</h1>
 
   <p>
-    Here are my paid services and their fees. Please choose the work you need. The <a href="#how-to-order">steps for ordering</a> are at the bottom of this page.
+    Here are my paid services and their fees. Please choose the work you need. For AI search, local AI, and LinkedIn, the steps for ordering are on the page for each service. For the other services, the <a href="#how-to-order">steps for ordering</a> are at the bottom of this page.
   </p>
   <ul class="entry-cards service-doors">
     <li>
       <h2><a href="#for-firms">Websites, LinkedIn, and AI for your firm</a></h2>
       <p>For law firms, licensed professionals, and M&amp;A advisers</p>
       <ul>
-        <li><a href="/en/services/law-firms">AI Search and Local AI for Law Firms</a><span>AI search diagnosis ¥110,000 / local AI consultation ¥22,000</span></li>
-        <li><a href="#service-professionals">LinkedIn and Personal Website Management</a><span>LinkedIn only: initial fee ¥55,000, monthly fee ¥55,000 / with a personal website: initial fee ¥220,000, monthly fee ¥99,000</span></li>
+        <li><a href="/en/services/law-firms">AI Search for Law Firms</a><span>Diagnosis ¥110,000 / 6-month package ¥660,000</span></li>
+        <li><a href="/en/services/local-ai">Local AI for Law Firms</a><span>Consultation ¥22,000 / trial setup ¥660,000 (includes the consultation)</span></li>
+        <li><a href="/en/services/linkedin">LinkedIn and Personal Website Management</a><span>LinkedIn only: initial fee ¥55,000, monthly fee ¥55,000 / with a personal website: initial fee ¥220,000, monthly fee ¥99,000</span></li>
       </ul>
     </li>
     <li>
@@ -176,12 +177,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
 
   <h2 id="for-firms" class="service-group">Websites, LinkedIn, and AI for your firm</h2>
-  <h3 id="law-firms">AI Search and Local AI for Law Firms</h3>
+  <h3 id="law-firms">AI Search for Law Firms</h3>
   <p>
-    I rewrite the text of law firm websites. The aim is to reach people who use search engines or AI to look for an attorney or a law firm. I base the text on the past work and career information that your firm has already published. I write pages such as practice areas, attorney profiles, and offices in Japanese and English. Before and after the pages are published, <strong>I ask Google's AI search and ChatGPT the same questions</strong>. Then I compare the answers and report the results to you.
-  </p>
-  <p>
-    I also set up <strong>local AI for materials that cannot leave your firm</strong>. It runs on a computer in your office. I do all the work for both services myself.
+    I rewrite the text of law firm websites. The aim is to reach people who use search engines or AI to look for an attorney or a law firm. I base the text on the past work and career information that your firm has already published. I write pages such as practice areas, attorney profiles, and offices in Japanese and English. Before and after the pages are published, <strong>I ask Google's AI search and ChatGPT the same questions</strong>. Then I compare the answers and report the results to you. I do all the work myself.
   </p>
   <p>
     Who it is for: Law firms. I also accept inquiries from firms of other licensed professionals. For AI search, I do not work for more than one firm in the same practice area at the same time. Before the contract, I check which practice areas and what period this rule covers. I write both in the contract.
@@ -195,21 +193,32 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>Measurement and reports only: ¥44,000 per month</li>
     <li>Please ask your web company or the person in charge at your firm to put the pages on your website. My fees do not include that cost</li>
   </ul>
+  <p>
+    I cannot promise any search ranking. I also cannot promise that your firm's name will appear in AI answers. For the details of the fees and how I work, see the <a href="/en/services/law-firms">AI search page for law firms</a>.
+  </p>
+
+  <h3 id="local-ai">Local AI for Law Firms</h3>
+  <p>
+    I set up <strong>local AI for materials that cannot leave your firm</strong>. It runs on a computer in your office. You can also choose anonymization as the task for your trial setup. The AI makes a draft with symbols in place of names and amounts, and an attorney at your firm checks it. I do all the work myself.
+  </p>
+  <p>
+    Who it is for: Law firms. I also accept inquiries from firms of other licensed professionals.
+  </p>
   <h4>Local AI: fees (tax included)</h4>
   <ul>
     <li><strong>Consultation (60 minutes, online): ¥22,000</strong> (if you then order the trial setup, I subtract this fee from the trial setup fee)</li>
-    <li><strong>Trial setup (1 task, 4 weeks): ¥660,000</strong></li>
+    <li><strong>Trial setup (1 task): ¥660,000</strong>. It takes 4 weeks after the contract, from the day the computer is ready to use</li>
     <li>Full setup (up to 5 users, 2 to 3 months): from ¥1,760,000</li>
     <li>Maintenance (up to 3 hours a month): ¥66,000 per month</li>
-    <li>If you continue from the trial setup, the full setup fee includes the ¥660,000 for the trial setup. If you need a new computer, it costs extra. I normally order it for your firm. I pay the seller first. You pay me back exactly what I paid</li>
+    <li>I accept the trial setup after the consultation. If you continue from the trial setup, the full setup fee includes the ¥660,000 for the trial setup. If you need a new computer, it costs extra. I normally order it for your firm. I pay the seller first. You pay me back exactly what I paid</li>
   </ul>
   <p>
-    I cannot promise any search ranking. I also cannot promise that your firm's name will appear in AI answers. For the details of the fees and how I work, see the <a href="/en/services/law-firms">page for law firms</a>.
+    For the details of the fees and how I work, see the <a href="/en/services/local-ai">local AI page</a>.
   </p>
 
   <h3 id="service-professionals">LinkedIn and Personal Website Management for Licensed Professionals and M&amp;A Advisers</h3>
   <p>
-    Every month, <strong>I write and publish your LinkedIn posts</strong> and articles for your personal website. I also <strong>measure how your name appears in the answers</strong> of Google's AI search and ChatGPT. I report the results to you. The aim is to help people find your name when they ask AI about your field. I do all the work myself. You can also publish the LinkedIn posts yourself for the same fee.
+    Every month, <strong>I write and publish your LinkedIn posts</strong>. On the plan with a personal website, I also write a short article for it. I also <strong>measure how your name appears in the answers</strong> of Google's AI search and ChatGPT. I report the results to you. The aim is to help people find your name when they ask AI about your field. I do all the work myself. You can also publish the LinkedIn posts yourself for the same fee.
   </p>
   <p>
     Who it is for: Professionals who accept work under their own names. Examples are certified public accountants, tax accountants, and M&amp;A advisers. I also accept inquiries from attorneys. I do not work for more than one attorney in the same practice area at the same time. I check for overlapping practice areas before the contract.
@@ -234,7 +243,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       </ul>
     </li>
     <li>Please pay the initial fee before I start. The monthly fee starts with the month in which I first deliver drafts of the posts. Each monthly fee is due by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote. The quote also tells you what we do if your personal website is published later</li>
-    <li>Delivery dates: I deliver the profile text within 14 days after I confirm your payment of the initial fee. I deliver the text for your personal website within 1 month. I count from the day when I have confirmed that payment and received all your materials. By the 10th of each month, I deliver that month's drafts and the report for the month before. I deliver the report for the last month by the 10th of the next month</li>
+    <li>Delivery dates: I deliver the profile text within 14 days after I confirm your payment of the initial fee. On the plan with a personal website, I deliver the website text within 1 month. I count from the day when I have confirmed that payment and received all your materials. By the 10th of each month, I deliver that month's drafts and the report for the month before. I deliver the report for the last month by the 10th of the next month</li>
     <li>When I build a personal website, I ask for a deposit of ¥10,000 at the start. It covers actual costs such as the domain fee (about ¥1,700 to ¥3,400 a year). Once a year, I tell you the balance. When the contract ends, I settle the account and give you a detailed statement</li>
     <li>There is no fixed term. You can <strong>stop at any time</strong>. I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. See the <a href="#cancellation">cancellation and refund terms</a></li>
   </ul>
@@ -243,7 +252,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>How I publish: I publish the posts through a post scheduling service that you connect to your LinkedIn account. Before the contract, I tell you which service I use and what I can do through it. I <strong>do not receive or keep your LinkedIn password</strong>. Please reconnect the service once every 2 months. You can cancel the permission at any time</li>
     <li>LinkedIn's terms: LinkedIn may see this method as a breach of its terms of use. LinkedIn may restrict your account, and the restriction may not be removed. If your account is restricted or the permission is cancelled, I stop the scheduled posts. Then we discuss what to do next</li>
     <li>Posting yourself: You can also choose to post the text yourself for the same fee. You paste it 2 times a month. In that case, you do not need to connect a scheduling service</li>
-    <li>What I ask you to do: Please do the first setup (about 1 hour), such as pasting the profile text. Please connect the scheduling service only if I publish the posts for you. Every month, please check the drafts and reply to comments (about 30 minutes). Please also check the content of your personal website</li>
+    <li>What I ask you to do: Please do the first setup (about 1 hour), such as pasting the profile text. Please connect the scheduling service only if I publish the posts for you. Every month, please check the drafts and reply to comments (about 30 minutes). If your plan includes a personal website, please also check its content</li>
     <li>Months with no reply: On both LinkedIn and your personal website, <strong>I publish only text that you have checked</strong>. If you do not reply, I do not publish the drafts that you have not checked yet. The fee for that month stays the same, because I still give you the drafts, the measurement, and the report</li>
     <li>I do not send connection requests or messages. I do not make images or videos</li>
     <li>I give you a comparison table. It shows which parts of the drafts relate to which parts of the rules. The rules include your professional association's advertising rules and the SME M&amp;A Guidelines (by the Japanese government). You decide whether the drafts meet these rules</li>
@@ -254,6 +263,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <p>
     To order, please use the <a href="/en/contact">contact page</a>. Please do not send information about your clients or their matters. The contract is made when you agree to the quote and I confirm your payment of the initial fee. When I send you a quote, I will tell you when I can take the work.
+  </p>
+  <p>
+    Samples, frequently asked questions, and what to write in your first email are on the <a href="/en/services/linkedin">page for this service</a>.
   </p>
 
   <h2 id="for-research" class="service-group">Research, analysis, and citation checks</h2>
@@ -427,7 +439,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
 
   <h2 id="how-to-order">How it works</h2>
   <p>
-    The ordering steps below are for research, analysis, citation checks, paper checks, editing, translation, and coaching. They are the same when a law firm orders these services. They are for payment in advance. If a university or a research institution pays by invoice, see Common terms above. The cancellation terms below apply to all services. For the steps of AI Search and Local AI for Law Firms, see the <a href="/en/services/law-firms">page for law firms</a>. For LinkedIn and Personal Website Management, see <a href="#service-professionals">that section</a>.
+    The ordering steps below are for research, analysis, citation checks, paper checks, editing, translation, and coaching. They are the same when a law firm orders these services. They are for payment in advance. If a university or a research institution pays by invoice, see Common terms above. The cancellation terms below apply to all services. For AI search, see the <a href="/en/services/law-firms">AI search page</a>. For local AI, see the <a href="/en/services/local-ai">local AI page</a>. For LinkedIn and Personal Website Management, see the <a href="/en/services/linkedin">page for that service</a>.
   </p>
   <p>
     <a href="/en/contact">Inquiry</a> → quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → <strong>one round of minor revisions (free)</strong>.
@@ -441,8 +453,8 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li id="cancellation">If you cancel: You will get a full refund of my fee if I have not started the work. If I have started, you pay for the work I have done. I return the rest of your payment. If you have not paid yet, I send you an invoice for that work. My quote will tell you what counts as the start. After delivery, or after a session or consultation has ended, there is generally no refund. To cancel, please email <MailLink />. My quote also explains how we settle the fee if you cancel before I finish.</li>
     <li>Printed sources for citation checks: You may cancel a citation check after I order printed sources. In that case, we settle that cost separately. You pay what I have paid, minus any refund that I get.</li>
     <li>Coaching contracts: If your contract is a "specified continuous service" (see <a href="#service-admissions-coaching">Graduate Admissions Coaching</a>), your cooling-off and mid-term cancellation rights under Japanese law come first. The cooling-off period is 8 days from the day you receive the contract document. Other ongoing coaching contracts may last more than 2 months and cost more than ¥50,000. If both are true, you can also cancel without conditions within 8 days. The 8 days start on the day you receive the written terms. The legal rules on documents and settlement do not automatically apply to these contracts.</li>
-    <li>Local AI: You may cancel the setup of local AI for your own reasons after I order the computer. In that case, we settle the price of the computer separately. You can read how on <a href="/en/services/law-firms#local-ai-computer">the page for law firms</a>.</li>
-    <li>Monthly work: You can stop the monthly work at any time. This means measurement and reports for law firms, local AI maintenance, and monthly LinkedIn and website management. I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you have already paid for those months, I refund that amount. If you stop a monthly service before its monthly fees begin, we settle only the initial fee for that service.</li>
+    <li>Local AI: You may cancel the setup of local AI for your own reasons after I order the computer. In that case, we settle the price of the computer separately. You can read how on <a href="/en/services/local-ai#local-ai-computer">the local AI page</a>.</li>
+    <li>Monthly work: You can stop the monthly work at any time. This means measurement and reports for law firms, local AI maintenance, and monthly LinkedIn and website management. Once the monthly work starts, I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you have already paid for those months, I refund that amount. For both LinkedIn plans (with or without a personal website), if you stop before the monthly fees begin, you pay no monthly fees. We settle only the initial fee. If you paid a deposit for a personal website, I settle it separately.</li>
     <li>If my work has an error or is not what we agreed on: Please email me and tell me where the problem is. I will check it. Then I will correct it, or do the necessary part again, for free. This does not count as a round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score, an admission result, or a publication decision alone does not count as a problem. Your other legal rights stay the same. For example, you can ask for a lower price or end the contract when the law allows it.</li>
     <li>Payment: bank transfer (Japan) / Wise for international transfers (USD, EUR, GBP, SGD) / for customers in China, Alipay and WeChat Pay (I am adding them step by step). All prices are in Japanese yen.</li>
     <li>For AI Search and Local AI for Law Firms, the contract sets when you pay and when I start. For LinkedIn and Personal Website Management, please pay the initial fee before I start. After that, please pay each monthly fee by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote.</li>

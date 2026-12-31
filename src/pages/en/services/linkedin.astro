@@ -1,0 +1,276 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// 士業とFAの方のLinkedIn・個人サイトの運用代行の頁の英語版。料金と条件は /en/services の同じ名の節にも載せている（同じ中身にする）。
+const title = "LinkedIn for Accountants, M&A Advisers | Masahiro Sadamura";
+const description =
+  "I write LinkedIn posts every month for accountants, tax accountants, and M&A advisers. LinkedIn only: ¥55,000 to start, then ¥55,000 a month.";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// The visible questions and the FAQPage markup both come from this list.
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "Do I need to give you my LinkedIn password?",
+    "a": "No, you do not. I do not receive or keep your LinkedIn password. If I publish the posts for you, I use a post scheduling service that you connect to your LinkedIn account. You can cancel the permission at any time."
+  },
+  {
+    "q": "Can you promise that my name will appear in AI answers?",
+    "a": "I cannot promise that. The answers can change even for the same question. Companies such as Google and OpenAI decide which pages their AI uses."
+  },
+  {
+    "q": "What happens in a month when I am too busy to check the drafts?",
+    "a": "I do not publish drafts that you have not checked. The fee for that month stays the same, because I still give you the drafts, the measurement, and the report."
+  },
+  {
+    "q": "What happens to my personal website after I stop?",
+    "a": "The website and the domain are in your name. When the contract ends, I give you the website files and the rights to manage the site. I also give you a copy of the text I wrote. I settle the deposit for actual costs and give you a detailed statement.",
+    "aHtml": "<strong>The website and the domain are in your name</strong>. When the contract ends, I give you the website files and the rights to manage the site. I also give you a copy of the text I wrote. I settle the deposit for actual costs and give you a detailed statement."
+  },
+  {
+    "q": "Do you use generative AI to write the drafts?",
+    "a": "I also use outside generative AI services to make drafts. I put into them only public information and the text that we plan to publish. I do not put in the names of people who wrote comments. If there is anything else that you do not want me to put into these AI services, please tell me first. I will leave it out.",
+    "aHtml": "I also use outside generative AI services to make drafts. I put into them <strong>only public information and the text that we plan to publish</strong>. I do not put in the names of people who wrote comments. If there is anything else that you do not want me to put into these AI services, please tell me first. I will leave it out."
+  },
+  {
+    "q": "Can you issue a Japanese qualified invoice (適格請求書)?",
+    "a": "I cannot issue one, because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included).",
+    "qHtml": "Can you issue a Japanese qualified invoice (<span lang=\"ja\">適格請求書</span>)?"
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// The names and the fees match the text on this page.
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'professionals',
+    name: 'LinkedIn and Personal Website Management for Licensed Professionals and M&A Advisers',
+    serviceType: 'LinkedIn and personal website management',
+    description:
+      'Every month, I write your LinkedIn posts. On the plan with a personal website, I also write a short article for it. I publish only text that you have checked. I also measure how your name appears in the answers of Google\'s AI search and ChatGPT. I report the results to you.',
+    offers: [
+      { name: 'LinkedIn and personal website (initial fee)', price: '220000', description: 'LinkedIn and personal website, initial fee: ¥220,000 (tax included)' },
+      { name: 'LinkedIn and personal website (1 month)', price: '99000', description: 'LinkedIn and personal website, monthly fee: ¥99,000 (tax included)' },
+      { name: 'LinkedIn only (initial fee)', price: '55000', description: 'LinkedIn only, initial fee: ¥55,000 (tax included)' },
+      { name: 'LinkedIn only (1 month)', price: '55000', description: 'LinkedIn only, monthly fee: ¥55,000 (tax included)' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
+  areaServed: [{ '@type': 'Country', name: 'Japan' }],
+  availableLanguage: []
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>LinkedIn and Personal Website Management for Accountants, Tax Accountants, and M&amp;A Advisers</h1>
+  <p class="page-toc">
+    <a href="#samples">Samples</a> / <a href="#fees">Fees</a> / <a href="#steps">Steps and time</a> / <a href="#terms">LinkedIn's terms</a> / <a href="#rules">Advertising rules</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
+  </p>
+  <p>
+    This service is for certified public accountants, tax accountants, M&amp;A advisers, and other professionals who accept work under their own names. Every month, I write your LinkedIn posts. On the plan with a personal website, I also write a short article for it. I publish them after you check them. For LinkedIn, you can also choose to publish the posts yourself. I measure how your name appears in the answers of Google's AI search and ChatGPT, and <strong>I send you a 1-page report every month</strong>. For LinkedIn only, <strong>the initial fee is ¥55,000 and the monthly fee is ¥55,000</strong>. With a personal website, the initial fee is ¥220,000 and the monthly fee is ¥99,000 (tax included). I, Masahiro Sadamura, do all the work myself.
+  </p>
+  <p>
+    The aim is to help people find your name when they ask AI about your field. I cannot promise any search ranking. I also cannot promise that your name will appear in AI answers.
+  </p>
+  <p>
+    I have passed the Japanese bar examination, but I am not an attorney. I do not give legal advice on individual matters. I also do not give tax advice or individual tax determinations. LinkedIn Corporation is not a partner of this service and has not officially approved it.
+  </p>
+  <h2>Who it is for</h2>
+  <p>
+    This service is for professionals who accept work under their own names. Examples are certified public accountants, tax accountants, and M&amp;A advisers. I also accept inquiries from attorneys. I do not work for more than one attorney in the same practice area at the same time. I check for overlapping practice areas before the contract.
+  </p>
+  <h2 id="samples">Samples of what you receive</h2>
+  <p>
+    The examples below are fictional. I made them to explain the service. They are not from any real person or firm. The facts that I added to the new texts are also fictional. So are the questions and the results.
+  </p>
+  <h3>Profile text (before and after)</h3>
+  <h4>Example 1: a tax accountant (fictional)</h4>
+  <ul>
+    <li>Headline (before): <span lang="ja">税理士｜○○税理士事務所</span> <span lang="ja">代表</span> (Tax accountant | Head of ○○ Tax Accountant Office)</li>
+    <li>Headline (after, Japanese): <span lang="ja">事業承継と自社株の評価を主に扱う税理士｜製造業と卸売業の、親族への引き継ぎ｜大阪</span> (Tax accountant who mainly handles business succession and share valuation | Handover to relatives in manufacturing and wholesale companies | Osaka)</li>
+    <li>Headline (after, English): Certified public tax accountant for family business succession | Share valuation for manufacturers and wholesalers in Japan | Osaka</li>
+    <li>First 2 sentences of the About section (before): ○○<span lang="ja">税理士事務所の代表です。幅広い税務のご相談に、親身に対応いたします。</span> (I am the head of ○○ Tax Accountant Office. I answer a wide range of tax questions with care.)</li>
+    <li>First 2 sentences of the About section (after, Japanese): <span lang="ja">会社を子や親族に引き継ぐ経営者の方から、ご相談を受けています。引き継ぎの数年前から、自社株の評価と相続税の試算をします。</span> (I advise owners who pass their company to their children or relatives. From a few years before the handover, I value the company's shares and estimate the inheritance tax.)</li>
+    <li>First 2 sentences of the About section (after, English): I advise owners in Japan who pass their company to their family. I start valuing the shares and estimating inheritance tax several years before the handover.</li>
+  </ul>
+  <h4>Example 2: an M&amp;A adviser (fictional)</h4>
+  <ul>
+    <li>Headline (before): M&amp;A<span lang="ja">アドバイザー｜株式会社</span>○○ (M&amp;A adviser | ○○ Co., Ltd.)</li>
+    <li>Headline (after, Japanese): <span lang="ja">売り手側のFA｜後継者のいない中小製造業のM&amp;A｜名古屋</span> (Sell-side M&amp;A adviser | M&amp;A of small and medium-sized manufacturers with no successor | Nagoya)</li>
+    <li>Headline (after, English): Sell-side M&amp;A advisor for small manufacturers in Japan | Business succession | Nagoya</li>
+    <li>First 2 sentences of the About section (before): <span lang="ja">中小企業のM&amp;Aを支援しています。豊富な経験と幅広いネットワークで、最適なお相手をご紹介します。</span> (I support M&amp;A for small and medium-sized enterprises. With rich experience and a wide network, I introduce the best partner to you.)</li>
+    <li>First 2 sentences of the About section (after, Japanese): <span lang="ja">製造業の中小企業で、後継者がいないために会社の売却を考えている経営者の方に、助言をしています。売り手の側だけに付き、買い手からは報酬を受け取りません。</span> (I advise owners of small and medium-sized manufacturers who think about selling their company because they have no successor. I work only for the seller, and I take no fee from the buyer.)</li>
+    <li>First 2 sentences of the About section (after, English): I advise owners of small manufacturing companies in Japan who have no successor. I work only for the seller, and I take no fee from the buyer.</li>
+  </ul>
+  <p>
+    I changed three things.
+  </p>
+  <ul>
+    <li>The old headline gave only a title and a firm name. The new headline <strong>shows who the clients are and what the work is</strong></li>
+    <li>I took out words that fit anyone, such as <span lang="ja">幅広い</span> (wide), <span lang="ja">豊富な</span> (rich), and <span lang="ja">最適な</span> (best). I wrote the content of the work instead</li>
+    <li>I added the industry and the area of the clients</li>
+  </ul>
+  <h3>Titles of one month's drafts (for the tax accountant in Example 1)</h3>
+  <ul>
+    <li>LinkedIn post (Japanese): <span lang="ja">自社株の評価は、引き継ぎの何年前から始めるとよいか</span> (How many years before the handover should you start to value the shares?)</li>
+    <li>LinkedIn post (English): When should a family company start to plan its handover?</li>
+    <li>Website article (plan with a personal website): <span lang="ja">事業承継のはじめの相談で、税理士がお聞きする5つのこと</span> (5 things a tax accountant asks at your first meeting on business succession)</li>
+  </ul>
+  <h3>The monthly 1-page report</h3>
+  <p>
+    By the 10th of each month, I deliver the report for the month before. Here is a sample.
+  </p>
+  <h4>Report for June 20XX (sample for the plan with a personal website; the questions and the numbers are fictional)</h4>
+  <ul>
+    <li>Published: 2 LinkedIn posts (Japanese on June 5, English on June 19) and 1 personal website article (on June 12)</li>
+    <li>How your name appeared: I asked 2 questions without your name. In Google's AI search, your name appeared for 0 questions in both months. In ChatGPT, it appeared for 0 questions in May and for 1 question in June. I also asked 1 question with your name. Your name appeared in both services in both months</li>
+  </ul>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>Question asked</th><th>Google's AI search (May → June)</th><th>ChatGPT (May → June)</th><th>Your pages used as sources in June</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Question asked">Which tax accountants in Osaka know business succession well?</td><td data-label="Google's AI search (May → June)">Did not appear → Did not appear</td><td data-label="ChatGPT (May → June)">Did not appear → Appeared</td><td data-label="Your pages used as sources in June">Introduction page of the personal website</td></tr>
+        <tr><td data-label="Question asked">Is there a tax accountant I can ask about the valuation of my company's shares?</td><td data-label="Google's AI search (May → June)">Did not appear → Did not appear</td><td data-label="ChatGPT (May → June)">Did not appear → Did not appear</td><td data-label="Your pages used as sources in June">None</td></tr>
+        <tr><td data-label="Question asked">What kind of tax accountant is (your name)?</td><td data-label="Google's AI search (May → June)">Appeared → Appeared</td><td data-label="ChatGPT (May → June)">Appeared → Appeared</td><td data-label="Your pages used as sources in June">LinkedIn, personal website</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>What I noticed: For one of the questions without your name, your name appeared in ChatGPT's answer in June. The answer used the introduction page of your personal website as a source. The answers can change even for the same question. So I will ask the same questions again next month</li>
+    <li>Drafts for July: the Japanese post, the English post, and the article (delivered with this report)</li>
+    <li>What I ask you to do: Please check the July drafts. Please also reply to the 2 comments you received (my draft replies are attached)</li>
+  </ul>
+  <h2 id="fees">Fees (tax included)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LinkedIn and personal website, initial fee: I measure how your name appears now in the answers of Google's AI search and ChatGPT. I write your profile text (Japanese and English). I also build your personal website (introduction pages in Japanese and English)</td><td>¥220,000</td></tr>
+        <tr><td>LinkedIn and personal website, monthly fee: I write and publish 2 LinkedIn posts (1 each in Japanese and English). I also write and publish 1 short article on your personal website. I update the website and draft replies to comments. I check how your name appears in AI answers and send you a 1-page report</td><td>¥99,000 per month</td></tr>
+        <tr><td>LinkedIn only, initial fee: I measure how your name appears now in the answers of Google's AI search and ChatGPT. I write your profile text (Japanese and English)</td><td>¥55,000</td></tr>
+        <tr><td>LinkedIn only, monthly fee: I write and publish 2 LinkedIn posts (1 each in Japanese and English). I draft replies to comments, check how your name appears in AI answers, and send you a 1-page report</td><td>¥55,000 per month</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If you use the LinkedIn-only plan for 6 months, the total is ¥385,000. This is the initial fee of ¥55,000 plus 6 monthly fees of ¥55,000 each (¥330,000).
+  </p>
+  <ul>
+    <li>Please pay the initial fee before I start. The monthly fee starts with the month in which I first deliver drafts of the posts. Each monthly fee is due by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote. The quote also tells you what we do if your personal website is published later</li>
+    <li>When I build a personal website, I ask for a deposit of ¥10,000 at the start. It covers actual costs such as the domain fee (about ¥1,700 to ¥3,400 a year). Once a year, I tell you the balance. When the contract ends, I settle the account and give you a detailed statement</li>
+    <li>There is no fixed term. You can <strong>stop at any time</strong>. I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you stop before the monthly fees start, you pay no monthly fees. We settle only the initial fee. If you paid a deposit for a personal website, I settle it separately. If you already paid for later months, I return the money</li>
+    <li><strong>The fee is fixed</strong>. It does not change with the number of inquiries you receive</li>
+    <li>I do not send connection requests or messages. I do not make images or videos</li>
+  </ul>
+  <h2 id="steps">Steps and time</h2>
+  <ol>
+    <li>Measure: I measure how your name appears now in the answers of Google's AI search and ChatGPT</li>
+    <li>Write the profile text: I write it in Japanese and English. I deliver the profile text within 14 days after I confirm your payment of the initial fee</li>
+    <li>Build the personal website (plan with a personal website): I deliver the text for your personal website within 1 month. I count from the day when I have confirmed your payment of the initial fee and received all your materials</li>
+    <li>Write and publish monthly: By the 10th of each month, I deliver that month's drafts and the report for the month before. I deliver the report for the last month by the 10th of the next month</li>
+  </ol>
+  <p>
+    I ask you to do the following.
+  </p>
+  <ul>
+    <li>The first setup takes about 1 hour. It includes pasting the profile text. You connect the scheduling service only if I publish the posts for you</li>
+    <li>Every month, please <strong>check the drafts and reply to comments (about 30 minutes)</strong>. If your plan includes a personal website, please also check its content</li>
+  </ul>
+  <p>
+    On both LinkedIn and your personal website, <strong>I publish only text that you have checked</strong>.
+  </p>
+  <h2 id="terms">LinkedIn's terms and two ways to publish</h2>
+  <p>
+    You can <strong>choose between two ways to publish</strong>. The fee is the same.
+  </p>
+  <ul>
+    <li>I publish for you: I publish the posts through a post scheduling service that you connect to your LinkedIn account. Before the contract, I tell you which service I use and what I can do through it. I <strong>do not receive or keep your LinkedIn password</strong>. Please reconnect the service once every 2 months. You can cancel the permission at any time</li>
+    <li>You publish yourself: You paste the text yourself 2 times a month. In that case, you do not need to connect a scheduling service</li>
+  </ul>
+  <p>
+    If I publish the posts for you, LinkedIn may see this method as a breach of its <a href="https://www.linkedin.com/legal/user-agreement" target="_blank" rel="noopener">terms of use</a>. LinkedIn may restrict your account, and the restriction may not be removed. If your account is restricted or the permission is cancelled, I stop the scheduled posts. Then we discuss what to do next.
+  </p>
+  <h2 id="rules">Comparison table with the advertising rules</h2>
+  <p>
+    I give you a comparison table. It shows which parts of the drafts relate to which parts of the rules. The rules include <strong>your professional association's advertising rules</strong>. Examples are the rules of the Japanese Institute of Certified Public Accountants (<span lang="ja">日本公認会計士協会</span>) and of a tax accountants' association (<span lang="ja">税理士会</span>). They also include the SME M&amp;A Guidelines (<span lang="ja">中小M&amp;Aガイドライン</span>). You decide whether the drafts meet these rules.
+  </p>
+  <ul>
+    <li>Certified public accountants: The Institute's Code of Ethics (<span lang="ja">倫理規則</span>) has rules on advertising. Exaggerated advertising and advertising without a factual basis are not allowed</li>
+    <li>Tax accountants: The Japan Federation of Certified Public Tax Accountants' Associations (<span lang="ja">日本税理士会連合会</span>) has model rules, and each association has its own rules. They set out what advertising is not allowed and what you may not show (<a href="https://www.nichizeiren.or.jp/suggestion/100/100_2.pdf" target="_blank" rel="noopener">a document from the Federation</a>, in Japanese)</li>
+    <li>M&amp;A advisers: The Small and Medium Enterprise Agency (<span lang="ja">中小企業庁</span>), a Japanese government agency, made the SME M&amp;A Guidelines. The third edition came out in August 2024. It added rules on sales activities and advertising by M&amp;A intermediaries and advisers (<a href="https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline.html" target="_blank" rel="noopener">the Agency's page</a>, in Japanese)</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="about-me">About me</h2>
+  <p>
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). I have passed the Japanese bar examination, but I am not an attorney. I do this work as my own private business. It is not part of the university's work.
+  </p>
+  <ul>
+    <li>I am the principal investigator of a research project on M&amp;A of small and medium-sized enterprises (SMEs). The project studies <strong>whether the people who run SMEs accept advice from AI</strong>. It is supported by a grant from MAREC, the Small and Medium Sized M&amp;A Research and Education Center at Kobe University</li>
+    <li>I worked in general affairs as a full-time employee of a company that makes aircraft interiors and other products. I also worked on the office staff of law firms for more than six years in total</li>
+    <li>I built this website myself, and I run it in Japanese, English, and Chinese</li>
+    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). The number includes university bulletins and peer-reviewed conference proceedings</li>
+  </ul>
+  <p>
+    You can read about my background on the <a href="/en/profile">Profile</a> page. My papers and presentations are on the <a href="/en/publications">Publications</a> page. You can also see <a href="https://www.linkedin.com/in/masahiro-sadamura-jd-472513239" rel="me noopener" target="_blank">my own LinkedIn profile</a>.
+  </p>
+  <h2 id="how-to-order">How to order</h2>
+  <p>
+    In your first email, please tell me your profession, such as certified public accountant, tax accountant, or M&amp;A adviser. Please also tell me your main field and the plan you want (LinkedIn only, or with a personal website). If you have a LinkedIn profile, please add its URL. Please do not send information about your clients or your projects.
+  </p>
+  <p>
+    <a href="/en/contact">Inquiry</a> → quote → you accept the quote → payment of the initial fee. The contract starts when I confirm your payment. Then: first measurement and profile text.
+  </p>
+  <ul>
+    <li>Inquiries and quotes are free</li>
+    <li>When I send you a quote, I tell you when I can take the work</li>
+    <li>You can pay by bank transfer in Japan, or by Wise from outside Japan (USD, EUR, GBP, or SGD)</li>
+    <li>The name on the payment must match the name on the contract. You pay the transfer fees</li>
+    <li>I keep the unpublished drafts and materials you send me confidential. I can also sign a non-disclosure agreement (NDA)</li>
+    <li>You can read the <a href="/en/services#cancellation">cancellation and refund terms</a> in English on the Services page. For the full details, see the <a href="/legal" hreflang="ja">legal disclosures (Japanese)</a></li>
+  </ul>
+  <p>
+    For website text and measurement for law firms, see the <a href="/en/services/law-firms">AI search page for law firms</a>.
+  </p>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}
