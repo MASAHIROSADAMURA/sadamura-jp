@@ -282,6 +282,9 @@ th {
   padding: 0.4em 0.7em;
   font-size: 0.95rem;
 }
+/* The English menu has six longer names. Less padding keeps it and the language links on one line. */
+:lang(en) > body .site-nav { gap: 0.1rem; }
+:lang(en) > body .site-nav a { padding: 0.4em 0.45em; }
 .site-nav a:hover { background: var(--color-faint); }
 .site-nav a[aria-current="page"],
 .site-nav a[aria-current="true"] {

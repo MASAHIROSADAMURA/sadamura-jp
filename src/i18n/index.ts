@@ -35,7 +35,7 @@ const dictionaries: Record<Lang, Record<string, string>> = { ja, en, zh };
 export const routeLocales: Record<string, readonly Lang[]> = {
   '/': ['ja', 'en', 'zh'],
   '/profile': ['ja', 'en', 'zh'],
-  '/research': ['ja'],
+  '/research': ['ja', 'en'],
   '/publications': ['ja', 'en'],
   '/resources': ['ja', 'en'],
   '/contact': ['ja', 'en', 'zh'],
@@ -45,10 +45,10 @@ export const routeLocales: Record<string, readonly Lang[]> = {
   '/services/law-firms': ['ja', 'en'],
   '/services/local-ai': ['ja', 'en'],
   '/services/linkedin': ['ja', 'en'],
-  '/services/bar-exam': ['ja'],
+  '/services/bar-exam': ['ja', 'en'],
   '/services/data-analysis': ['ja', 'en'],
   '/services/citation-check': ['ja', 'en'],
-  '/services/manuscript': ['ja'],
+  '/services/manuscript': ['ja', 'en'],
   '/legal': ['ja'],
   // 中文の個人情報告知。ja / en 版は無く、日本語の /legal・/about が
   // 対応する内容を持つため、zh 単独ルートとして登録する。

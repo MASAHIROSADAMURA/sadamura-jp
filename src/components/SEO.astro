@@ -191,11 +191,11 @@ const pageLd = (type: string, main: object) => ({
 });
 // The research page: the subjects of its three questions, in the words of its
 // description, and the papers it names (keys in data/papers.bib).
-const researchTopics = [
-  '被告人の福祉的支援の情報と量刑',
-  '取締役の責任の判決と後知恵バイアス',
-  '経営者とAIの助言'
-];
+const researchTopics = {
+  ja: ['被告人の福祉的支援の情報と量刑', '取締役の責任の判決と後知恵バイアス', '経営者とAIの助言'],
+  en: ["Welfare support information about defendants and sentencing", "Decisions on directors' liability and hindsight bias", 'Owner-managers and advice from AI'],
+  zh: ['被告人的福利支持信息与量刑', '董事责任判决与后见之明偏差', '经营者与AI的建议']
+}[lang];
 const researchPapers = [
   'sadamura2026_jadh26_proceedings',
   'mukai2025emotional',

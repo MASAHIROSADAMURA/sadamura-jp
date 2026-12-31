@@ -1,0 +1,299 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// 司法試験・予備試験・法科大学院の受験指導の頁の英語版。中身は /services/bar-exam と同じ。料金は /en/services の同じ名の節にも載せている（同じ値にする）。
+const title = "Answer Review for the Japanese Bar Exam | Masahiro Sadamura";
+const description =
+  "Answer review in Japanese for the Japanese bar exam, preliminary exam, and law school exams: ¥2,200 per answer. One-on-one session (60 min): ¥5,500.";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// The visible questions and the FAQPage markup both come from this list.
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "Can I order if I did not major in law?",
+    "a": "Yes. If you did not major in law, or you are in the three-year course, we can start with the basics. We start with how to find and use the statutes, what legal terms mean, and how to build an answer. I adjust each lesson to your level."
+  },
+  {
+    "q": "Which subjects do you cover?",
+    "a": "I cover the seven core subjects and the elective Private International Law (国際私法). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives. For the three-year course entrance exam, I review short essays.",
+    "aHtml": "I cover the seven core subjects and the elective Private International Law (<span lang=\"ja\">国際私法</span>). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives. For the three-year course entrance exam, I review short essays."
+  },
+  {
+    "q": "What counts as one answer?",
+    "a": "One answer means the answer to one question. For the three-year course entrance exam, one short essay counts as one answer. If you want another review of a rewritten answer, it counts as a new answer. The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams."
+  },
+  {
+    "q": "Do I need to keep ordering?",
+    "a": "No. Each review or session is a separate order. There are no recurring charges."
+  },
+  {
+    "q": "How many days does an answer review take?",
+    "a": "You pay first and then send me the question and your answer. I return your answer within 7 days, counted from the day I receive both. I return it with corrections and comments."
+  },
+  {
+    "q": "Can I pay by credit card?",
+    "a": "Credit card payments for answer reviews and one-on-one sessions are not available yet. For now, please pay by bank transfer or Wise. When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote."
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// The names and the fees match the text on this page.
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'bar-exam-coaching',
+    name: 'Coaching for the Bar Exam, Preliminary Exam, and Law School',
+    serviceType: 'Bar exam coaching',
+    description:
+      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. It includes answer review, short-answer preparation, and study planning. I also welcome people who did not major in law. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
+    offers: [
+      { name: 'Answer review (one answer)', price: '2200', description: 'Answer review: ¥2,200 per answer' },
+      { name: 'One-on-one session (60 min)', price: '5500', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥5,500' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
+  areaServed: [{ '@type': 'Country', name: 'Japan' }],
+  availableLanguage: ['ja']
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>Answer Review and One-on-One Coaching for the Japanese Bar Exam, Preliminary Exam, and Law School</h1>
+  <p class="page-toc">
+    <a href="#fees">Fees</a> / <a href="#for-beginners">If law is new to you</a> / <a href="#checkpoints">What I check</a> / <a href="#sample">Sample review</a> / <a href="#one-on-one">One-on-one sessions</a> / <a href="#subjects">Subjects</a> / <a href="#how-to-order">How to apply</a> / <a href="#faq">Frequently asked questions</a>
+  </p>
+  <p>
+    I review answers for the Japanese bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), and law school entrance and term examinations. The preliminary examination is a route to the bar exam without law school. I read each answer myself, and I coach you one-on-one. <strong>People who did not major in law and repeat takers can also order, from a single review or session</strong>. The fees are <strong>¥2,200 per answer for an answer review and ¥5,500 for a 60-minute one-on-one session</strong> (tax included). I return a reviewed answer within 7 days, counted from the day I receive both the question and your answer. I am Masahiro Sadamura. I hold a J.D. (University of Tokyo) and have passed the bar exam. I do all the work myself. Coaching is in Japanese.
+  </p>
+  <p>
+    Japanese law schools have two courses. The three-year course (<span lang="ja">法学未修者コース</span>) is for people who have not studied law. The two-year course is for people who have. I also coach students in the three-year course. I also welcome candidates on the preliminary examination route. I look for the habits in how you write answers. When your studies are stuck, we think together about what to do next.
+  </p>
+  <p>
+    I have passed the Japanese bar examination, but I am not a licensed attorney. For answer practice, we use only exam questions and sample cases. I do not give legal advice on actual cases or disputes (Attorney Act, Art. 72).
+  </p>
+  <h2 id="fees">Fees (tax included)</h2>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Service">Answer review, 1 answer (<strong>returned with corrections and comments within 7 days</strong>, counted from the day I receive both the question and your answer). One answer means the answer to one question</td><td data-label="Fee">¥2,200</td></tr>
+        <tr><td data-label="Service">One-on-one session, 60 minutes (online; in person in Tokyo by arrangement)</td><td data-label="Fee">¥5,500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    For example, 3 answer reviews and 1 one-on-one session cost ¥12,100. This is 3 reviews at ¥2,200 each (¥6,600) plus ¥5,500.
+  </p>
+  <ul>
+    <li>The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
+    <li>For the three-year course entrance exam, one short essay counts as one answer</li>
+    <li>Each review or session is a separate order. There are no recurring charges</li>
+  </ul>
+  <h2 id="for-beginners">If law is new to you</h2>
+  <p>
+    If you did not major in law, or you are in the three-year course, <strong>we can start with the basics</strong>. I did not major in law either. My first degree is in economics. I passed the entrance exams for the three-year course at the University of Tokyo, Kyoto University, and Waseda University.
+  </p>
+  <p>
+    We start with how to find and use the statutes, what legal terms mean, and how to build an answer. I adjust each lesson to your level. If you have never written an answer, you can start with a one-on-one session.
+  </p>
+  <ul>
+    <li>How to find and use the statutes: We start from the facts in the question and look for the articles to use. We begin by writing the words of the article in your answer. You can read the statutes for free on <a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov Law Search</a>, a Japanese government website (in Japanese)</li>
+    <li>What legal terms mean: Some legal words have a meaning that differs from their everyday meaning. For example, <span lang="ja">善意</span> means "good will" in everyday Japanese. In law, it means that a person does not know a certain fact. <span lang="ja">対抗することができない</span> means that a person cannot assert something against the other person. We check each term together with its article</li>
+    <li>How to build an answer: You write four parts in order. They are the words of the article, their meaning, the application to the facts, and the conclusion. We practice this with short case questions</li>
+  </ul>
+  <p>
+    I accept the following requests at each stage.
+  </p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>What I can do</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Before the law school entrance exam</td><td>Review of short essays (one essay counts as one answer). We work on your statement of purpose together in a one-on-one session</td></tr>
+        <tr><td>After you enter law school</td><td>Review of term exam answers (the same fee). In one-on-one sessions, we work on how to find and use the statutes and how to build an answer</td></tr>
+        <tr><td>Before the preliminary exam or the bar exam</td><td>Review of answers. In one-on-one sessions, we work on short-answer questions and study planning</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    For a short essay, I check three points. Does it answer the question? Does it separate the summary of the given text from your own view? Does it give the reasons in order?
+  </p>
+  <h2 id="checkpoints">What I check in an answer</h2>
+  <p>
+    For an answer in a law subject, I check these five points.
+  </p>
+  <ol>
+    <li>Does it answer the question? Does the conclusion match what the question asks? For example, the question asks whether a person "can assert" a right. Does the answer end with "The contract is valid"?</li>
+    <li>Does it cite the articles? Does the answer cover every relevant article and give the article number? Does it say "under Article 177 of the Civil Code," and not just "under the provisions of the Civil Code"?</li>
+    <li>Does it give the right meaning of the words? Does the answer say what the words of the article mean, in line with case law? Before it says that someone "is not a third party," does it say who a "third party" is?</li>
+    <li>Does it apply the law to the facts? Does the answer only copy the facts from the question? Or does it also say why the facts fit the meaning of the words?</li>
+    <li>Order and length: Does the answer give more space to the important points? Can you finish that length within the time limit? Does the central point of the question end in two or three lines?</li>
+  </ol>
+  <p>
+    For both law answers and short essays, <strong>I focus on one reason your score is not rising</strong>. I do not return your answer full of red marks. Instead, I show you <strong>what to change in your next answer</strong>. One point is easier to check in your next answer than a long list of points.
+  </p>
+  <h2 id="sample">Sample review</h2>
+  <p>
+    You receive <strong>your answer with my notes on it, and my comments</strong>. Below are a fictional question and a fictional answer that I made to explain the service. Only part of the answer is shown. This sample is about how to write the meaning of the words of an article in an answer. The question and the answers are in Japanese, as in a real review. An English translation follows each part. In a real review, I write the notes and the comments in Japanese. The linked laws and court decisions are also in Japanese.
+  </p>
+  <h3>Question (fictional)</h3>
+  <p>
+    A<span lang="ja">は、自分の土地（甲土地）をBに売り、代金を受け取りました。登記の名義は、Aのままでした。その後、Aは甲土地をCにも売り、Cへの所有権移転登記をしました。Cは、買う時に、AがBに甲土地を売ったことを知っていました。ほかに特別な事情はありません。Bは、Cに対して、甲土地の所有権を主張できますか。</span>
+  </p>
+  <p>
+    English translation: A sold a piece of land that A owned (Land X) to B and received the price. The land stayed registered in A's name. After that, A also sold Land X to C, and the transfer of ownership to C was registered. When C bought the land, C knew that A had sold it to B. There are no other special circumstances. Can B assert ownership of Land X against C?
+  </p>
+  <h3>Part of the answer before review (fictional; it contains errors)</h3>
+  <ol>
+    <li>B<span lang="ja">は、Aとの売買契約によって、甲土地の所有権を取得した。</span> (B acquired ownership of Land X through the sales contract with A.)</li>
+    <li>C<span lang="ja">は、甲土地がすでにBに売られたことを知りながら、Aから買っている。</span> (C bought Land X from A, although C knew that it had already been sold to B.)</li>
+    <li><span lang="ja">このようなCを保護する必要はない。</span> (There is no need to protect a person like C.)</li>
+    <li><span lang="ja">したがって、Cは民法177条の「第三者」に当たらない。</span> (Therefore, C is not a "third party" under Article 177 of the Civil Code.)</li>
+    <li><span lang="ja">よって、Bは、登記がなくても、Cに対して甲土地の所有権を主張できる。</span> (So B can assert ownership of Land X against C, even without registration.)</li>
+  </ol>
+  <h3>Notes on the answer (sample)</h3>
+  <ul>
+    <li>Sentence 1: Please also write Article 176 of the Civil Code here</li>
+    <li>Sentence 3: Which word of which article is "no need to protect" (<span lang="ja">保護する必要はない</span>) about?</li>
+    <li>Sentence 4: Please write the meaning of "third party" (<span lang="ja">第三者</span>) before you use the fact in sentence 2</li>
+    <li>Sentence 5: This conclusion is the opposite of the case law. I wrote the reason in the comments</li>
+  </ul>
+  <h3>Comments you receive (sample)</h3>
+  <p>
+    What you did well: You start from the fact that B acquired ownership through the sale. You also noticed that Article 177 of the Civil Code is the issue.
+  </p>
+  <p>
+    The reason your score is not rising: You do not write the meaning of "third party." You reach your conclusion from "no need to protect" in sentence 3. If you write the meaning of "third party" first, you have to think about one question. Is a person who only knew of the first sale also a "third party"? You skipped this step, so your conclusion is also the opposite of the case law.
+  </p>
+  <p>
+    The case law: Article 177 of the <a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">Civil Code</a> is about real rights in real estate. A person may acquire, lose, or change such a right. Without registration, the person cannot assert this against a "third party." The case law limits the meaning of "third party" in two ways. The person must be someone other than the parties and their general successors, such as heirs. The person must also have a legitimate interest in asserting the lack of registration. This comes from a judgment of the Great Court of Cassation (<span lang="ja">大審院</span>) of December 15, 1908. In an answer, you write the two conditions like this: 「<span lang="ja">当事者及びその包括承継人以外の者で、登記の欠缺（けんけつ）を主張する正当の利益を有する者」</span>.
+  </p>
+  <p>
+    In general, it does not matter whether the person knew of the first sale (<a href="https://www.courts.go.jp/hanrei/53828/detail2/index.html" target="_blank" rel="noopener">Supreme Court, judgment of December 21, 1965</a>). Mere knowledge is seen as within the range of free competition. However, some people fall outside the meaning of "third party." They knew of the first sale. In addition, it would be against good faith for them to assert the lack of registration. Such a person is called a <span lang="ja">背信的悪意者</span> (haishinteki akuisha). This comes from <a href="https://www.courts.go.jp/hanrei/54084/detail2/index.html" target="_blank" rel="noopener">a Supreme Court judgment of August 2, 1968</a>. In that case, the second buyer knew that someone else had bought the land first. The second buyer took advantage of the lack of registration. The aim was to sell the land to the first buyer at a high price. The Court treated the second buyer as such a person.
+  </p>
+  <p>
+    C only knew of the first sale, so C is a "third party." B cannot assert ownership against C.
+  </p>
+  <p>
+    What to change in your next answer: The conclusion may come to you first. Even so, please write in this order: the words of the article, their meaning, the application to the facts, and the conclusion. Use the fact that C "knew" after you write the meaning of the words.
+  </p>
+  <h3>Example of a rewritten answer (1 the words of the article, 2 their meaning, 3 the application to the facts, 4 the conclusion)</h3>
+  <ol>
+    <li>B<span lang="ja">は、Aとの売買契約によって、甲土地の所有権を取得した（民法176条）。もっとも、Bは登記をしていないので、Cが民法177条の「第三者」に当たれば、所有権の取得をCに対抗できない。</span> (B acquired ownership of Land X through the sales contract with A, under Article 176 of the Civil Code. However, B has not registered it. If C is a "third party" under Article 177 of the Civil Code, B cannot assert this acquisition against C.)</li>
+    <li>「<span lang="ja">第三者」とは、当事者及びその包括承継人以外の者で、登記の欠缺を主張する正当の利益を有する者をいう。自由な競争の範囲にある限り、先の売買を知っていただけの者も、正当の利益を有する。これに対し、知っていたうえに、登記の欠缺を主張することが信義に反すると認められる事情のある者（背信的悪意者）は、正当の利益を有しない。</span> (A "third party" is a person other than the parties and their general successors. The person must also have a legitimate interest in asserting the lack of registration. Within the range of free competition, a person who only knew of the earlier sale also has a legitimate interest. In contrast, some people knew of the sale. In addition, the circumstances make it against good faith for them to assert the lack of registration. Such a person, a <span lang="ja">背信的悪意者</span>, has no legitimate interest.)</li>
+    <li>C<span lang="ja">は、Aから甲土地を買って登記をした者で、AとBの売買の当事者でも、その包括承継人でもない。Bへの売買を知っていたにとどまり、登記の欠缺を主張することが信義に反すると認められる事情もない。そのため、Cは、正当の利益を有する。</span> (C bought Land X from A and registered it. C is not a party to the sale between A and B, and C is not a general successor of a party. C only knew of the sale to B. No circumstances make it against good faith for C to assert the lack of registration. So C has a legitimate interest.)</li>
+    <li><span lang="ja">したがって、Cは「第三者」に当たる。よって、Bは、Cに甲土地の所有権を主張できない。</span> (Therefore, C is a "third party." So B cannot assert ownership of Land X against C.)</li>
+  </ol>
+  <p>
+    What I write in the comments depends on your answer.
+  </p>
+  <h2 id="one-on-one">What you can do in a one-on-one session</h2>
+  <p>
+    A one-on-one session is 60 minutes and takes place online. An in-person session in Tokyo is possible by arrangement.
+  </p>
+  <ul>
+    <li>You can ask about <strong>essays, short-answer questions, and study planning in one place</strong></li>
+    <li>I decide which subjects come first, <strong>based on the days left before the exam</strong></li>
+    <li>We can also go over your rewritten answer together</li>
+    <li>For the three-year course entrance exam, we work on your statement of purpose together</li>
+  </ul>
+  <h2 id="subjects">Subjects</h2>
+  <p>
+    I cover the seven core subjects and the elective Private International Law (<span lang="ja">国際私法</span>). The seven core subjects are constitutional law, administrative law, civil law, commercial law, civil procedure, criminal law, and criminal procedure. I do not offer other electives. For the three-year course entrance exam, I review short essays. Sessions are online, so <strong>you can join from anywhere</strong>.
+  </p>
+  <h2 id="how-to-order">How to apply</h2>
+  <p>
+    In your first email, please tell me which exam you are preparing for. Please also tell me what you would like: an answer review or a one-on-one session. Please send your answer after you pay. I accept answers to exam questions and answers to sample cases. I also accept inquiries from parents. If a parent will pay, please tell me that as well.
+  </p>
+  <p>
+    <a href="/en/contact">Inquiry</a> through the contact page → <strong>free quote (usually 1 to 2 business days)</strong> → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → I return the reviewed answer, or we hold the session.
+  </p>
+  <ul>
+    <li>Inquiries and quotes are free</li>
+    <li>After you accept the quote, please pay the full amount. The contract starts when I confirm your payment, and I will let you know</li>
+    <li>For an answer review, please pay first. Then email me the question and your answer as a PDF or Word file. I will return your answer with corrections and comments within 7 days, counted from the day I receive both</li>
+    <li>One round of minor revisions to the returned review, such as wording, is free. If you want a review of a rewritten answer, please order it as a new answer</li>
+    <li>For a one-on-one session, we will choose a date together. The session will take place within 14 days, counted from the day I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation</li>
+    <li>The name on the payment must match the name on the contract. If a parent pays, the parent makes the contract</li>
+    <li>Bank and international transfer fees are not included, so please pay them yourself</li>
+    <li>When you reply to my quote, I ask if I may send you a notice by email. The notice says that I have accepted your order and received your payment (Specified Commercial Transactions Act, Art. 13, para. 2)</li>
+    <li>The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page. A summary of the cancellation, refund, and mid-term termination terms is set out in the quote. The full terms are in the cancellation and refund section of the <a href="/legal#cancellation" hreflang="ja">legal disclosures (Japanese)</a></li>
+    <li>You may cancel for your own reasons. You will get a full refund of my fee if I have not started the work. If I have started, you pay for the work I have done, and I return the rest of your payment. After I return a reviewed answer, or after a session has ended, there is generally no refund. My review or session may have an error, or it may not be what we agreed on. Then I will correct it, or do the necessary part again, for free. This does not count as the round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score alone does not count as a problem</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="about-me">About me</h2>
+  <p>
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). I have passed the Japanese bar examination, but I am not a licensed attorney. I do this work as my own private business. It is not part of the university's work.
+  </p>
+  <ul>
+    <li>J.D., The University of Tokyo School of Law</li>
+    <li>I taught modern Japanese reading and corrected students' answers at Sundai Preparatory School (<span lang="ja">駿台予備学校</span>)</li>
+    <li>
+      I was admitted to <strong>all six of the following law schools</strong>
+      <ul>
+        <li>The University of Tokyo (three-year course)</li>
+        <li>Kyoto University (Special Selection for the three-year course, <span lang="ja">法学未修者特別選抜</span>)</li>
+        <li>Kobe University (two-year course)</li>
+        <li>The University of Osaka (two-year course)</li>
+        <li>Waseda University (both the three-year and two-year courses, each with the Tomon Hoso Scholarship, <span lang="ja">稲門法曹奨学金</span>)</li>
+        <li>Keio University (two-year course, with a special scholarship)</li>
+      </ul>
+    </li>
+    <li>I worked in general affairs at a company and on the office staff of law firms</li>
+    <li>Summer intern (Summer Associate) at Mori Hamada &amp; Matsumoto and at Nishimura &amp; Asahi</li>
+    <li>Student editor, The University of Tokyo Law Review (my work included peer review)</li>
+    <li>Anderson Mōri &amp; Tomotsune Scholarship, The University of Tokyo School of Law</li>
+    <li>Best Legal Researcher Award (Westlaw Japan)</li>
+    <li>I have 23 peer-reviewed publications as a researcher in law and psychology. Reading judgments and putting their logic into words is my daily work</li>
+  </ul>
+  <p>
+    You can read about my background on the <a href="/en/profile">Profile</a> page. My papers and presentations are on the <a href="/en/publications">Publications</a> page.
+  </p>
+  <h2>Notes</h2>
+  <ul>
+    <li>I do not guarantee that you will pass an exam</li>
+    <li>I cannot accept consultations about cases that involve you or your family</li>
+    <li>I keep your answers and your drafts, such as a statement of purpose, confidential. I can also sign a non-disclosure agreement (NDA)</li>
+  </ul>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}

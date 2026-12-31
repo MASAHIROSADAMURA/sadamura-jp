@@ -1,0 +1,253 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// 論文の点検・英文校正・翻訳の頁の英語版。中身は /services/manuscript と同じ（額・条件も同じにする）。
+const title = "Paper Check, Editing, and Translation | Masahiro Sadamura";
+const description =
+  "Pre-submission paper check: logic, statistical reporting, references, English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// The visible questions and the FAQPage markup both come from this list.
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "Will my paper pass peer review if I use the check?",
+    "a": "I do not guarantee acceptance. What reviewers ask depends on the journal and on the reviewers. What I give you is a list of what to fix before you submit, and the order."
+  },
+  {
+    "q": "Which fields and languages do you accept?",
+    "a": "I accept papers in law, psychology, and the social sciences. I also accept papers that cover two fields, such as law and psychology. The fee for the check is the same for papers in English and papers in Japanese. It is also the same for papers without statistics, such as papers on legal interpretation. The limits are 5,000 English words or 20,000 Japanese characters, and 30 references in English or Japanese. For a paper in Japanese, I check the English in the abstract."
+  },
+  {
+    "q": "Can you check my revised paper once more?",
+    "a": "Yes. Within 2 months of the day I deliver the report, you can send me the revised paper. I check it once more at no extra fee. I count the days from the day I receive the revised paper. The quote states how many days this second check takes."
+  },
+  {
+    "q": "Do you also check whether quoted text matches the original?",
+    "a": "The check does not include comparing quoted text with the originals. For references, the check confirms only whether they exist. For Japanese court decisions and statutes, and for scholarly works written in Japanese, I offer the AI Citation Check. In that service, I check citations against the originals. The fees and the time are on the citation check page."
+  },
+  {
+    "q": "Do I need to name the person who checked or edited my paper?",
+    "a": "It depends on the work and on the rules of the journal. If you are not sure, please ask me."
+  },
+  {
+    "q": "Can you issue a quote, a delivery note, an invoice, and a receipt?",
+    "a": "Yes. I cannot issue a Japanese qualified invoice (適格請求書), because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included).",
+    "aHtml": "Yes. I cannot issue a Japanese qualified invoice (<span lang=\"ja\">適格請求書</span>), because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included)."
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// The names and the fees match the text on this page.
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'manuscript',
+    name: 'Pre-submission paper check, academic English editing, and academic translation',
+    serviceType: 'Paper check, English editing, and translation',
+    description:
+      'I check a paper before you submit it. I check the logic, the statistical reporting, whether the references exist (up to 30 references in English or Japanese), and the English. You receive a report that shows what to fix and in what order. I also accept academic English editing (from ¥80,000) and Japanese–English academic translation (from ¥15 per character).',
+    offers: [
+      { name: 'Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters)', price: '88000', description: 'Pre-submission paper check, up to 5,000 English words or 20,000 Japanese characters, about 14 days from the day when the contract has started and I have received the paper: ¥88,000 (tax included). One more check of the revised paper within 2 months after I deliver the report is included' },
+      { name: 'Academic English editing (1 paper, about 5,000 words)', price: '80000', from: true, description: 'Academic English editing, 1 paper of about 5,000 words: from ¥80,000 (tax included)' },
+      { name: 'Academic translation, Japanese to English (1 character)', price: '15', from: true, description: 'Academic translation, Japanese to English: from ¥15 per character (tax included)' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
+  areaServed: [],
+  availableLanguage: []
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>Pre-submission Paper Check, Academic English Editing, and Academic Translation</h1>
+  <p class="page-toc">
+    <a href="#checkpoints">What I check</a> / <a href="#differences">Check, editing, or translation</a> / <a href="#sample">Sample report</a> / <a href="#fees">Fees and time</a> / <a href="#steps">Steps</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
+  </p>
+  <p>
+    I check your paper before you submit it. I check the logic, the statistical reporting, and the English. I also check whether the references exist (up to 30, in English or Japanese). Then I give you a report. The report shows what to fix and in what order. I accept papers in law, psychology, and the social sciences from graduate students, researchers, and practitioners. The fee is <strong>¥88,000</strong> (tax included; up to 5,000 English words or 20,000 Japanese characters). The check takes about 14 days. I count from the day when the contract has started and I have your paper. I am Masahiro Sadamura, a researcher. I have 23 peer-reviewed publications, and I have reviewed for an international journal. I do all the work myself.
+  </p>
+  <p>
+    I check papers in English and papers in Japanese. Within 2 months of the day I deliver the report, you can send me the revised paper. <strong>I check it once more at no extra fee</strong>. I also offer academic English editing (from ¥80,000). In editing, I correct the English itself. I also offer academic translation from Japanese into English (from ¥15 per character). I do these two services myself as well.
+  </p>
+  <p>
+    I do not predict the outcome of individual cases, and I do not give legal advice (Attorney Act, Art. 72).
+  </p>
+  <h2 id="checkpoints">What I check</h2>
+  <p>
+    I read the whole paper. I check the points below that apply to it.
+  </p>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>What I check</th><th>What I confirm</th><th>Common examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="What I check">Logic</td><td data-label="What I confirm">Does the conclusion answer the question? Does the paper give reasons that support the conclusion? Does the discussion go beyond what the results can show?</td><td data-label="Common examples">The discussion does not answer the question from the introduction. The results section has no analysis for a hypothesis. The paper studied only a relationship, but it writes as if it found a cause. The conclusion in the abstract differs from the conclusion in the text. A paper on legal interpretation does not say why it chooses one interpretation</td></tr>
+        <tr><td data-label="What I check">Statistical reporting</td><td data-label="What I confirm">Does the paper report the degrees of freedom, the effect size, and the confidence interval that the type of test needs? The effect size is the size of a difference or a relationship. The confidence interval is the range that shows how uncertain an estimate is. Do the numbers in the tables match the numbers in the text?</td><td data-label="Common examples">Only the p-value is given, without an effect size or a confidence interval. The degrees of freedom of a test are missing. A mean in a table differs from the mean in the text. The number of participants differs between the methods section and a table, and the paper does not say why</td></tr>
+        <tr><td data-label="What I check">Whether the references exist</td><td data-label="What I confirm">Do the references exist? I look up references in English or Japanese one by one, up to 30</td><td data-label="Common examples">I cannot find a reference when I look it up. A draft made with generative AI includes references that do not exist</td></tr>
+        <tr><td data-label="What I check">English</td><td data-label="What I confirm">Are the grammar and the choice of words correct? Are any sentences hard to understand? For a paper in Japanese, I check the English in the abstract</td><td data-label="Common examples">The name of one concept changes in the middle of the paper. The subject and the verb are far apart, so the meaning is hard to follow. The tense changes between sentences that describe the same procedure</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>For statistical reporting, I check the numbers in the paper and how they are written. You may want advice on the analysis itself, or want to order an analysis. For that, please use <a href="/en/services/data-analysis#statistics">Statistical consultation and analysis</a> on the data analysis page</li>
+    <li>For more than 30 references, I give a separate quote for the extra references. The check does not include comparing quoted text with the originals</li>
+  </ul>
+  <h2 id="differences">How the check, editing, and translation differ</h2>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th></th><th>Pre-submission paper check</th><th>Academic English editing</th><th>Academic translation (Japanese to English)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="">When to choose it</td><td data-label="Pre-submission paper check">You want to know what to fix before you submit</td><td data-label="Academic English editing">You want me to correct the English</td><td data-label="Academic translation (Japanese to English)">You want to put a Japanese paper into English</td></tr>
+        <tr><td data-label="">Your paper</td><td data-label="Pre-submission paper check">A paper in English or Japanese</td><td data-label="Academic English editing">A paper in English</td><td data-label="Academic translation (Japanese to English)">A paper in Japanese</td></tr>
+        <tr><td data-label="">What I do</td><td data-label="Pre-submission paper check">I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether the references exist (up to 30, in English or Japanese)</td><td data-label="Academic English editing">I correct the English. I also edit the terms and the structure of your argument, and I help you respond to reviewers</td><td data-label="Academic translation (Japanese to English)">Specialist translation from Japanese into English in law, psychology, and the social sciences</td></tr>
+        <tr><td data-label="">What you receive</td><td data-label="Pre-submission paper check">A report that shows what to fix and in what order</td><td data-label="Academic English editing">The paper with the English corrected</td><td data-label="Academic translation (Japanese to English)">The paper translated into English</td></tr>
+        <tr><td data-label="">Fee (tax included)</td><td data-label="Pre-submission paper check">¥88,000 (up to 5,000 English words or 20,000 Japanese characters)</td><td data-label="Academic English editing">From ¥80,000 per paper (approx. 5,000 words)</td><td data-label="Academic translation (Japanese to English)">From ¥15 per character of the Japanese paper</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Here are some examples of how to choose.
+  </p>
+  <ul>
+    <li>You wrote a paper in English and want it checked before you submit it: check</li>
+    <li>You wrote a paper in Japanese and want it checked before you submit it: check (for the English, I check the abstract)</li>
+    <li>You want the English of your whole paper corrected: editing</li>
+    <li>You wrote a paper in Japanese and want to submit it to an English-language journal: translation</li>
+  </ul>
+  <p>
+    The check report also tells you what to fix in the English. If you want me to correct the English of the whole paper, please choose academic English editing. If you want both, I do the check first. You revise the paper with the report. After that, I edit the English.
+  </p>
+  <p>
+    If you are not sure which to choose, please ask me in your first email.
+  </p>
+  <h2 id="sample">Sample of the report you receive</h2>
+  <p>
+    For each point to fix, the report gives five things. They are where it is, what the problem is, why it matters, how to fix it, and the priority. "Where" means the section and paragraph, or the number of a table or a reference. "Why it matters" means how readers will take it. "How to fix it" means what I ask you, the author, to do. Below is a sample that I made to explain the report. The paper, the numbers in it, and the references are all fictional.
+  </p>
+  <p>
+    Sample paper (fictional): an experiment on the length of a contract explanation and how well people understand its content. The paper is in Japanese. It has about 18,000 characters, 240 participants, and an English abstract.
+  </p>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>No.</th><th>Where</th><th>What</th><th>Why it matters</th><th>How to fix it</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="No.">1</td><td data-label="Where">End of the introduction, and paragraph 1 of the discussion</td><td data-label="What">The hypothesis in the introduction is "A shorter explanation leads to better understanding." The discussion starts with satisfaction. It gives no answer to the hypothesis</td><td data-label="Why it matters">The question and the answer do not match. Readers cannot tell what the paper found</td><td data-label="How to fix it">At the start of the discussion, write whether the hypothesis was supported. Move the results on satisfaction to a later paragraph</td><td data-label="Priority">3</td></tr>
+        <tr><td data-label="No.">2</td><td data-label="Where">Paragraph 2 of the results</td><td data-label="What">The test result is only "t = 2.31, p &lt; .05". There are no degrees of freedom, effect size, or confidence interval</td><td data-label="Why it matters">Readers cannot see how large the difference is or how certain it is. Some journals require these values in their author guidelines</td><td data-label="How to fix it">Write it in this form: "t(238) = 2.31, p = .022, d = 0.30, 95% CI [0.04, 0.55]". Take the values from the output of your analysis</td><td data-label="Priority">4</td></tr>
+        <tr><td data-label="No.">3</td><td data-label="Where">Table 2, and paragraph 3 of the results</td><td data-label="What">The mean understanding score of the short-explanation group is 3.42 in Table 2 and 3.24 in the text</td><td data-label="Why it matters">Readers cannot tell which is correct. They may also doubt the other numbers</td><td data-label="How to fix it">Check the output of your analysis and use the correct value in both places. Also check whether this changes the test results</td><td data-label="Priority">1</td></tr>
+        <tr><td data-label="No.">4</td><td data-label="Where">Reference 12 in the reference list</td><td data-label="What">I searched paper databases and the journal's tables of contents. I could not find this paper</td><td data-label="Why it matters">As it is, readers cannot trace the source</td><td data-label="How to fix it">Check the authors, the title, and the journal in your own materials. If you cannot confirm them, remove this reference and the sentences that depend on it</td><td data-label="Priority">2</td></tr>
+        <tr><td data-label="No.">5</td><td data-label="Where">English abstract</td><td data-label="What">The abstract translates <span lang="ja">理解度</span> (the level of understanding) from the text in two ways: "comprehension" and "understanding"</td><td data-label="Why it matters">Readers may think that you measured two different things</td><td data-label="How to fix it">Use only one of the two</td><td data-label="Priority">5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The priority is the order in which you should fix the points. In this sample, the mismatch in the numbers and the reference come first, because they affect other fixes. The English abstract comes last, because you fix it after the main text is settled. The number of rows in a real report depends on the paper.
+  </p>
+  <h2 id="fees">Fees and time (tax included)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters, about 14 days): I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether the references exist (up to 30, in English or Japanese). You receive a report. The fee includes one check of the revised paper, if you send it within 2 months of the day I deliver the report</td><td><strong>¥88,000</strong></td></tr>
+        <tr><td>Academic English editing (per paper, approx. 5,000 words)</td><td>from ¥80,000</td></tr>
+        <tr><td>Academic translation (Japanese to English)</td><td>from ¥15 per character of the Japanese paper</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>For a paper check, the limit is 5,000 English words or 20,000 Japanese characters. For a longer paper, I give a separate quote. For more than 30 references, I also give a separate quote for the extra references</li>
+    <li>Within 2 months of the day I deliver the report, you can send me the revised paper. <strong>I check it once more at no extra fee</strong></li>
+    <li>The 14 days are an estimate. I count them from the day when the contract has started and I have your paper. For the second check, I count from the day I receive the revised paper. The quote states the deadline for the first check and how many days the second check takes</li>
+    <li>For academic English editing and translation, I ask about the length of your paper. Then I write the total and the deadline in the quote. For translation, I count the characters of the Japanese paper</li>
+    <li>I tell you the total before I start. If you change the materials or the question later, I give you a separate quote</li>
+    <li>Labs and organizations can ask me about repeat orders</li>
+  </ul>
+  <h2 id="steps">Steps</h2>
+  <p>
+    These are the steps of a paper check.
+  </p>
+  <ol>
+    <li>First email: Please tell me the service you need (check, editing, or translation). Please also tell me the word or character count and your preferred delivery date. For a paper check, please also tell me the number of references. Please do not send the paper yet. I will tell you when and how to send it</li>
+    <li>Quote: I tell you the total and the deadline. If I cannot take the work right away, the quote also tells you when I can</li>
+    <li>Contract: The contract starts when you have accepted the quote and I confirm your payment. A university or a research institution may pay by invoice. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order</li>
+    <li>Report: I deliver the report in about 14 days. I count from the day when the contract has started and I have your paper. You can also show the report to your supervisor and your co-authors</li>
+    <li>Second check: Please send me the revised paper within 2 months of the day I deliver the report. I check it within the number of days stated in the quote. I count from the day I receive it</li>
+  </ol>
+  <p>
+    For editing and translation, steps 1 to 3 are the same. After that, I deliver the paper by the deadline in the quote.
+  </p>
+  <ul>
+    <li>Confidentiality: I keep unpublished papers and data confidential. I can also sign a non-disclosure agreement (NDA). When I receive your materials, I tell you what I will delete and when. After delivery, or after a cancellation, I delete them and then tell you. If we make no contract, I also delete them, and I tell you if you ask. I keep the documents that the law requires, such as quotes and invoices</li>
+    <li>Generative AI: I put your manuscripts and materials into generative AI only with your consent</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="about-me">About me</h2>
+  <p>
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). I have passed the Japanese bar examination, but I am not a licensed attorney. I do this work as my own private business. It is not part of the university's work.
+  </p>
+  <ul>
+    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). These include papers in university bulletins and peer-reviewed conference proceedings</li>
+    <li>I was a reviewer for the international journal Sage Open (SAGE) in 2026</li>
+    <li>As a student editor, I reviewed work submitted to The University of Tokyo Law Review (vol. 16, 2021)</li>
+  </ul>
+  <p>
+    You can read about my background on the <a href="/en/profile">Profile</a> page. My papers and presentations are on the <a href="/en/publications">Publications</a> page.
+  </p>
+  <h2 id="how-to-order">How to order</h2>
+  <p>
+    To order, please use the <a href="/en/contact">contact page</a>. In your first email, please tell me the service you need, the word or character count, and your preferred delivery date. For a paper check, please also tell me the number of references. Please do not send the paper yet.
+  </p>
+  <p>
+    <a href="/en/contact">Inquiry</a> → free quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
+  </p>
+  <ul>
+    <li>Inquiries and quotes are free</li>
+    <li>After you accept the quote, please pay the full amount before I start. The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page</li>
+    <li>A university or a research institution can make the contract and pay from research funds. Then it can also pay by invoice after I deliver the work. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order. The quote states when I send the invoice and when the payment is due. Before the quote, please tell me when you expect to pay, who will pay, and whose name to put on the documents. Please do the same if you pay first and your university pays you back</li>
+    <li>You can read the <a href="/en/services#cancellation">cancellation and refund terms</a> in English on the Services page. For the full details, see the <a href="/legal" hreflang="ja">legal disclosures (Japanese)</a></li>
+  </ul>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}

@@ -6,7 +6,7 @@ import { SERVICES_PAUSED } from '@data/services-status';
 import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // en 版のサービス一覧。サービスの区分と価格は ja 版と同じ。zh 版には 1 と 2 の節が無い。
-// 料金は、仕事ごとの頁にも載せている（/en/services/law-firms・local-ai・linkedin・data-analysis・citation-check）。同じ値にする。
+// 料金は、仕事ごとの頁にも載せている（/en/services/law-firms・local-ai・linkedin・data-analysis・citation-check・manuscript・bar-exam）。同じ値にする。
 // 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の brand サフィックス付き。
 const title = "Services and Fees: Japan Research, AI Search | Masahiro Sadamura";
@@ -158,14 +158,14 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <li><a href="/en/services/data-analysis#statistics">Statistical Consultation and Analysis</a><span>Consultation ¥27,500 / analysis from ¥77,000</span></li>
         <li><a href="/en/services/citation-check">AI Citation Check</a><span>Up to 5 citations ¥33,000</span></li>
         <li><a href="#service-research">Japan Research Memos</a><span>from ¥110,000</span></li>
-        <li><a href="#paper-support">Paper Check, English Editing, and Translation</a><span>Check ¥88,000 / editing from ¥80,000 / translation from ¥15 per character</span></li>
+        <li><a href="/en/services/manuscript">Paper Check, English Editing, and Translation</a><span>Check ¥88,000 / editing from ¥80,000 / translation from ¥15 per character</span></li>
       </ul>
     </li>
     <li>
       <h2><a href="#for-study">Exam and admissions coaching</a></h2>
       <p>For exam candidates and parents</p>
       <ul>
-        <li><a href="#service-bar-exam-coaching">Coaching for the Japanese Bar Exam, Preliminary Exam, and Law School</a><span>Answer review ¥2,200 / one-on-one session ¥5,500</span></li>
+        <li><a href="/en/services/bar-exam">Coaching for the Japanese Bar Exam, Preliminary Exam, and Law School</a><span>Answer review ¥2,200 / one-on-one session ¥5,500</span></li>
         <li><a href="#service-admissions-coaching">Graduate Admissions Coaching (Japan)</a><span>Initial strategy consultation ¥33,000</span></li>
         <li><a href="#service-boarding-school-strategy">Boarding-school Admissions Strategy</a><span>¥5,500 / 90 min</span></li>
       </ul>
@@ -289,6 +289,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <p>
     For these services, please tell me the service you need, the word or character count, and your preferred delivery date in your first email. For a paper check, please also tell me the number of references. Please do not send the paper yet.
   </p>
+  <p>
+    What I check and a sample report are on the <a href="/en/services/manuscript">paper check page</a>.
+  </p>
   <h4>Common terms</h4>
   <ul>
     <li>I tell you the total before I start. If you change the materials or the question later, I give you a separate quote. Labs and organizations can ask me about repeat orders</li>
@@ -396,6 +399,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>For an answer review, please pay first. Then email me the question and your answer as a PDF or Word file. I will return your answer <strong>with corrections and comments within 7 days</strong>, counted from the day I receive both</li>
     <li>For a one-on-one session, we will choose a date together. The session will take place within 14 days, counted from the day I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation. We can also go over your rewritten answer together</li>
   </ol>
+
+  <p>
+    A sample review, frequently asked questions, and what happens when a parent pays are on the <a href="/en/services/bar-exam">answer review page for the bar exam</a>.
+  </p>
 
   <h3 id="service-admissions-coaching">Graduate Admissions Coaching (Japan)</h3>
   <p>
