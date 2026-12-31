@@ -418,6 +418,7 @@ th {
   .stack-table tr { padding: 0.6em 0; border-bottom: 1px solid var(--color-border); }
   .stack-table td { padding: 0.15em 0.75em; border: 0; }
   .stack-table td::before { content: attr(data-label) "： "; font-weight: 700; }
+  .stack-table td[data-label=""]::before { content: none; }
   .stack-table tbody th { display: block; padding: 0.15em 0.75em; border: 0; font-weight: 700; }
 }
 .service-doors ul li span { display: block; font-size: 0.85rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }

@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 論文の点検・英文校正・翻訳の頁の英語版。中身は /services/manuscript と同じ（額・条件も同じにする）。
 const title = "Paper Check, Editing, and Translation | Masahiro Sadamura";
 const description =
-  "Pre-submission paper check: logic, statistical reporting, references, English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
+  "Pre-submission paper check: logic, statistical reporting, whether the references exist (up to 30), and English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -28,7 +28,8 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Do you also check whether quoted text matches the original?",
-    "a": "The check does not include comparing quoted text with the originals. For references, the check confirms only whether they exist. For Japanese court decisions and statutes, and for scholarly works written in Japanese, I offer the AI Citation Check. In that service, I check citations against the originals. The fees and the time are on the citation check page."
+    "a": "The check does not include comparing quoted text with the originals. For references, the check confirms only whether they exist. For Japanese court decisions and statutes, and for scholarly works written in Japanese, I offer the AI Citation Check. In that service, I check citations against the originals when I can. The fees and the time are on the AI Citation Check page.",
+    "aHtml": "The check does not include comparing quoted text with the originals. For references, the check confirms only whether they exist. For Japanese court decisions and statutes, and for scholarly works written in Japanese, I offer the AI Citation Check. In that service, I check citations against the originals when I can. The fees and the time are on the <a href=\"/en/services/citation-check\">AI Citation Check page</a>."
   },
   {
     "q": "Do I need to name the person who checked or edited my paper?",
@@ -55,7 +56,7 @@ const serviceDefs: ServiceDef[] = [
     description:
       'I check a paper before you submit it. I check the logic, the statistical reporting, whether the references exist (up to 30 references in English or Japanese), and the English. You receive a report that shows what to fix and in what order. I also accept academic English editing (from ¥80,000) and Japanese–English academic translation (from ¥15 per character).',
     offers: [
-      { name: 'Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters)', price: '88000', description: 'Pre-submission paper check, up to 5,000 English words or 20,000 Japanese characters, about 14 days from the day when the contract has started and I have received the paper: ¥88,000 (tax included). One more check of the revised paper within 2 months after I deliver the report is included' },
+      { name: 'Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters)', price: '88000', description: 'Pre-submission paper check, up to 5,000 English words or 20,000 Japanese characters, about 14 days from the day when the contract has started and I have received the paper: ¥88,000 (tax included). The fee includes one check of the revised paper, if you send it within 2 months of the day I deliver the report' },
       { name: 'Academic English editing (1 paper, about 5,000 words)', price: '80000', from: true, description: 'Academic English editing, 1 paper of about 5,000 words: from ¥80,000 (tax included)' },
       { name: 'Academic translation, Japanese to English (1 character)', price: '15', from: true, description: 'Academic translation, Japanese to English: from ¥15 per character (tax included)' }
     ]
@@ -156,7 +157,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>No.</th><th>Where</th><th>What</th><th>Why it matters</th><th>How to fix it</th><th>Priority</th></tr>
       </thead>
       <tbody>
-        <tr><td data-label="No.">1</td><td data-label="Where">End of the introduction, and paragraph 1 of the discussion</td><td data-label="What">The hypothesis in the introduction is "A shorter explanation leads to better understanding." The discussion starts with satisfaction. It gives no answer to the hypothesis</td><td data-label="Why it matters">The question and the answer do not match. Readers cannot tell what the paper found</td><td data-label="How to fix it">At the start of the discussion, write whether the hypothesis was supported. Move the results on satisfaction to a later paragraph</td><td data-label="Priority">3</td></tr>
+        <tr><td data-label="No.">1</td><td data-label="Where">End of the introduction, and paragraph 1 of the discussion</td><td data-label="What">The hypothesis in the introduction is "Understanding is better with a shorter explanation." The discussion starts with satisfaction. It gives no answer to the hypothesis</td><td data-label="Why it matters">The question and the answer do not match. Readers cannot tell what the paper found</td><td data-label="How to fix it">At the start of the discussion, write whether the hypothesis was supported. Move the results on satisfaction to a later paragraph</td><td data-label="Priority">3</td></tr>
         <tr><td data-label="No.">2</td><td data-label="Where">Paragraph 2 of the results</td><td data-label="What">The test result is only "t = 2.31, p &lt; .05". There are no degrees of freedom, effect size, or confidence interval</td><td data-label="Why it matters">Readers cannot see how large the difference is or how certain it is. Some journals require these values in their author guidelines</td><td data-label="How to fix it">Write it in this form: "t(238) = 2.31, p = .022, d = 0.30, 95% CI [0.04, 0.55]". Take the values from the output of your analysis</td><td data-label="Priority">4</td></tr>
         <tr><td data-label="No.">3</td><td data-label="Where">Table 2, and paragraph 3 of the results</td><td data-label="What">The mean understanding score of the short-explanation group is 3.42 in Table 2 and 3.24 in the text</td><td data-label="Why it matters">Readers cannot tell which is correct. They may also doubt the other numbers</td><td data-label="How to fix it">Check the output of your analysis and use the correct value in both places. Also check whether this changes the test results</td><td data-label="Priority">1</td></tr>
         <tr><td data-label="No.">4</td><td data-label="Where">Reference 12 in the reference list</td><td data-label="What">I searched paper databases and the journal's tables of contents. I could not find this paper</td><td data-label="Why it matters">As it is, readers cannot trace the source</td><td data-label="How to fix it">Check the authors, the title, and the journal in your own materials. If you cannot confirm them, remove this reference and the sentences that depend on it</td><td data-label="Priority">2</td></tr>
@@ -239,7 +240,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>Inquiries and quotes are free</li>
     <li>After you accept the quote, please pay the full amount before I start. The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page</li>
-    <li>A university or a research institution can make the contract and pay from research funds. Then it can also pay by invoice after I deliver the work. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order. The quote states when I send the invoice and when the payment is due. Before the quote, please tell me when you expect to pay, who will pay, and whose name to put on the documents. Please do the same if you pay first and your university pays you back</li>
+    <li>A university or a research institution can make the contract and pay from research funds. Then it can also pay by invoice after I deliver the work. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order. The quote states when I send the invoice and when the payment is due. Before the quote, please tell me when you expect to pay, the name on the payment, and the name to put on the documents. Please do the same if you pay first and your university or research institution pays you back</li>
     <li>You can read the <a href="/en/services#cancellation">cancellation and refund terms</a> in English on the Services page. For the full details, see the <a href="/legal" hreflang="ja">legal disclosures (Japanese)</a></li>
   </ul>
   </KeepUnits>
