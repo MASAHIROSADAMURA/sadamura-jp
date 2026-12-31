@@ -1,20 +1,23 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import KeepUnits from '@components/KeepUnits.astro';
 
-// zh 版の連絡先ページ。メールは /contact と同じアドレス・同じ難読化を使う。
-const title = '联系方式（中文可） | 贞村真宏';
+// zh 版の連絡先ページ。並びと中身は /contact と同じ。メールは同じアドレス・同じ難読化を使う。
+const title = "联系方式（合作研究・采访・业务委托；中文可） | 贞村真宏";
 const description =
-  '联系贞村真宏：日本司法考试备考指导（以日语进行）・日本大学院升学指导・文献调研・AI回答引用核实。支持中文・日语・英语咨询，通常会尽量在1至2个工作日内回复，繁忙时可能需要更长时间。';
+  "贞村真宏的联系方式。合作研究、采访、演讲和有偿服务的委托，请通过电子邮件联系，可用中文、日语或英语。通常会尽量在1至2个工作日内回复，繁忙时可能需要更长时间。不受理法律咨询，也不提供任何个案法律意见。";
 const keywords = '贞村真宏 联系,日本升学 咨询,中文';
 ---
 
 <BaseLayout title={title} description={description} keywords={keywords}>
+  <KeepUnits>
   <h1>联系</h1>
 
   <p>
-    请通过下方邮箱与本人联系（<strong>中文可</strong>・<span lang="ja">日本語可</span>・<span lang="en">English OK</span>）。通常会尽量在1至2个工作日内回复，繁忙时可能需要更长时间。
+    业务委托、合作研究、引用的确认、采访、演讲等事宜，请通过下方邮箱与本人联系（<strong>中文可</strong>・<span lang="ja">日本語可</span>・<span lang="en">English OK</span>）。
   </p>
 
+  <h2>电子邮箱</h2>
   <p>
     <span class="email-obfuscate" data-user="contact" data-domain="sadamura.jp">
       contact [at] sadamura [dot] jp
@@ -23,22 +26,68 @@ const keywords = '贞村真宏 联系,日本升学 咨询,中文';
       复制邮箱
     </button>
   </p>
-
+  <p>
+    第一封邮件中，请不要写入或附上案件的资料、委托人或顾问单位的信息、尚未发表的原稿。
+  </p>
+  <p>
+    通常会尽量在1至2个工作日内回复，繁忙时可能需要更长时间。依日本《特定商业交易法》（特定商取引法）索取经营者信息的，也请发至这个邮箱。
+  </p>
   <p><strong>委托前的邮件咨询与报价均免费</strong>。</p>
-
   <p>
     您提供的信息，用于答复咨询以及有偿服务的报价、签约、提供、付款确认与退款，并用于隐私声明第二项所列的其他目的（开具收款凭据及依日本税法保存账簿与凭证、保密义务与保密协议的管理、投诉处理与纠纷应对）；除法律明确要求或允许的情形外，未经您同意，不向任何第三方提供。详见<a
       href="/zh/privacy/">隐私声明</a
     >。
   </p>
 
-  <p>咨询升学指导时，请一并注明以下三项；咨询其他服务时，请写明希望委托的内容与时间（核实引用时需要写明的内容，见<a href="/zh/services/citation-check/#how-to-order">引用核实页面</a>；委托论文审阅、英文论文润色或学术翻译时，见<a href="/zh/services/manuscript/#how-to-order">论文审阅页面</a>；数据分析、统计咨询与统计分析，见<a href="/zh/services/data-analysis/#how-to-order">数据分析页面</a>；日本司法考试、预备考试、法科大学院入学考试（含小论文）与校内定期考试的备考指导，见<a href="/zh/services/bar-exam/#how-to-order">司法考试答案批改页面</a>；LinkedIn代运营时，见<a href="/zh/services/linkedin/#how-to-order">LinkedIn代运营页面</a>。面向律师事务所的服务，见<a href="/zh/services/law-firms/#how-to-order">AI搜索优化页面</a>与<a href="/zh/services/local-ai/#how-to-order">本地AI页面</a>。委托核实引用时，请在第一封邮件中列出要核实的判例、法条、文献，以及从中直接引用的句子〔需要先签署保密协议的，只说明这一点〕；答案、论文原稿和其他资料，请先不要发送）。请不要写入案情或当事人的信息。</p>
+  <h2>外部主页</h2>
+  <table>
+    <thead><tr><th>网站</th><th>网址</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>researchmap</td>
+        <td><a href="https://researchmap.jp/sadamuramasahiro" rel="me noopener" target="_blank">https://researchmap.jp/sadamuramasahiro</a></td>
+      </tr>
+      <tr>
+        <td>ORCID</td>
+        <td><a href="https://orcid.org/0009-0008-2248-4583" rel="me noopener" target="_blank">https://orcid.org/0009-0008-2248-4583</a></td>
+      </tr>
+      <tr>
+        <td>J-GLOBAL</td>
+        <td><a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920" rel="me noopener" target="_blank">https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920</a></td>
+      </tr>
+      <tr>
+        <td>LinkedIn</td>
+        <td><a href="https://www.linkedin.com/in/masahiro-sadamura-jd-472513239" rel="me noopener" target="_blank">https://www.linkedin.com/in/masahiro-sadamura-jd-472513239</a></td>
+      </tr>
+    </tbody>
+  </table>
 
+  <h2>关于合作研究的咨询</h2>
+  <p>
+    欢迎就法与心理学、量刑判断、福利支持、董事责任与后见之明偏差、经营者是否接受AI的建议、自然语言处理与机器学习（NLP/ML）的应用等主题，来信商量合作研究。来信时如能写明以下信息，便于本人尽快考虑：
+  </p>
+  <ul>
+    <li>您的所属机构与专业</li>
+    <li>研究主题与研究计划的概要</li>
+    <li>期望的合作形式（合著、提供数据、提出意见、邀请演讲等）</li>
+    <li>大致的时间安排</li>
+  </ul>
+
+  <h2>业务委托</h2>
+  <p>
+    有偿服务（面向律师事务所的AI搜索优化与本地AI／面向会计师・税理士・FA的LinkedIn・个人网站代运营／日本司法考试・预备考试・法科大学院备考指导（以日语进行）／AI回答引用核实／文献・制度调研／大学院（研究生院）升学一对一指导／拉萨尔（La Salle）升学战略咨询／论文投稿前审阅・英文论文润色・学术翻译・数据分析・统计咨询与分析）的内容与价格，载于<a href="/zh/services">服务与价格</a>页面。委托请通过电子邮件提出。
+  </p>
+  <p>
+    不受理法律咨询，也不提供任何个案法律意见。
+  </p>
+  <p>咨询升学指导时，请写明以下三项：</p>
   <ul>
     <li>① 目标院校与专业（寄宿学校请写明校名和学段〔初中或高中〕）</li>
     <li>② 期望的时间安排</li>
-    <li>③ 现居地（日本国内／中国大陆／其他）</li>
+    <li>③ 学生目前的居住地（日本国内／中国大陆／其他）</li>
   </ul>
+  <p>咨询其他服务时，请写明希望委托的内容与时间。核实引用时需要写明的内容，见<a href="/zh/services/citation-check/#how-to-order">引用核实页面</a>；委托论文审阅、英文论文润色或学术翻译时，见<a href="/zh/services/manuscript/#how-to-order">论文审阅页面</a>；数据分析、统计咨询与统计分析，见<a href="/zh/services/data-analysis/#how-to-order">数据分析页面</a>；日本司法考试、预备考试、法科大学院入学考试（含小论文）与校内定期考试的备考指导，见<a href="/zh/services/bar-exam/#how-to-order">司法考试答案批改页面</a>；LinkedIn代运营时，见<a href="/zh/services/linkedin/#how-to-order">LinkedIn代运营页面</a>。面向律师事务所的服务，见<a href="/zh/services/law-firms/#how-to-order">AI搜索优化页面</a>与<a href="/zh/services/local-ai/#how-to-order">本地AI页面</a>。</p>
+  <p>委托核实引用时，请在第一封邮件中列出要核实的判例、法条、文献，以及从中直接引用的句子〔需要先签署保密协议的，只说明这一点〕。答案、论文原稿和其他资料，请先不要发送。请不要写入案情或当事人的信息。</p>
 
   <p>
     申请人为未成年人时，请由监护人代为联系；本站不受理不满14周岁本人直接发来的咨询（详见<a
@@ -46,7 +95,18 @@ const keywords = '贞村真宏 联系,日本升学 咨询,中文';
     >六）。
   </p>
 
-  <p>服务内容与收费见 <a href="/zh/services/">服务与价格</a>；升学制度的说明见 <a href="/zh/guide/">留学指南</a>。</p>
+  <h2>关于采访、演讲、解说的委托</h2>
+  <p>
+    关于刑事司法、量刑判断、福利支持，董事责任与后见之明偏差，以及经营者与AI的建议的采访、演讲和解说，按以下方针受理：
+  </p>
+  <ul>
+    <li>原则上不能就具体案件发表评论</li>
+    <li>基于一般性原理和研究成果的解说，在可能的范围内受理</li>
+    <li>对已在学术会议等场合发表的研究内容，会一并介绍论文和报告资料</li>
+  </ul>
+
+  <p>服务内容与收费见 <a href="/zh/services">服务与价格</a>；升学制度的说明见 <a href="/zh/guide">留学指南</a>。</p>
+  </KeepUnits>
 </BaseLayout>
 
 <script>

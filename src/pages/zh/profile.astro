@@ -1,72 +1,173 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import KeepUnits from '@components/KeepUnits.astro';
 
-// zh 版の略歴ページ。
-// 査読論文数は papers.bib の peerreview=yes から印刷中を除いた実数（23）に一致させる。統計コメント行も同じ定義。
-const title = '简历：东京大学法务博士〔专业学位〕・同行评审论文23篇 | 贞村真宏';
+// zh 版のプロフィール。並びと中身は /profile と同じ（录取实绩と说明は、この頁だけに在る）。
+// 査読論文数は papers.bib の peerreview=yes から印刷中を除いた実数（23）に一致させる。
+const title = "简历（工作经历・学历・获奖・研究资助） | 贞村真宏";
 const description =
-  '贞村真宏简历：拉萨尔（La Salle）高中毕业、早稻田大学政治经济学部（全额学费减免）毕业、东京大学法科大学院毕业（法务博士〔专业学位〕・J.D.）、日本六所顶尖法科大学院全部获得录取。同行评审论文23篇，研究方向为法与心理学・量刑判断・可解释AI。';
+  "贞村真宏（Masahiro Sadamura）的简历。研究者（大阪大学研究生院人类科学研究科），已通过日本司法考试，法务博士〔专业学位〕（东京大学）。专业是法与心理学。本页载有学历、工作经历、获奖、研究资助、审稿经历和所属学会。";
 const keywords = '贞村真宏,东京大学 法务博士,法与心理学,研究者,简历';
 ---
 
 <BaseLayout title={title} description={description} keywords={keywords}>
+  <KeepUnits>
   <h1>简历</h1>
 
-  <h2>在籍机构</h2>
-  <p>大阪大学 研究生院 人类科学研究科（日文原名：<span lang="ja">大阪大学大学院人間科学研究科</span>）</p>
+  <h2>姓名</h2>
+  <p>
+    贞村真宏（日文：<span lang="ja">貞村 真宏／さだむら まさひろ</span>；英文：Masahiro Sadamura）
+  </p>
+
+  <h2>现所属</h2>
+  <p>
+    研究者（大阪大学 研究生院 人类科学研究科〔日文原名：<span lang="ja">大阪大学大学院人間科学研究科</span>〕）／法务博士〔专业学位〕（东京大学）
+  </p>
+
+  <h2>自我介绍</h2>
+  <p>
+    本人是法与心理学的研究者。在左右一个人的人生或一家公司前途的重大判断场合，作判断的人如何看待摆在面前的信息和建议？本人用实验和判决书的分析来研究这个问题。
+  </p>
+  <p>
+    研究的中心是刑事审判中的量刑判断（决定判什么刑）。被告人的成长环境、残障、社会孤立等信息，与福利支持（日文称“福祉的支援”）有关。这类信息在量刑中是怎样被对待的，又应当起什么作用，是本人研究的问题。方法上的特点，是把情境实验（请人阅读简短的虚构事例并作出判断的实验）和路径分析，与判决书的自然语言处理、可解释AI（SHAP）结合起来，在个人的判断和司法制度两个层面上积累实证依据。
+  </p>
+  <p>
+    本人把同一个问题也扩展到经营上的判断。把无继任者的中小企业交给公司以外的第三方接手（中小企业并购，M&amp;A），是经营者决定公司前途的重大判断场合。在这一场合，经营者是否接受AI的建议？本人作为研究负责人，正在用量刑研究中积累的实验方法研究这个问题（获神户大学研究生院经营学研究科 中小企业M&amp;A研究教育中心〔中小M&amp;A<span lang="ja">研究教育センター</span>〕的资助）。
+  </p>
+  <p>
+    法院是否在用事后才知道的结果，看董事当初的判断？这个问题，本人也通过分析1,012件判决作了研究（2026年12月，在东亚法与心理学会〔<span lang="ja">東アジア法と心理学会</span>〕上报告）。上面提到的各项研究的内容，写在<a href="/zh/research">研究</a>页面上。
+  </p>
+  <p>
+    到目前为止，本人在心理学与法学领域发表同行评审论文23篇（截至2026年12月；除学术期刊外，含大学学报和经同行评审的会议论文集），并在日本国内外的学术会议上作过报告。诧摩武俊奖（<span lang="ja">詫摩武俊賞</span>，2025年）等获奖情况，见下方的“获奖”。
+  </p>
+  <p>
+    在东京大学就读期间，本人在学生作为伙伴互相支持的活动（朋辈支持，peer support）中担任朋辈支持者（<span lang="ja">ピアサポーター</span>）代表，并就这项活动的理念是怎样制定出来的，作为共同作者之一，在日本的全国大学保健管理研究集会上发表了报告（2020年11月）。此外，本人修完了东京大学研究生院医学系研究科TICPOC（培养在精神健康领域从事支持工作的人才的课程）的C-2地区协作课程（履修证明项目〔<span lang="ja">履修証明プログラム</span>〕，不是学位课程）。
+  </p>
+  <p>
+    连接法学与社会心理学，用实证依据描绘刑事司法与社会福利怎样协作，这是这个只有本人一人的研究室的首要工作。
+  </p>
+
+  <h2>专业领域</h2>
+  <ul>
+    <li>法与心理学（法学与心理学的交叉领域）</li>
+    <li>福利支持信息在量刑判断中的作用与课题</li>
+    <li>运用自然语言处理和可解释AI（SHAP）的判决书分析</li>
+    <li>混合研究方法（情境实验＋路径分析＋机器学习）</li>
+    <li>董事责任的判决，与后见之明偏差、经营判断原则（<span lang="ja">経営判断原則</span>）</li>
+    <li>在中小企业交给第三方接手（中小企业并购，M&amp;A）的场合，对AI建议的接受</li>
+  </ul>
+
+  <h2>研究关键词</h2>
+  <p>
+    焦点关注理论（focal concerns theory）／裁判员制度（日本由市民参与刑事审判的制度）／老年人犯罪／更生可能性（redeemability）／福利支持／量刑判断／刑事司法／可解释AI（SHAP）／机器学习／自然语言处理／法与心理学／决策／AI的建议／建议接受／第三方承接／中小企业并购（M&amp;A）／后见之明偏差／经营判断原则／董事责任
+  </p>
+
+  <h2>研究者识别号和外部主页</h2>
+  <p>
+    ORCID iD（研究者国际标识符）：<a href="https://orcid.org/0009-0008-2248-4583" rel="me noopener" target="_blank">0009-0008-2248-4583</a> ／ researchmap（日本国立研究开发法人科学技术振兴机构运营的研究者数据库）：<a href="https://researchmap.jp/sadamuramasahiro" rel="me noopener" target="_blank">researchmap.jp/sadamuramasahiro</a> ／ J-GLOBAL ID（同一机构的科技信息数据库）：<a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920" rel="me noopener" target="_blank">202001017743669920</a> ／ LinkedIn（英文与日文）：<a href="https://www.linkedin.com/in/masahiro-sadamura-jd-472513239" rel="me noopener" target="_blank">linkedin.com/in/masahiro-sadamura-jd-472513239</a>
+  </p>
+  <p>
+    论文与学术会议报告的一览见<a href="/zh/publications">论文与报告</a>页面。论文列表与经历，也可在上述第三方数据库核对。
+  </p>
 
   <h2>学历</h2>
   <ul>
     <li>鹿儿岛 拉萨尔（La Salle）高中（<span lang="ja">ラ・サール高等学校</span>）毕业</li>
-    <li>早稻田大学 政治经济学部 毕业（<strong>全额学费减免</strong>）</li>
-    <li>东京大学法科大学院 毕业（日文称“<span lang="ja">修了</span>”）＝<strong>法务博士（专业学位・J.D.）</strong></li>
-    <li>东京大学 研究生院 医学系研究科 文部科学省课题解决型高度医疗人才养成计划（精神相关领域）结业</li>
+    <li>早稻田大学 政治经济学部 经济学科 毕业（学士；全额学费减免）</li>
+    <li>东京大学 研究生院 法学政治学研究科 法曹养成专攻（东京大学法科大学院）毕业（日文称“修了”）＝<strong>法务博士〔专业学位〕（J.D.）</strong></li>
+    <li>东京大学 研究生院 医学系研究科 文部科学省课题解决型高度医疗人才养成计划（精神相关领域）TICPOC C-2 地区协作课程（日文称“C-2 <span lang="ja">地域連携コース</span>”）结业（履修证明项目）</li>
   </ul>
 
   <h2>主要工作经历</h2>
   <ul>
-    <li>大阪大学 研究生院 人类科学研究科 教学助理（<span lang="en">Teaching Assistant</span>，兼职，现任）</li>
-    <li>高野隆律师事务所（<span lang="ja">高野隆法律事務所</span>）行政职员（刑事辩护领域，兼职）。先在该所实习，之后担任行政职员。</li>
-    <li>盐谷睦夫律师事务所（<span lang="ja">塩谷睦夫法律事務所</span>）行政职员（全职）</li>
-    <li>JAMCO公司（<span lang="ja">株式会社ジャムコ</span>）正式员工（总务）。该公司生产飞机内饰等产品。</li>
+    <li>大阪大学 研究生院 人类科学研究科 教学助理（Teaching Assistant，兼职，现任）</li>
+    <li>高野隆律师事务所（<span lang="ja">高野隆法律事務所</span>）行政职员（刑事辩护领域，兼职）<br />
+      先在该所实习，之后担任行政职员。整理诉讼记录，协助起草文书，接待和联络委托人，查阅法令和文献。</li>
+    <li>盐谷睦夫律师事务所（<span lang="ja">塩谷睦夫法律事務所</span>）行政职员（全职）<br />
+      做过准备破产申请材料、协助起草文书、接待和联络委托人等事务工作。</li>
+    <li>JAMCO公司（<span lang="ja">株式会社ジャムコ</span>）正式员工（总务）<br />
+      该公司生产飞机内饰等产品。</li>
   </ul>
-  <p>曾在两家律师事务所担任行政职员，累计工作六年多。</p>
+  <p>
+    曾在两家律师事务所担任行政职员，累计工作六年多。
+  </p>
 
   <h2>实习经历</h2>
   <ul>
-    <li>森・滨田松本律师事务所（<span lang="ja">森・濱田松本法律事務所</span>）暑期实习（<span lang="en">Summer Associate</span>）</li>
-    <li>西村朝日律师事务所（<span lang="ja">西村あさひ法律事務所</span>）暑期实习（<span lang="en">Summer Associate</span>，两次），分别由合伙人<span lang="ja">齋藤崇</span>律师和<span lang="ja">志賀裕二</span>律师指导</li>
+    <li>森・滨田松本律师事务所（<span lang="ja">森・濱田松本法律事務所</span>）暑期实习（Summer Associate）</li>
+    <li>西村朝日律师事务所（<span lang="ja">西村あさひ法律事務所</span>）暑期实习（Summer Associate，两次）<br />
+      指导合伙人：第一次为<span lang="ja">齋藤崇</span>律师，第二次为<span lang="ja">志賀裕二</span>律师。</li>
     <li>日本财务省 理财局（国有财产业务课）实习</li>
   </ul>
 
-  <h2>资格</h2>
+  <h2>资格和学位</h2>
   <ul>
     <li>通过日本司法考试（<span lang="ja">司法試験</span>）</li>
+    <li>法务博士〔专业学位〕（东京大学）</li>
+    <li>学士（经济学）（早稻田大学）</li>
   </ul>
 
-  <h2>录取实绩</h2>
-  <p>
-    日本六所顶尖法科大学院<strong>全部获得录取</strong>——东京大学（未修者课程）、京都大学（法学未修者特别选拔，日文称“<span lang="ja">法学未修者特別選抜</span>”）、神户大学（既修者课程）、大阪大学（既修者课程）、早稻田大学（<strong>未修者课程与既修者课程双双录取</strong>，均获稻门法曹奖学金〔日文称“<span lang="ja">稲門法曹奨学金</span>”〕）、庆应义塾大学（既修者课程，<strong>特别奖学金录取</strong>）
-  </p>
+  <h2>奖学金</h2>
+  <ul>
+    <li>大隈纪念奖学金（<span lang="ja">大隈記念奨学金</span>；早稻田大学）</li>
+    <li>公益财团法人Achilles育英会（<span lang="ja">公益財団法人アキレス育英会</span>）奖学金（贷款型）</li>
+    <li>公益财团法人小原白梅育英基金（<span lang="ja">公益財団法人小原白梅育英基金</span>）奖学金</li>
+    <li>安德森・毛利・友常奖学金（<span lang="ja">アンダーソン・毛利・友常奨学金</span>；东京大学法科大学院）</li>
+    <li>公益财团法人千贺法曹育英会（<span lang="ja">公益財団法人千賀法曹育英会</span>）奖学金</li>
+    <li>公益财团法人安田奖学财团（<span lang="ja">公益財団法人安田奨学財団</span>）奖学金</li>
+    <li>Pachinko-Pachislot奖学金（<span lang="ja">パチンコ・パチスロ奨学金</span>；社会福祉法人Support21〔<span lang="ja">社会福祉法人さぽうと</span>21〕）</li>
+  </ul>
 
-  <h2>研究业绩</h2>
+  <h2>所属学会</h2>
+  <ul>
+    <li>日本法与心理学会（<span lang="ja">法と心理学会</span>）</li>
+    <li>日本犯罪心理学会</li>
+    <li>日本司法福祉学会</li>
+    <li>青少年问题学会（<span lang="ja">青少年問題学会</span>）</li>
+    <li>日本社会心理学会</li>
+    <li>东亚法与心理学会（East Asian Association of Psychology and Law; EAAPL）</li>
+    <li>欧洲法与心理学会（European Association of Psychology and Law; EAPL）</li>
+    <li>欧洲犯罪学会（European Society of Criminology; ESC）</li>
+    <li>美国犯罪学会（American Society of Criminology; ASC）</li>
+  </ul>
+
+  <h2>获奖</h2>
+  <ul>
+    <li>EAPL-S 2026 Small Travel Grant（参会旅费资助）（欧洲法与心理学会学生分会〈EAPL-S〉，2026年）<br />
+      <a href="https://eapl.eu/young-members/" rel="noopener" target="_blank">获奖者页面（EAPL）</a> ／ <a href="https://web.archive.org/web/20260902081723/https://eapl.eu/young-members/" rel="noopener" target="_blank">获奖者页面（Internet Archive）</a> ／ <a href="https://megalodon.jp/2026-0902-1805-12/https://eapl.eu:443/young-members/" rel="noopener" target="_blank">获奖者页面（网页存档服务 Megalodon〔<span lang="ja">ウェブ魚拓</span>〕）</a> ／ <a href="/files/award_eapls_small_travel_grant_2026_winners_page.pdf" rel="noopener" target="_blank">获奖者页面 PDF</a></li>
+    <li>优秀论文奖（日本感情心理学会，2026年）<br />
+      获奖论文：「<span lang="ja">特定少年の実名報道がシャーデンフロイデおよび量刑判断に及ぼす効果</span>」（研究内容：媒体公开特定少年〔18、19岁〕的真实姓名，对幸灾乐祸的心理和量刑判断有什么影响）<br />
+      <a href="https://jsre.jp/jsre_award.htm" rel="noopener" target="_blank">获奖者页面（日本感情心理学会）</a></li>
+    <li>诧摩武俊奖（优秀论文奖）（日本人格心理学会〔<span lang="ja">日本パーソナリティ心理学会</span>〕，2025年）<br />
+      获奖论文：「<span lang="ja">特定少年実名報道と原因帰属の相互メカニズム</span>――<span lang="ja">個人化論の観点から</span>」（研究内容：媒体公开特定少年的真实姓名，与人们怎样看待其犯罪原因之间的相互关系）<br />
+      <a href="https://jspp.gr.jp/award-gakkai/" rel="noopener" target="_blank">获奖者页面（日本人格心理学会）</a></li>
+    <li><strong>青年研究者奖励奖</strong>（<span lang="ja">若手研究者奨励賞</span>；日本法与心理学会，2023年）<br />
+      <a href="https://jslp.jp/page/information/encouraging_prize" rel="noopener" target="_blank">奖项规程（日本法与心理学会）</a>（学会网站的获奖者名单只刊载最近年度，2023年度的获奖者没有列出）</li>
+    <li>最佳法律研究者奖（Best Legal Researcher Award；<span lang="ja">ベスト・リーガル・リサーチャー賞</span>）「<span lang="ja">信用協同組合の法的性質</span>」（信用合作社在法律上的性质）（Westlaw Japan株式会社〔<span lang="ja">ウエストロー・ジャパン株式会社</span>〕，2012年）<br />
+      <a href="https://web.archive.org/web/20200930062518/https://www.westlawjapan.com/event/education/education07.html" rel="noopener" target="_blank">获奖页面（Internet Archive）</a> ／ <a href="/files/award_westlaw_best_legal_researcher_2012.pdf" rel="noopener" target="_blank">获奖页面 PDF</a></li>
+  </ul>
+
+  <h2>研究资助</h2>
+  <ul>
+    <li>
+      <strong>2026年度 老年学研究资助</strong>（公益财团法人SOMPO福祉财团〔<span lang="ja">公益財団法人SOMPO福祉財団 ジェロントロジー研究助成</span>〕，2026年10月〜2028年3月，研究负责人）<br />
+      研究课题：“被追究刑责的老年人在社区中获得的福利支持，社会能接受到何种程度？——着眼于判决前福利调查制度之有无的日英比较，探寻支持老年犯罪者重返社会的条件”
+    </li>
+    <li>
+      <strong>第5届中小企业M&amp;A研究教育中心资助（研究经费资助类）</strong>（神户大学研究生院经营学研究科 中小企业M&amp;A研究教育中心〔<span lang="ja">中小M&amp;A研究教育センター</span>，MAREC〕，2026年10月〜2027年9月，研究负责人）<br />
+      研究课题：“经营者是否会接受AI的企业传承建议：面向无继任者中小企业第三方承接中建议接受度的实验研究”（课题编号 M2026-002）
+    </li>
+  </ul>
+
+  <h2>研究项目（参加）</h2>
+  <ul>
+    <li>“构建能够为儿童咨询所（<span lang="ja">児童相談所</span>）提供后方支援的社会系统”（公益财团法人丰田财团〔<span lang="ja">公益財団法人トヨタ財団</span>〕研究资助项目，课题编号 D22-R-0005，2022年10月～2024年9月，共同研究者）</li>
+    <li>“<span lang="ja">ハンザイショウネン</span>（犯罪少年）：关于新时代的歧视及其刑事处罚的社会心理学研究”（公益财团法人三菱财团〔<span lang="ja">公益財団法人三菱財団</span>〕人文科学研究资助，2022年10月～2023年9月，共同研究者）</li>
+  </ul>
+
+  <h2>本人的录取结果（法科大学院）</h2>
   <p>
-    同行评审论文23篇（含国际期刊）、<span lang="ja">法と心理学会</span>（日本法与心理学会）<strong>青年研究者奖励奖</strong> 等
-  </p>
-  <p>
-    研究的内容见<a href="/zh/research/">研究</a>页面，论文与学术会议报告的一览见<a href="/zh/publications/">论文与报告</a>页面。论文列表与经历也可在第三方数据库核对：<a
-      href="https://researchmap.jp/sadamuramasahiro"
-      rel="me noopener"
-      target="_blank">researchmap</a
-    >（日本国立研究开发法人科学技术振兴机构运营的研究者数据库）／<a
-      href="https://orcid.org/0009-0008-2248-4583"
-      rel="me noopener"
-      target="_blank">ORCID 0009-0008-2248-4583</a
-    >（研究者国际标识符）／<a
-      href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202001017743669920"
-      rel="me noopener"
-      target="_blank">J-GLOBAL</a
-    >（日本国立研究开发法人科学技术振兴机构的科技信息数据库）。本人的<a href="https://www.linkedin.com/in/masahiro-sadamura-jd-472513239" rel="me noopener" target="_blank">LinkedIn</a>（英文与日文）。
+    本人报考法科大学院时，以下六校全部录取（未修者课程主要面向没有学过法律的人，既修者课程面向学过法律的人）：东京大学（未修者课程）、京都大学（法学未修者特别选拔，日文称“<span lang="ja">法学未修者特別選抜</span>”）、神户大学（既修者课程）、大阪大学（既修者课程）、早稻田大学（未修者课程与既修者课程双双录取，均获稻门法曹奖学金〔日文称“<span lang="ja">稲門法曹奨学金</span>”〕）、庆应义塾大学（既修者课程，特别奖学金录取）
   </p>
 
   <h2>教学与辅导经历</h2>
@@ -81,23 +182,14 @@ const keywords = '贞村真宏,东京大学 法务博士,法与心理学,研究�
     <li>东京大学法科大学院法律评论（<span lang="ja">東京大学法科大学院ローレビュー</span>）学生编辑委员，负责审阅投稿论文（<span style="white-space: nowrap;">第16卷</span>，2021年）</li>
   </ul>
 
-  <h2>研究资助</h2>
+  <h2>委员经历</h2>
   <ul>
-    <li>
-      <strong>2026年度 老年学研究资助</strong>（公益财团法人SOMPO福祉财团〔<span lang="ja">公益財団法人SOMPO福祉財団 ジェロントロジー研究助成</span>〕，2026年10月〜2028年3月，研究负责人）<br />
-      研究课题：“被追究刑责的老年人在社区中获得的福利支持，社会能接受到何种程度？——着眼于判决前福利调查制度之有无的日英比较，探寻支持老年犯罪者重返社会的条件”
-    </li>
-    <li>
-      <strong>第5届中小企业M&amp;A研究教育中心资助（研究经费资助部门）</strong>（神户大学研究生院经营学研究科 中小企业M&amp;A研究教育中心〔<span lang="ja">中小M&amp;A研究教育センター</span>，MAREC〕，2026年10月〜2027年9月，研究负责人）<br />
-      研究课题：“经营者是否会接受AI的企业继承建议：面向无继任者中小企业第三方继承中建议接受度的实验研究”（课题编号 M2026-002）
-    </li>
+    <li>东京大学 咨询支援研究开发中心 朋辈支持室（<span lang="ja">東京大学相談支援研究開発センター</span> <span lang="ja">ピアサポートルーム</span>）朋辈支持者代表</li>
   </ul>
-
-  <h2>研究领域</h2>
-  <p>法与心理学、量刑判断、可解释AI（XAI）、自然语言处理、中小企业第三方继承（中小企业M&amp;A）中的AI建议接受</p>
 
   <h2>说明</h2>
   <p>注：本人已通过日本司法考试，但不是律师，本站也不提供法律服务。在日本，通过司法考试并不等于取得<span lang="ja">弁護士</span>（律师）资格；“法务博士”（专业学位）与律师资格也是不同的制度。</p>
 
   <p>更多服务内容与收费见 <a href="/zh/services/">服务与价格</a>；如需联系，请见 <a href="/zh/contact/">联系方式</a>；个人信息的处理见 <a href="/zh/privacy/">隐私声明</a>。</p>
+  </KeepUnits>
 </BaseLayout>
