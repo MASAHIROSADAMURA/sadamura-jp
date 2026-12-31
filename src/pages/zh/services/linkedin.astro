@@ -16,7 +16,7 @@ const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   {
     "q": "需要提供LinkedIn的密码吗？",
-    "a": "不需要。本人不接收您的LinkedIn密码。由本人发布的方式下，通过您连接到LinkedIn的定时发布服务发布。这项授权可以随时取消。"
+    "a": "不需要。本人不接收您的LinkedIn密码。由贞村代为发布时，通过您连接到LinkedIn的定时发布服务发布。这项授权可以随时取消。"
   },
   {
     "q": "能保证姓名出现在AI的回答中吗？",
@@ -52,7 +52,7 @@ const faqLd = {
 const serviceDefs: ServiceDef[] = [
   {
     id: 'professionals',
-    name: '面向士业与FA的LinkedIn・个人网站代运营',
+    name: '面向会计师・税理士・FA的LinkedIn・个人网站代运营',
     serviceType: 'LinkedIn・个人网站代运营',
     description:
       '每月撰写LinkedIn的投稿；选择带个人网站的方案时，也撰写个人网站的短文1篇。只发布经委托人本人确认的文稿。还测量Google的AI搜索和ChatGPT的回答中名字如何出现，并作报告。',
@@ -197,7 +197,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     请您做的事如下。
   </p>
   <ul>
-    <li>最初的设置，是粘贴个人资料的文案等，大约1小时。只有在由本人发布的方式下，才需要连接定时发布服务</li>
+    <li>最初的设置，是粘贴个人资料的文案等，大约1小时。只有选择由贞村代为发布时，才需要连接定时发布服务</li>
     <li>每月请<strong>确认文稿并回复评论（约30分钟）</strong>。个人网站的内容，也请确认</li>
   </ul>
   <p>
