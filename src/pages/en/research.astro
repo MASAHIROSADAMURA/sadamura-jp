@@ -20,7 +20,7 @@ const description =
   </p>
   <ul>
     <li>Question 1: How does information that a defendant has welfare support work in sentencing (deciding the punishment)?</li>
-    <li>Question 2: Do courts judge directors' decisions by the results that they came to know later?</li>
+    <li>Question 2: Do courts use later results to judge directors' earlier decisions?</li>
     <li>Question 3: Do owner-managers accept advice from AI?</li>
   </ul>
   <h2 id="q1">Question 1: How does information that a defendant has welfare support work in sentencing?</h2>
@@ -29,7 +29,7 @@ const description =
   </p>
   <h3>Why it matters</h3>
   <p>
-    Some countries have a permanent system that studies a defendant's circumstances before sentencing and reports them to the court. One example is the pre-sentence investigation (PSI) system in the United States. In the United Kingdom (England and Wales), courts use pre-sentence reports (PSRs). Criminal trials of adults in Japan have no such system. In Japan, information about welfare support reaches the court mainly through the evidence that the defense counsel presents. Welfare support means, for example, that family members watch over the person or that welfare professionals are involved. Whether the information reaches the court also depends on the resources and skill of the defense counsel. So this research studies how support information is linked to the outcome. The outcome is an unsuspended prison sentence or a suspended sentence. With a suspended sentence, the person does not go to prison unless the court cancels the suspension during a set period.
+    Some countries have a permanent system that studies a defendant's circumstances before sentencing and reports them to the court. One example is the pre-sentence investigation (PSI) system in the United States. In the United Kingdom (England and Wales), courts use pre-sentence reports (PSRs). Criminal trials of adults in Japan have no such system. In Japan, information about welfare support reaches the court mainly through the evidence that the defense counsel presents. Welfare support means, for example, that family members watch over the person or that welfare professionals are involved. Whether the information reaches the court also depends on the resources and skill of the defense counsel. So this research studies how support information is linked to the outcome. The outcome is an unsuspended prison sentence or a suspended sentence. With a suspended sentence, the person does not go to prison if the suspension is not cancelled.
   </p>
   <h3>What the study did</h3>
   <ul>
@@ -55,7 +55,7 @@ const description =
   <ul>
     <li>First, the team divided the defendants only by whether the decision mentioned welfare support. For defendants with a mention, the odds of an unsuspended prison sentence were 0.63 times the odds for defendants without one. The odds are the number of people with an unsuspended sentence divided by the number with a suspended sentence. The 95% confidence interval was 0.42 to 0.94. It shows how uncertain the estimate is. Two more facts were known for 284 people. One is the sentence that the prosecutor asked for, in months. The other is the number of prior convictions. In a separate calculation, the team took these two into account. The odds of an unsuspended prison sentence still tended to be lower for people with a mention</li>
     <li>However, the team then left out two groups of people. The first group could probably not receive a fully suspended sentence. The second group committed the offense during the period of a suspended sentence. After this, the relationship was no longer statistically significant. With the number of people in this study, the team could not confirm a difference between emotional support and structural support</li>
-    <li>A simple model used how often terms appear and the number of prior convictions. It told unsuspended and suspended sentences apart well. The AUC, which shows this ability, was 0.90. An AUC of 0.5 means chance, and 1.0 means perfect. It is not the rate of correct answers. Before the analysis, the team chose 59 terms and term combinations about welfare support. A person checked 100 places where they appear. In about 60% of these places, the term was used in the sense of welfare support. The model used 9 of the 59 for its predictions. Of these 9, 8 were on the side of suspended sentences. These terms showed only a weak and unstable tendency to gather near the top in importance</li>
+    <li>The next results are from the 1,954 decisions with the word <span lang="ja">窃盗</span> (theft). A simple model used how often terms appear and the number of prior convictions. It told unsuspended and suspended sentences apart well. The AUC, which shows this ability, was 0.90. An AUC of 0.5 means chance, and 1.0 means perfect. It is not the rate of correct answers. Before the analysis, the team chose 59 terms and term combinations about welfare support. A person checked 100 places where they appear. In about 60% of these places, the term was used in the sense of welfare support. The model used 9 of the 59 for its predictions. Of these 9, 8 were on the side of suspended sentences. These terms showed only a weak and unstable tendency to gather near the top in importance</li>
     <li>The team also used BERT, a language model that reads context. The team cut the text into small pieces and measured how much each piece affected the prediction. On average, the pieces that match welfare support terms affected the prediction about 1.85 times as much as the other pieces. The other pieces include particles and similar small words</li>
   </ul>
   <h3>What is still unknown</h3>
@@ -76,7 +76,7 @@ const description =
   <ul>
     <li>Masahiro Sadamura, Tomoya Mukai, and Eiichiro Watamura. "Whose Sentencing World? Machine Learning, Integrated Gradients, and the Data Provenance Problem in Japanese Criminal Judgments." Proceedings of JADH2026, 2026, pp. 27-28 (peer-reviewed proceedings paper). The oral presentation above (November 28, 2026) updated the numbers and the analysis of terms. <a href="https://researchmap.jp/sadamuramasahiro/published_papers/54932772/attachment_file.pdf" target="_blank" rel="noopener">Proceedings (PDF)</a> (If the PDF does not open, please <a href="/en/contact/">contact me</a> for a copy.)</li>
   </ul>
-  <h2 id="q2">Question 2: Do courts judge directors' decisions by the results that they came to know later?</h2>
+  <h2 id="q2">Question 2: Do courts use later results to judge directors' earlier decisions?</h2>
   <p>
     Masahiro Sadamura studies the business judgment rule and hindsight bias. In this study, he analyzed 1,012 Japanese court decisions on the liability of company directors. <strong>Some decisions contain terms such as <span lang="ja">破綻</span> (collapse) or <span lang="ja">倒産</span> (bankruptcy). The analysis found no tendency for courts to find a breach of duty more often in these decisions</strong>. This is not proof that judges have no hindsight bias. He presented the study at the 15th East Asian Association of Psychology and Law Conference on December 20, 2026.
   </p>

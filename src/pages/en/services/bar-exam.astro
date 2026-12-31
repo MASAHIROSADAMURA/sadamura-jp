@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 司法試験・予備試験・法科大学院の受験指導の頁の英語版。中身は /services/bar-exam と同じ。料金は /en/services の同じ名の節にも載せている（同じ値にする）。
 const title = "Answer Review for the Japanese Bar Exam | Masahiro Sadamura";
 const description =
-  "Answer review in Japanese for the Japanese bar exam, preliminary exam, and law school exams: ¥2,200 per answer. One-on-one session (60 min): ¥5,500.";
+  "Answer reviews and one-on-one sessions in Japanese for the Japanese bar exam, preliminary exam, and law school exams. ¥2,200 per answer, ¥5,500 per 60-minute session.";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -37,7 +37,7 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Can I pay by credit card?",
-    "a": "Credit card payments for answer reviews and one-on-one sessions are not available yet. For now, please pay by bank transfer or Wise. When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote."
+    "a": "Credit card payments for answer reviews and one-on-one sessions are not available yet. For now, please pay by bank transfer in Japan, or by Wise for international transfers (USD, EUR, GBP, or SGD). When card payments are ready, you can choose to pay by card. If you do, I will send you a payment link after you accept my quote."
   }
 ];
 const faqLd = {
@@ -109,7 +109,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
     <li>For the three-year course entrance exam, one short essay counts as one answer</li>
-    <li>You can order just one review or one session. There are no recurring charges</li>
+    <li>Both services are in Japanese. You can order just one review or one session. There are no recurring charges</li>
   </ul>
   <h2 id="for-beginners">If law is new to you</h2>
   <p>
@@ -189,7 +189,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     The reason your score is not rising: You do not write the meaning of "third party." You reach your conclusion from "no need to protect" in sentence 3. If you write the meaning of "third party" first, you have to think about one question. Is a person who only knew of the first sale also a "third party"? You skipped this step, so your conclusion is also the opposite of the case law.
   </p>
   <p>
-    The case law: Article 177 of the <a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">Civil Code</a> is about real rights in real estate. A person may acquire, lose, or change such a right. Without registration, the person cannot assert this against a "third party." The case law limits the meaning of "third party" in two ways. The person must be someone other than the parties and their general successors, such as heirs. The person must also have a legitimate interest in asserting the lack of registration. This comes from a judgment of the Great Court of Cassation (<span lang="ja">大審院</span>) of December 15, 1908. In an answer, you write the two conditions like this: 「<span lang="ja">当事者及びその包括承継人以外の者で、登記の欠缺（けんけつ）を主張する正当の利益を有する者」</span>.
+    The case law: Article 177 of the <a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">Civil Code</a> is about real rights in real estate. A person may acquire, lose, or change such a right. Without registration, the person cannot assert this against a "third party." The case law limits the meaning of "third party" in two ways. A "third party" must be someone other than the parties and their general successors, such as heirs. The person must also have a legitimate interest in asserting the lack of registration. This comes from a judgment of the Great Court of Cassation (<span lang="ja">大審院</span>) of December 15, 1908. In an answer, you write the two conditions like this: 「<span lang="ja">当事者及びその包括承継人以外の者で、登記の欠缺（けんけつ）を主張する正当の利益を有する者」</span>.
   </p>
   <p>
     In general, it does not matter whether the person knew of the first sale (<a href="https://www.courts.go.jp/hanrei/53828/detail2/index.html" target="_blank" rel="noopener">Supreme Court, judgment of December 21, 1965</a>). Mere knowledge is seen as within the range of free competition. However, some people fall outside the meaning of "third party." They knew of the first sale. In addition, it would be against good faith for them to assert the lack of registration. Such a person is called a <span lang="ja">背信的悪意者</span> (haishinteki akuisha). This comes from <a href="https://www.courts.go.jp/hanrei/54084/detail2/index.html" target="_blank" rel="noopener">a Supreme Court judgment of August 2, 1968</a>. In that case, the second buyer knew that someone else had bought the land first. The second buyer took advantage of the lack of registration. The aim was to sell the land to the first buyer at a high price. The Court treated the second buyer as such a person.
