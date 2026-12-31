@@ -52,9 +52,9 @@ const description =
     </table>
   </div>
   <ul>
-    <li>只按有没有福利支持的记载来分，有记载的被告人被判实刑的比值（odds，实刑人数除以缓刑人数所得的值），是无记载的被告人的0.63倍（表示估计范围的95%置信区间为0.42～0.94）。在检察官求刑的月数和前科的次数两者都清楚的284人中，让这两项条件相同后另行计算，有记载的人被判实刑的比值也有偏低的倾向</li>
+    <li>只按有没有福利支持的记载来分，有记载的被告人被判实刑的比值（odds，实刑人数除以缓刑人数所得的值），是无记载的被告人的0.63倍（表示估计范围的95%置信区间为0.42～0.94）。在检察官建议的刑期（日文称“求刑”，以月计）和前科次数都清楚的284人中，把这两项条件调整为相同后另行计算，有记载的人被判实刑的比值也有偏低的倾向</li>
     <li>不过，把看来不能对全部刑期宣告缓刑的人，以及在缓刑期间犯罪的人都排除之后，这一关联在统计上就不再确定。情感性支持与结构性支持之间的差别，以这次的人数未能确认</li>
-    <li>使用词语的出现情况和前科次数的简单模型，能较好地区分实刑与缓刑（表示区分能力的AUC为0.90。0.5相当于碰巧，1.0为完全区分，它不是正确率）。事先选出了59种与福利支持有关的词或词的组合（由人核对100处，约六成是在福利支持的意义上使用的）。这59种当中，模型用于预测的有9种，其中8种在缓刑一侧。它们集中在重要度靠前位置的倾向较弱，也不稳定</li>
+    <li>使用词语的出现情况和前科次数的简单模型，能较好地区分实刑与缓刑（表示区分能力的AUC为0.90。0.5相当于碰巧，1.0为完全区分，它不是正确率）。事先选出了59种与福利支持有关的词或词的组合（由人核对100处，约六成是在福利支持的意义上使用的）。这59种当中，模型用于预测的有9种，其中8种指向缓刑（模型据此更倾向于预测缓刑）。它们集中在重要度靠前位置的倾向较弱，也不稳定</li>
     <li>在能读上下文的语言模型（BERT）中，把文字细分成小段，测量各部分对预测起作用的大小。与福利支持的词语对应的部分，对模型预测起作用的大小，平均约为其他部分（含助词等）的1.85倍</li>
   </ul>
   <h3>还不清楚的事</h3>
@@ -73,11 +73,11 @@ const description =
   </ul>
   <h3>相关论文</h3>
   <ul>
-    <li>Sadamura, M., Mukai, T., &amp; Watamura, E. “Whose Sentencing World? Machine Learning, Integrated Gradients, and the Data Provenance Problem in Japanese Criminal Judgments” Proceedings of JADH2026，2026年，第27–28页（经同行评审的会议论文集）。数值和词语的分析，已在上面的口头报告（2026年11月28日）中更新 <a href="https://researchmap.jp/sadamuramasahiro/published_papers/54932772/attachment_file.pdf" target="_blank" rel="noopener">会议论文集（PDF）</a>（打不开时，请通过<a href="/zh/contact">联系方式</a>索取）</li>
+    <li>Sadamura, M., Mukai, T., &amp; Watamura, E. “Whose Sentencing World? Machine Learning, Integrated Gradients, and the Data Provenance Problem in Japanese Criminal Judgments” Proceedings of JADH2026，2026年，第27–28页（经同行评审的会议论文集）。数值和词语的分析，已在上面的口头报告（2026年11月28日）中更新 <a href="https://researchmap.jp/sadamuramasahiro/published_papers/54932772/attachment_file.pdf" target="_blank" rel="noopener">会议论文集（PDF）</a>（打不开时，请通过<a href="/zh/contact/">联系方式</a>索取）</li>
   </ul>
   <h2 id="q2">问题2：法院是否在用事后才知道的结果，看董事当初的判断</h2>
   <p>
-    作为对经营判断原则（<span lang="ja">経営判断原則</span>）和后见之明偏差的研究，贞村真宏分析了1,012件争议董事责任的日本判决。<strong>在出现“<span lang="ja">破綻</span>”（经营失败）、“<span lang="ja">倒産</span>”（倒闭）等词的判决中，没有看到董事被认定违反义务的比例更高的倾向</strong>。这并不证明法官没有后见之明偏差。本研究已在东亚法与心理学会（<span lang="ja">東アジア法と心理学会</span>）第15届大会上报告（2026年12月20日）。
+    作为对经营判断原则（<span lang="ja">経営判断原則</span>）和后见之明偏差的研究，贞村真宏分析了1,012件涉及董事责任争议的日本判决。<strong>在出现“<span lang="ja">破綻</span>”（经营失败）、“<span lang="ja">倒産</span>”（倒闭）等词的判决中，没有看到董事被认定违反义务的比例更高的倾向</strong>。这并不证明法官没有后见之明偏差。本研究已在东亚法与心理学会（<span lang="ja">東アジア法と心理学会</span>）第15届大会上报告（2026年12月20日）。
   </p>
   <h3>为什么重要</h3>
   <p>
@@ -85,14 +85,14 @@ const description =
   </p>
   <h3>做了什么</h3>
   <p>
-    在判例数据库中收集争议董事责任的判决，选出符合标准的，并把每一起纠纷限定为1件，得到1,012件。其中法院认定违反义务的判决557件，其余455件（其中72件没有就是否违反义务作出判断）。这一区分由多个语言模型分别判定，一部分由贞村判断。贞村在不看判定结果的情况下核对了50件，48件一致。
+    在判例数据库中收集涉及董事责任争议的判决，选出符合标准的，并把每一起纠纷限定为1件，得到1,012件。其中法院认定违反义务的判决557件，其余455件（其中72件没有就是否违反义务作出判断）。这一区分由多个语言模型分别判定，一部分由贞村判断。贞村在不看判定结果的情况下核对了50件，48件一致。
   </p>
   <p>
     从判例及其解说（评释）、日本《公司法》（会社法）的条文中选出60个词，分成“判断的过程”“结果的严重程度”等5个类别，比较这些词在每1万字判决书中出现的次数，在认定违反义务的判决和其余判决之间有什么不同。法院知道结果，这一点每个案件都一样。因此，按判决书中有没有表示结果严重程度的词来比较。如果经营判断原则作为对后见之明的防备在起作用，可以作出下面两个预测。
   </p>
   <ul>
-    <li>表示判断过程的词（“<span lang="ja">検討</span>”〔意为研究、考虑〕、“<span lang="ja">審議</span>”〔审议〕等），应当更多地出现在没有认定违反义务的判决中</li>
-    <li>表示结果严重程度的词（“<span lang="ja">破綻</span>”“<span lang="ja">倒産</span>”等），与认定违反义务的判决之间，应当没有很强的联系</li>
+    <li>预测1：表示判断过程的词（“<span lang="ja">検討</span>”〔意为研究、考虑〕、“<span lang="ja">審議</span>”〔审议〕等），应当更多地出现在没有认定违反义务的判决中</li>
+    <li>预测2：表示结果严重程度的词（“<span lang="ja">破綻</span>”“<span lang="ja">倒産</span>”等），与认定违反义务的判决之间，应当没有很强的联系</li>
   </ul>
   <h3>发现了什么</h3>
   <ul>
@@ -128,9 +128,9 @@ const description =
     <li><span lang="ja">向井智哉・湯山祥・貞村真宏・松木祐馬・綿村英一郎「特定少年の実名報道がシャーデンフロイデおよび量刑判断に及ぼす効果」感情心理学研究</span>，2025年 <a href="https://doi.org/10.4092/jsre.32.2_31" target="_blank" rel="noopener">DOI</a></li>
     <li><span lang="ja">向井智哉・松木祐馬・貞村真宏・湯山祥・綿村英一郎「特定少年実名報道と原因帰属の相互メカニズム</span>—<span lang="ja">個人化論の観点から」パーソナリティ研究</span>，2024年 <a href="https://doi.org/10.2132/personality.33.1.4" target="_blank" rel="noopener">DOI</a></li>
   </ul>
-  <h3>虐待儿童的通报与对儿童咨询所的信任</h3>
+  <h3>发现疑似虐待儿童时的报告，与对儿童咨询所的信任</h3>
   <p>
-    发觉可能有虐待的市民，在什么时候会想到向儿童咨询所（<span lang="ja">児童相談所</span>）通报？市民对儿童咨询所有多少信任？本研究用问卷调查等方法研究这些问题。通报的意愿，还在包括日本在内的9个国家和地区之间做了比较。
+    市民发觉儿童可能受到虐待时，在什么情况下会想到向儿童咨询所（<span lang="ja">児童相談所</span>，日本负责保护儿童的公共机构）报告？市民对儿童咨询所有多少信任？本研究用问卷调查等方法研究这些问题。报告的意愿，还在包括日本在内的9个国家和地区之间做了比较。
   </p>
   <ul>
     <li>Ioku, T., Mukai, T., Matsuki, Y., Yuyama, Y., Sadamura, M., Tanaka, A., Iwatani, S., Akamine, A., Habuchi, Y., &amp; Watamura, E. “Welfare regimes and the public's intention to report suspected child maltreatment: A nine-jurisdiction comparison” Child Abuse &amp; Neglect，第184卷，2027年（2026年12月在线发表） <a href="https://doi.org/10.1016/j.chiabu.2026.108470" target="_blank" rel="noopener">DOI</a></li>
@@ -162,7 +162,7 @@ const description =
   </ul>
   <h2 id="contact">采访、演讲、合作研究的联系</h2>
   <p>
-    采访、演讲、合作研究的联系，无论关于三个问题中的哪一个，都请通过<a href="/zh/contact">联系方式</a>页面提出。经历见<a href="/zh/profile">简历</a>页面，论文与学术会议报告的一览见<a href="/zh/publications">论文与报告</a>页面。本人在心理学与法学领域发表同行评审论文23篇（截至2026年12月；含大学学报和经同行评审的会议论文集）。
+    采访、演讲、合作研究的联系，无论关于三个问题中的哪一个，都请通过<a href="/zh/contact/">联系方式</a>页面提出。经历见<a href="/zh/profile/">简历</a>页面，论文与学术会议报告的一览见<a href="/zh/publications/">论文与报告</a>页面。本人在心理学与法学领域发表同行评审论文23篇（截至2026年12月；含大学学报和经同行评审的会议论文集）。
   </p>
   </KeepUnits>
 </BaseLayout>
