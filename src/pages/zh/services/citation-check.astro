@@ -1,0 +1,260 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// AIが挙げた引用の確認の頁の中国語版。中身は /services/citation-check と同じ（額・条件も同じにする）。
+const title = "AI回答引用核实：对照原典确认日本判例・文献是否真实存在 | 贞村真宏";
+const description =
+  "逐条核实ChatGPT等AI给出的日本判例、法条与日语学术文献是否真实存在。引用5条以内33,000日元；仅凭在线核查时3个工作日交付。";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// 常见问题。本文と FAQPage の構造化データを、この配列から作る。
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "哪种AI的回答都可以委托吗？",
+    "a": "ChatGPT、Gemini、Claude、Copilot等，任何生成式AI的回答都可以受理。用AI写的草稿和调查笔记也可以受理。核实的对象是日本的判例与法条、日语学术文献。",
+    "aHtml": "ChatGPT、Gemini、Claude、Copilot等，<strong>任何生成式AI的回答都可以受理</strong>。用AI写的草稿和调查笔记也可以受理。核实的对象是日本的判例与法条、日语学术文献。"
+  },
+  {
+    "q": "没有找到的引用，会被报告为“不存在”吗？",
+    "a": "结果会报告为“无法确认”，并写明查过哪些地方，以及可继续追查的途径（藏馆、付费数据库、远程复印等）。裁判所网站的判例检索并未收录全部裁判文书。不会仅因检索不到就写“不存在”。",
+    "aHtml": "结果会报告为“无法确认”，并写明<strong>查过哪些地方，以及可继续追查的途径</strong>（藏馆、付费数据库、远程复印等）。裁判所网站的判例检索并未收录全部裁判文书。不会仅因检索不到就写“不存在”。"
+  },
+  {
+    "q": "引用能不能成为我的主张的依据，也可以看吗？",
+    "a": "核实的范围仅限于引用是否真实存在、书目信息与引用的文字是否与原典一致。不评价该引用是否支持您的主张或结论，也不判断其内容在法律上是否成立。也不提供针对具体纠纷、案件的法律意见（日本《弁護士法》〔律师法〕第72条）。",
+    "aHtml": "核实的范围仅限于引用是否真实存在、书目信息与引用的文字是否与原典一致。不评价该引用是否支持您的主张或结论，也不判断其内容在法律上是否成立。也不提供针对具体纠纷、案件的法律意见（日本《<span lang=\"ja\">弁護士法</span>》〔律师法〕第72条）。"
+  },
+  {
+    "q": "报告可以提交给法院或出版社吗？",
+    "a": "报告不是用来提交给法院或出版社的文件。它是供委托方内部研究使用的资料，不作为向第三方证明事实的文件出具。"
+  },
+  {
+    "q": "可以出具报价单、交付单、账单和收据吗？",
+    "a": "可以出具。本站尚未登记为日本消费税的适格发票（適格請求書）开具事业者，因此无法开具适格发票。价格为含税总额。",
+    "aHtml": "可以出具。本站尚未登记为日本消费税的适格发票（<span lang=\"ja\">適格請求書</span>）开具事业者，因此无法开具适格发票。价格为含税总额。"
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// 名と料金は本文に合わせる。「起」の項は from: true を付け、下限の額（minPrice）として出す。
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'citation-check',
+    name: 'AI回答引用核实',
+    serviceType: 'AI回答引用核实',
+    description:
+      '逐条核实生成式AI给出的日本判例、日本法条与日语学术文献是否真实存在、书目信息是否与原典一致，把结果写成报告交付。',
+    offers: [
+      { name: '引用5条以内', price: '33000', description: '引用5条以内：33,000日元（含税）' },
+      { name: '每条追加的引用', price: '5500', description: '每条追加的引用：5,500日元（含税）' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'zh',
+  pageUrl,
+  siteOrigin,
+  areaServed: [],
+  availableLanguage: []
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="服务 | 贞村真宏" description="本页面正在准备中。">
+  <h1>服务</h1>
+  <p>本页面正在准备中。</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>ChatGPT等AI给出的日本判例与文献是否真实存在，逐条对照原典核实</h1>
+  <p class="page-toc">
+    <a href="#sample">报告样本</a> ／ <a href="#fees">价格与交付期</a> ／ <a href="#self-check">自己核实的步骤</a> ／ <a href="#faq">常见问题</a> ／ <a href="#how-to-order">如何委托</a>
+  </p>
+  <p>
+    ChatGPT等生成式AI给出的判例、法条和文献是否真实存在，本站<strong>逐条查找，并翻开原典核实</strong>，把结果写成报告交给您。价格为<strong>引用5条以内33,000日元</strong>（含税）。引用在5条以内、且仅凭在线核查即可报告结果的委托，自确认到款后的下一个工作日起3个工作日以内交付。需要查阅纸质资料，或引用超过5条时，交付期在报价单中告知。全部由研究判决文书分析的贞村真宏一人负责。
+  </p>
+  <p>
+    接受律师、律师事务所的行政部门、企业法务、研究者和出版社编辑的委托。核实的对象是日本的判例与法条、日语学术文献（论文、书籍、判例评释、立案担当者解说等）。只有纸质版的资料，到国立国会图书馆等处调阅原典核实。能够确认原典的引用，注明资料的所在信息。来稿直接引用了原文的，还会写出该处的原文。未能查阅原典的引用，写明查过哪些地方，以及可继续追查的途径。
+  </p>
+  <p>
+    本人已通过日本司法考试（<span lang="ja">司法試験</span>），但不是律师。核实的范围仅限于引用是否真实存在、是否与原典一致。不提供针对具体案件的法律意见（日本《<span lang="ja">弁護士法</span>》〔律师法〕第72条）。
+  </p>
+  <h2 id="scope">核实什么，不核实什么</h2>
+  <p>
+    受理的是生成式AI的回答、草稿、调查笔记、原稿等材料中的引用。例如判例调查笔记、公司内部的研究备忘、先行研究清单、论文或书籍的原稿。与诉讼或纠纷有关的文件中的引用也可以受理（请只发送引文和出处）。<strong>不确定是否用过AI的原稿，也按同一价格</strong>核实。
+  </p>
+  <h3>核实的内容</h3>
+  <ul>
+    <li>是否存在：所列的判例、法条、文献是否真实存在</li>
+    <li>书目信息：判例看法院（日文称“裁判所”）、裁判日期、案号（事件番号）、刊载刊物；法条看法令名称与条、项、号；文献看作者、题目、刊名或书名、卷号、页码、出版年份。核对这些是否与原典一致</li>
+    <li>引用的文字：原稿中引用的句子，原典正文里有没有，有没有出入。找得到的，<strong>摘录该处的原文给您</strong>；找不到的，如实报告</li>
+  </ul>
+  <h3>不核实的内容</h3>
+  <ul>
+    <li>AI写的概括或说明是否与原典的内容相符（直接引自原典的句子会核实）</li>
+    <li>该引用是否支持您的主张或结论</li>
+    <li>所写内容在法律上是否成立</li>
+    <li>该判决是否已被后来的裁判变更</li>
+  </ul>
+  <h2 id="sample">报告样本</h2>
+  <p>
+    每一条引用，都写明<strong>核查的地方、结果、原文的相应段落、所在信息</strong>。判决书有小标题的，还会写明该句在哪个小标题之下。下面是为说明而编写的虚构的AI回答和报告。法院名称、案号、作者、题目均以符号代替。
+  </p>
+  <p>
+    AI回答示例（虚构）：关于这一点，○○高等裁判所令和○年○月○日判决（令和○年(<span lang="ja">ネ</span>)第○号）指出“……”。最高裁判所平成○年○月○日判决（平成○年(受)第○号）也认为“……”。○○法第○条第○项规定“……”。学说上，作者A《（论文题目）》○○杂志12卷3号45页（20XX年）与作者B《（书名）》（○○社，20XX年）○页持相同立场。
+  </p>
+  <p>
+    核实日期：20XX年○月○日
+  </p>
+  <div class="table-scroll">
+    <table class="stack-table">
+      <thead>
+        <tr><th>编号</th><th>AI给出的引用</th><th>核查的地方</th><th>结果</th><th>原文的相应段落</th><th>所在信息</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="编号">1</td><td data-label="AI给出的引用">○○高等裁判所 令和○年○月○日判决（令和○年(<span lang="ja">ネ</span>)第○号）</td><td data-label="核查的地方">裁判所网站的判例检索（按案号检索）、判决全文</td><td data-label="结果">存在・一致</td><td data-label="原文的相应段落">在“<span lang="ja">当裁判所の判断</span>”（本院的判断）小标题之下，判决书第○页第○行起（摘录原文）</td><td data-label="所在信息">判例检索中该页面的网址</td></tr>
+        <tr><td data-label="编号">2</td><td data-label="AI给出的引用">最高裁判所 平成○年○月○日判决（平成○年(受)第○号）</td><td data-label="核查的地方">判例检索中的判决全文、判例集的相应页</td><td data-label="结果">存在，但引用的文字不符（通读判决全文核对，未找到该句）</td><td data-label="原文的相应段落">无</td><td data-label="所在信息">判例检索的网址，判例集的卷、号、页</td></tr>
+        <tr><td data-label="编号">3</td><td data-label="AI给出的引用">○○法 第○条第○项</td><td data-label="核查的地方">e-Gov法令检索（核实当日的条文）</td><td data-label="结果">存在・一致</td><td data-label="原文的相应段落">第○条第○项全文</td><td data-label="所在信息">e-Gov法令检索的网址</td></tr>
+        <tr><td data-label="编号">4</td><td data-label="AI给出的引用">作者A《（论文题目）》○○杂志12卷3号45页（20XX年）</td><td data-label="核查的地方">CiNii Research、该刊的目录与正文</td><td data-label="结果">书目信息有误（正确的是13卷2号101页）</td><td data-label="原文的相应段落">原稿没有直接引用原文，因此只核实了是否存在与书目信息</td><td data-label="所在信息">该刊页面的网址、藏馆与索书号</td></tr>
+        <tr><td data-label="编号">5</td><td data-label="AI给出的引用">作者B《（书名）》（○○社，20XX年）○页</td><td data-label="核查的地方">国立国会图书馆检索（<span lang="ja">国立国会図書館サーチ</span>）、CiNii Research</td><td data-label="结果">无法确认</td><td data-label="原文的相应段落">无</td><td data-label="所在信息">可继续追查的途径（藏馆、付费数据库、远程复印等）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>存在・一致：翻开原典核对，书目信息与引用的文字都相符。没有附引文的引用，只核实是否存在与书目信息，并注明这一点</li>
+    <li>存在，但引用的文字不符：原典真实存在，书目信息也相符。引用的句子在原典中找不到，或与原典的句子不同。不同的，把原典的句子并列写出</li>
+    <li>书目信息有误：原典真实存在。案号、卷号、页码、出版年份等有误，<strong>写出正确的书目信息</strong></li>
+    <li>未能查阅正文，已核实存在与书目信息：通过目录等核实了是否存在与书目信息。在已知范围内，写明哪里可以查阅正文</li>
+    <li>无法确认：在查过的地方没有找到。不会仅因检索不到就写“不存在”。写明查过哪些地方，以及可继续追查的途径。法条方面，法令中没有该条或该项的，写明没有。所给的案号，或刊物的该卷该页上登载的是别的内容时，也写明这一事实</li>
+  </ul>
+  <h2 id="fees">价格与交付期（含税）</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>内容</th><th>价格</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>引用5条以内（<strong>仅凭在线核查时为3个工作日</strong>）：逐条写明结果的报告</td><td>33,000日元</td></tr>
+        <tr><td>追加引用 每条</td><td>5,500日元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    引用为8条时，33,000日元加上追加3条的16,500日元，共49,500日元。
+  </p>
+  <p>
+    3个工作日，是引用在5条以内、且仅凭在线核查即可报告结果时的交付期。其中有未能确认的引用时，也是如此。有需要查阅纸质资料（判例杂志、书籍、未数字化的资料等）的引用，或引用超过5条时，交付期在报价单中告知。能够受理的时间较晚时，也在报价单中告知。复印、调取纸质资料的实际费用另计，由委托方承担。事先告知金额与付款时间，征得您的同意后再安排。
+  </p>
+  <p>
+    判例1件、法条1条、文献1件，各算1条引用。同一判例或文献引用了多处的，每3处算1条（例如5处算2条）。未能确认的引用，也按同样的方法计数。只收录在付费数据库中、本站无法打开的判决，写明已核实到哪一步、数据库的名称以及查到的编号。<strong>条数与总额，在着手之前</strong>通过报价单告知。
+  </p>
+  <p>
+    天数自确认到款后的下一个工作日起算。工作日不含周六、周日、日本的法定节假日及年末年初（12月29日至1月3日）。
+  </p>
+  <h2 id="why">为什么要回到原典核实</h2>
+  <p>
+    生成式AI举出不存在的文献的比例，因模型不同而相差很大。美国斯坦福大学的研究者用新的模型重新检验了以往研究的结果，并于2026年12月公开了<a href="https://arxiv.org/abs/2612.14811" target="_blank" rel="noopener">论文</a>（尚未经同行评审）。让模型写一篇简短的文献综述时，所举文献中被判定为不存在的比例，GPT-6.1 Sol为0%，Claude Sonnet 5.5为1%，Gemini 3.8 Flash为17%，Qwen3.7-Flash为69%（各模型的<a href="https://zou-group.github.io/llm-claims-shelf-life/#C010" target="_blank" rel="noopener">公开数据</a>）。
+  </p>
+  <p>
+    文献真实存在，书目信息也未必都对。美国宾夕法尼亚大学的研究者让能够联网检索的模型生成论文的书目信息。在这项<a href="https://arxiv.org/abs/2604.03159" target="_blank" rel="noopener">2026年的研究</a>（已被国际会议录用）中，所有项目都正确的书目信息占50.9%。缺漏的项目也算作不正确。使用的模型是GPT-5、Claude Sonnet 4.6、Gemini 3 Flash。两项研究都是用英语调查得到的数字，日语文献是否为同样的比例，尚不清楚。
+  </p>
+  <p>
+    判例方面，有美国的数字。上述斯坦福大学的论文向20个模型询问了有关美国联邦法院判例的事实。<a href="https://zou-group.github.io/llm-claims-shelf-life/#C067" target="_blank" rel="noopener">公开数据</a>显示，2026年9月发布的4个模型（Gemini 3.8 Flash、GPT-6.1 Sol、Claude Sonnet 5.5、GPT-6 Luna），回答与事实不符的比例为20%至62%。这是美国判例的数字，并不是编造判例的比例。
+  </p>
+  <p>
+    真实存在的引用，也还有需要核实的地方。美国普林斯顿大学的研究者在2026年5月的<a href="https://blog.citp.princeton.edu/2026/05/27/can-ai-reduce-burdens-on-courts-by-automatically-verifying-citations/" target="_blank" rel="noopener">文章</a>中，把判例引用的错误分为五类：不存在、案件名称有误、页码有误、引文有误、内容理解有误。文章写道，前两类用数据库就能查出，后三类则<strong>必须翻开判决本身</strong>。
+  </p>
+  <p>
+    在2023年美国的一起案件中，不存在的判例被提交到了法院。根据纽约联邦法院的<a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf" target="_blank" rel="noopener">裁定</a>，律师曾问ChatGPT这些判例是否真实。ChatGPT回答说是真实的，在数据库和判例集中可以找到。再问一遍AI，不等于核实过。
+  </p>
+  <h2 id="self-check">自己核实的步骤</h2>
+  <p>
+    用官方的免费工具，您自己也可以核实。按所给的案号查判决，翻到刊物的该卷该页，或打开DOI指向的页面，看那里登载的是什么，这样又快又可靠。
+  </p>
+  <ol>
+    <li>列出来：从AI的回答中，判例要列出法院、日期、案号、刊载刊物；论文和书籍要列出作者、题目、刊名、卷号、页码、DOI</li>
+    <li>查找</li>
+  </ol>
+  <p>
+    - 判例：在裁判所网站的<a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener">判例检索</a>中，先只用案号检索。查不到时，删去案号，改用日期和法院名称重新检索。案号和日期一起输入时，只要其中一个错一个字，真实存在的判例也检索不出来。还要看案号中的符号与法院的种类是否对应。“受”是最高裁判所，“<span lang="ja">ネ</span>”是高等裁判所，“<span lang="ja">ワ</span>”主要是地方裁判所，都是民事案件的符号（裁判所的<a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">符号说明</a>）- 法条：在<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令检索</a>中选择时点后打开。收录的条文，法律和政令是2015年8月1日及之后有效的，省令等是2016年10月1日及之后有效的。条例、告示、通达没有收录。年代较早的法律和已废止的法律，可以在国立国会图书馆的<a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">日本法令索引</a>中查到制定、修改、废止的经过- 论文和书籍：论文把DOI接在 https://doi.org/ 后面打开，看题目和作者是否与引用相同。没有DOI的论文，用题目在<a href="https://cir.nii.ac.jp/" target="_blank" rel="noopener">CiNii Research</a>、<a href="https://www.jstage.jst.go.jp/browse/-char/ja" target="_blank" rel="noopener">J-STAGE</a>、<a href="https://ndlsearch.ndl.go.jp/" target="_blank" rel="noopener">国立国会图书馆检索</a>中检索；书籍用题目在国立国会图书馆检索和CiNii Research中检索。没有DOI，并不说明文献不存在
+  </p>
+  <ol>
+    <li>找不到时：仅凭检索不到，不能说不存在。裁判所就判例检索<a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">写明</a>：“<span lang="ja">すべての判決等が掲載されているわけではありません</span>”（并非所有判决等都已刊载）。国立国会图书馆的<a href="https://www.ndl.go.jp/data/sakuin" target="_blank" rel="noopener">杂志记事索引</a>（<span lang="ja">雑誌記事索引</span>）只收录选定的刊物，原则上以3页以上的文章为对象，不收录判例。请在图书馆或刊物的官方页面上，翻到所给的卷、号、页。那里登载的若是别的内容，引用不存在的嫌疑就更大</li>
+    <li>找到时：核对引用的句子是否在正文中。PDF可以用引文中的短词检索。只有图像的PDF检索不出来，要用眼睛核对。判决还要看这句话是法院的判断，还是当事人的主张</li>
+    <li>不要再问AI：如上述案件所示，AI有时会把不存在的东西说成真的</li>
+  </ol>
+  <p>
+    在Google Scholar的检索结果中，标有 [引用]（英文界面为 [CITATION]）的条目，只是被其他论文列出，Google并未在网上找到该文献（<a href="https://scholar.google.com/intl/ja/scholar/help.html" target="_blank" rel="noopener">帮助</a>）。只出现这样的条目，不能算核实了文献的存在。
+  </p>
+  <h2 id="steps">进行方式</h2>
+  <p>
+    请您发来的引用清单，是要核实的判例、法条、文献，以及从中引用的句子。不确定是否用过AI的原稿，也请按同样的形式发送。法条如果知道是哪个时点的条文，请写明。只要不是与诉讼或纠纷有关的文件，也可以删去个人信息和未公开的信息后，直接粘贴AI的回答。
+  </p>
+  <p>
+    未公开的原稿与资料予以保密，也可签署<strong>保密协议〔NDA〕</strong>。收到资料时，告知删除的范围与时间。交付后，或中途取消时，删除后会通知您。未能签约时同样删除，您需要时会通知您。法令要求保存的文件（报价单、账单等）予以保留。
+  </p>
+  <p>
+    是否真实存在，由本人翻开原典或目录来判断，不以AI的回答作判定。查找资料所在时，有时会使用外部的生成式AI服务。您交来的文字，<strong>只有征得您的同意后才会输入</strong>。
+  </p>
+
+  <h2 id="faq">常见问题</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="about-me">负责人</h2>
+  <p>
+    贞村真宏。研究者（大阪大学 研究生院 人类科学研究科）。通过日本司法考试，法务博士〔专业学位〕（东京大学）。不是律师。本服务为个人事业，与所属机构的职务无关。
+  </p>
+  <ul>
+    <li>从事用计算机分析判决文书的研究。在2026年12月20日的东亚法与心理学会第15届大会上，就日本1,012件有关董事责任的判决的文本分析作了口头报告</li>
+    <li><strong>在心理学与法学领域发表同行评审论文23篇</strong>（截至2026年12月。含大学学报与经同行评审的会议论文集）</li>
+  </ul>
+  <p>
+    经历见<a href="/zh/profile">简历</a>，论文与学会报告见<a href="/zh/publications">业绩</a>。
+  </p>
+  <h2 id="how-to-order">如何委托</h2>
+  <p>
+    初次联系的邮件中，请写明引用清单和希望的期限。核实用不到的个人信息和未公开的信息，请删去。文件涉及诉讼或纠纷时，请只发送引文和出处。请不要发送案情经过或当事人的信息。发送清单之前需要先签署保密协议〔NDA〕的，请只告知这一点。
+  </p>
+  <p>
+    <a href="/zh/contact">联系（中文可）</a> → <strong>免费报价（通常1～2个工作日）</strong> → 同意报价 → 预付费用 → 确认到款后合同成立 → 着手 → 交付 → 轻微修改1次免费
+  </p>
+  <ul>
+    <li>邮件咨询与报价均免费</li>
+    <li>同意报价后、着手前，请一次性全额预付。律师事务所的委托也一样。付款方式见服务与价格页面的“<a href="/zh/services#terms">交易条件（要点）</a>”</li>
+    <li>用大学或研究机构的研究经费付款时，请在报价之前商量付款时间、付款名义和文件的抬头</li>
+    <li>根据引用的条数和是否需要纸质资料，报出价格与交付期</li>
+    <li>取消等条件的要点，见服务与价格页面的“<a href="/zh/services#terms">交易条件（要点）</a>”。完整表述以日文的<a href="/legal#cancellation" hreflang="ja"><span lang="ja">特定商取引法に基づく表記</span></a>（依日本《特定商业交易法》的法定披露）为准</li>
+  </ul>
+  <p>
+    成批分析判决或文书的委托，见<a href="/zh/services/data-analysis">判决・文书的数据分析页面</a>。
+  </p>
+  <p>
+    投稿前的论文检查（逻辑、统计报告、引用是否存在、英文），见<a href="/zh/services/manuscript">论文检查页面</a>。
+  </p>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}

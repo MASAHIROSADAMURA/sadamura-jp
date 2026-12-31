@@ -47,7 +47,8 @@ function roleLabel(role: string, lang: Lang): string {
     'student-editor': 'Student editorial board',
     editor: 'ed.'
   };
-  return (lang === 'ja' ? ja[role] : en[role]) ?? (lang === 'ja' ? '編' : 'ed.');
+  const zh: Record<string, string> = { 'joint-editor': '合编', 'student-editor': '学生编辑委员', editor: '编' };
+  return lang === 'zh' ? (zh[role] ?? '编') : ((lang === 'ja' ? ja[role] : en[role]) ?? (lang === 'ja' ? '編' : 'ed.'));
 }
 
 function displayTitle(paper: Paper, lang: Lang): string {
@@ -84,6 +85,18 @@ const pdf2Href = pdfLinkHref(paper.pdf2, paper.pdf2Page);
 // The label says what the link opens whenever that is not simply the
 // published PDF of the entry itself (see `pdftype` in scripts/bib2json.mjs).
 function pdfLabel(pdfType: Paper['pdfType'], pdfPage: number | null, lang: Lang): string {
+  if (lang === 'zh') {
+    const page = pdfPage === null ? '' : `（第${pdfPage}页）`;
+    const zh: Record<string, string> = {
+      aam: 'PDF（录用稿）',
+      abstracts: `论文集 PDF${page}`,
+      program: pdfPage === null ? '大会日程' : `大会日程 PDF${page}`,
+      researchgate: '全文（ResearchGate）',
+      slides: '幻灯片 PDF',
+      poster: '海报 PDF'
+    };
+    return (pdfType && zh[pdfType]) ?? 'PDF';
+  }
   switch (pdfType) {
     case 'aam':
       return lang === 'ja' ? 'PDF（受理稿）' : 'PDF (accepted manuscript)';

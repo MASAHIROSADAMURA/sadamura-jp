@@ -1,0 +1,207 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// 法律事務所向けのAI検索対策の頁の中国語版。中身は /services/law-firms と同じ（額・条件も同じにする）。
+const title = "面向律师事务所的AI搜索优化与费用 | 贞村真宏";
+const description =
+  "撰写律师事务所的日英网站文稿，对比发布前后Google的AI搜索和ChatGPT的回答。诊断110,000日元，全套660,000日元（含税）。本人不是律师。";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// 常见问题。本文と FAQPage の構造化データを、この配列から作る。
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "名称一定会出现在AI的回答中吗？",
+    "a": "无法保证。同一个问题，回答也可能变化；使用哪个页面，由Google、OpenAI方面决定。"
+  },
+  {
+    "q": "需要更换现在的网站制作公司吗？",
+    "a": "不需要。本人交付文稿，以及上线用的作业说明书或页面数据，上线的作业请交给现在的制作公司。这部分费用不包含在本服务的费用内。"
+  },
+  {
+    "q": "需要为AI搜索制作特别的文件（llms.txt等）吗？",
+    "a": "Google在官方指南（日文）中说明，不需要为Google搜索及其AI的回答制作特别的文件。",
+    "aHtml": "Google在<a href=\"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ja\" target=\"_blank\" rel=\"noopener\">官方指南</a>（日文）中说明，不需要为Google搜索及其AI的回答制作特别的文件。"
+  },
+  {
+    "q": "会同时接受同一领域其他事务所的委托吗？",
+    "a": "AI搜索优化，不同时接受业务领域相同的事务所的委托。所涉的领域和期间，在签约之前确认，并写入合同文本。",
+    "aHtml": "AI搜索优化，<strong>不同时接受业务领域相同的事务所的委托</strong>。所涉的领域和期间，在签约之前确认，并写入合同文本。"
+  },
+  {
+    "q": "撰写文稿时使用生成式AI吗？",
+    "a": "查资料和起草初稿时，使用外部的生成式AI服务。输入的只有已公开的信息和预定登在页面上的内容，不输入委托人的信息和未公开的案件。不希望输入生成式AI的内容，请事先告知，本人就不输入。文稿由本人确认，事实与原页面核对之后再交付。",
+    "aHtml": "查资料和起草初稿时，使用外部的生成式AI服务。输入的只有已公开的信息和预定登在页面上的内容，<strong>不输入委托人的信息和未公开的案件</strong>。不希望输入生成式AI的内容，请事先告知，本人就不输入。文稿由本人确认，事实与原页面核对之后再交付。"
+  },
+  {
+    "q": "可以开具适格发票（適格請求書）吗？",
+    "a": "本站尚未登记为日本消费税的适格发票开具事业者，因此无法开具适格发票。费用为总额（含税）。",
+    "qHtml": "可以开具适格发票（<span lang=\"ja\">適格請求書</span>）吗？"
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// 名と料金は本文に合わせる。「起」の項は from: true を付け、下限の額（minPrice）として出す。
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'ai-search',
+    name: '面向律师事务所的AI搜索优化',
+    serviceType: 'AI搜索优化',
+    description:
+      '改写律师事务所网站的文稿，让用搜索或AI查找律师和律师事务所的人能看到。以事务所已经公开的业绩和经历为依据，用日语和英语撰写。发布前后向Google的AI搜索和ChatGPT提出相同的问题，比较回答。',
+    offers: [
+      { name: '6个月全套', price: '660000', description: '6个月全套：660,000日元（含税）' },
+      { name: '1个页面的试做', price: '176000', description: '1个页面的试做：176,000日元（含税）' },
+      { name: '仅诊断', price: '110000', description: '仅诊断：110,000日元（含税，10个工作日）' },
+      { name: '仅页面文稿（1个页面、日语和英语）', price: '132000', description: '仅页面文稿，1个页面，日语和英语：132,000日元（含税）' },
+      { name: '仅页面文稿（1个页面、日语）', price: '88000', description: '仅页面文稿，1个页面，日语：88,000日元（含税）' },
+      { name: '仅测量和报告（1个月）', price: '44000', description: '仅测量和报告：每月44,000日元（含税）' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'zh',
+  pageUrl,
+  siteOrigin,
+  areaServed: [{ '@type': 'Country', name: 'Japan' }],
+  availableLanguage: []
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="服务 | 贞村真宏" description="本页面正在准备中。">
+  <h1>服务</h1>
+  <p>本页面正在准备中。</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>面向律师事务所的AI搜索优化与费用</h1>
+  <p class="page-toc">
+    <a href="#steps">AI搜索优化的实施步骤</a> ／ <a href="#ai-search-fees">AI搜索优化的费用</a> ／ <a href="#ad-rules">与广告规程的对照表</a> ／ <a href="#faq">常见问题</a> ／ <a href="#how-to-order">申请流程</a>
+  </p>
+  <p>
+    为了让用搜索或AI寻找律师和事务所的人能看到，本人改写律师事务所网站的文稿。文稿以事务所已经公开的业绩和经历为依据，用日语和英语撰写。发布之前和之后，向Google的AI搜索（AI模式）和ChatGPT提出相同的问题，比较回答。
+  </p>
+  <p>
+    费用方面，<strong>仅诊断为110,000日元</strong>（10个工作日），6个月全套为660,000日元（含税）。全部工作由贞村真宏一人负责，不转包。
+  </p>
+  <p>
+    Google说明，AI的回答是以普通搜索的索引和排名为基础生成的。改好页面的内容，就成为<strong>对Google的普通搜索和AI搜索两者的优化</strong>。
+  </p>
+  <p>
+    搜索的排名，以及事务所的名称出现在AI的回答中，都无法保证。
+  </p>
+  <p>
+    本人已通过日本司法考试（<span lang="ja">司法試験</span>），但不是律师。不提供任何个案法律意见（日本《<span lang="ja">弁護士法</span>》〔律师法〕第72条）。在AI搜索优化中，本人不接触向事务所咨询的人，也不处理他们的信息。
+  </p>
+  <h2 id="steps">AI搜索优化的实施步骤</h2>
+  <p>
+    以下是6个月全套的实施步骤。其他方式的内容，写在下面的费用表中。
+  </p>
+  <ol>
+    <li>调查（自着手起10个工作日）：准备10个正在找委托对象的人可能会问的问题，向Google的AI搜索和ChatGPT各问3次，<strong>统计事务所的名称在回答中出现的次数</strong>。网站方面，检查供搜索引擎读取的页面一览、标题和说明文字、各页面的内容，交付一份标明修改先后顺序的报告书</li>
+    <li>撰写（自着手起1个月以内，含调查的期间）：以事务所已经公开的业绩和经历为依据，把业务领域、律师介绍、办公地点等页面的文稿，<strong>用日语和英语撰写</strong>。事实和表述，请事务所的律师确认。想改的地方，请在文稿阶段告知</li>
+    <li>上线：把文稿放到页面上的作业，请交给事务所的网站制作公司或负责的人员。本人附上作业说明书。发布在律师确认完毕之后</li>
+    <li>测量（自收到发布通知的当月起6个月；通知在16日以后的，从下一个月起算）：每月把同样的10个问题向Google的AI搜索和ChatGPT各问3次，与最初的调查比较。每月最后一天之前，以书面报告。如已得到Google管理后台（Search Console）的查看权限，其中的数字也一并报告。同一个问题，回答也可能变化，所以名称出现的次数只是参考。不包含定期的报告会</li>
+  </ol>
+  <h3>请事务所做的事</h3>
+  <ul>
+    <li>告知事务所平时接受哪些咨询</li>
+    <li>发布之前确认文稿，并就广告规程作出判断</li>
+    <li>向网站制作公司或负责的人员提出上线的委托</li>
+    <li>把发布的日期告知本人</li>
+    <li>要把管理后台（Search Console）的数字也写进报告的，提供其查看权限</li>
+  </ul>
+  <h2 id="ai-search-fees">AI搜索优化的费用（含税）</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>内容</th><th>费用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>6个月全套（自着手起1个月交付文稿）&lt;br&gt;・最初的调查&lt;br&gt;・5个页面的日语和英语文稿&lt;br&gt;・标题和说明文字（范围在最初的调查之后确定）&lt;br&gt;・供搜索引擎读取的页面一览&lt;br&gt;・官方网站上地址、人数等不一致之处的修改方案，以及Google地图登记内容的确认&lt;br&gt;・给网站制作公司的作业说明书（5个页面中的1个页面，提供可以直接交给制作公司的页面数据）&lt;br&gt;・与广告规程等的对照表&lt;br&gt;・6个月的测量与报告&lt;br&gt;・与本人签订的合同文本和收付款记录的副本</td><td><strong>660,000日元</strong></td></tr>
+        <tr><td>用1个页面试做（文稿在签约后、自资料齐备之日起14日交付）&lt;br&gt;・1个页面的日语和英语文稿&lt;br&gt;・可以直接交给网站制作公司的页面数据&lt;br&gt;・与广告规程等的对照表&lt;br&gt;・发布之前和1个月之后的测量与报告（4个问题，向Google的AI搜索和ChatGPT各问3次）</td><td>176,000日元</td></tr>
+        <tr><td>仅诊断（10个工作日）&lt;br&gt;进行最初的调查，交付标明修改先后顺序的报告书</td><td>110,000日元</td></tr>
+        <tr><td>仅页面文稿（1个页面；签约后、自资料齐备之日起14日）&lt;br&gt;・文稿&lt;br&gt;・给网站制作公司的作业说明书&lt;br&gt;・与广告规程等的对照表</td><td>132,000日元（日语和英语）&lt;br&gt;88,000日元（日语）</td></tr>
+        <tr><td>仅测量与报告（每月最后一天之前）&lt;br&gt;10个问题，向Google的AI搜索和ChatGPT各问3次</td><td>每月44,000日元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    把文稿放到网站上的作业费用（网站制作公司的作业费）不包含在费用内。全套的构成：文稿和作业说明书部分为396,000日元，测量与报告部分为每月44,000日元的6个月份。
+  </p>
+  <p>
+    页面分几个月发布的，开始测量的月份在合同文本中约定。全套中途停止的，测量与报告剩余月份的费用不收取。已预先收取的，予以退还。文稿和作业说明书部分，按进度结算。6个月之后是否继续，届时商量。仅测量与报告的合同，没有固定期限。
+  </p>
+  <p>
+    <strong>费用是按作业计算的固定金额</strong>，不与来询或委托的件数、成果挂钩。文稿和对照表，全部交给事务所。
+  </p>
+  <h2 id="ad-rules">与广告规程的对照表</h2>
+  <p>
+    事务所的网站中，用来招揽委托人的页面，也适用日本律师联合会（<span lang="ja">日弁連</span>）的业务广告规程。文稿的哪一处<strong>涉及规程和指引的哪一条，做成附出处的对照表</strong>交给事务所。是否符合规程，以及是否刊登，由事务所的律师判断。
+  </p>
+  <p>
+    该规程第11条要求，广告物、与广告业者的合同、收付款的记录等，在广告结束后保存3年（合同和收付款的记录自2026年7月起）。与本人签订的<strong>合同文本和收付款记录的副本，交给事务所留存</strong>。改写前后的页面、发布的方式、与网站制作公司的往来记录，请由事务所保存。
+  </p>
+  <h2 id="local-ai-fees">在事务所内运行的AI（本地AI）</h2>
+  <p>
+    针对不能带出所外的资料，本人也搭建在事务所内的电脑上运行的AI（本地AI）。实施步骤、费用和电脑的准备，见<a href="/zh/services/local-ai">本地AI页面</a>。
+  </p>
+  <h2 id="about-me">负责人</h2>
+  <p>
+    贞村真宏。研究者（大阪大学 研究生院 人类科学研究科）。通过日本司法考试，法务博士〔专业学位〕（东京大学）。<strong>曾在律师事务所担任行政职员，累计工作六年多</strong>（刑事辩护，以及破产等民事案件）。不是律师。本服务是本人以个人事业承接的，不属于大学的业务。
+  </p>
+  <ul>
+    <li>从事用计算机分析判决书的研究。2026年12月20日，在东亚法与心理学会（<span lang="ja">東アジア法と心理学会</span>）第15届大会上，就1,012件有关董事责任的日本判决的文本分析作了口头报告</li>
+    <li>在心理学与法学领域发表同行评审论文23篇（截至2026年12月；含大学学报和经同行评审的会议论文集）</li>
+    <li>本网站由本人自己制作，用日语、英语、中文三种语言运营</li>
+  </ul>
+  <p>
+    经历见<a href="/zh/profile">简历</a>页面，论文与学会报告见<a href="/zh/publications">业绩</a>页面。
+  </p>
+
+  <h2 id="faq">常见问题</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="how-to-order">申请流程</h2>
+  <p>
+    初次来信时，请写明希望委托的工作和对象页面。请不要发送案件的资料或委托人的信息。
+  </p>
+  <p>
+    <a href="/zh/contact">联系（中文可）</a> → <strong>免费报价（通常1～2个工作日）</strong> → 交付合同文本和日程的草案 → 签约（含保密约定） → 着手
+  </p>
+  <ul>
+    <li>来信联系和报价均免费</li>
+    <li>付款时间和开始工作的日期，在合同文本中约定</li>
+    <li>需要实际费用的，事先告知金额，征得同意后再预收。预收的部分，在合同结束时附明细结算</li>
+    <li>取消等条件，见<a href="/legal#cancellation" hreflang="ja"><span lang="ja">特定商取引法に基づく表記</span></a>（依日本《特定商业交易法》的法定披露，日文）</li>
+  </ul>
+  <p>
+    本地AI的申请，见<a href="/zh/services/local-ai">本地AI页面</a>。
+  </p>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}
