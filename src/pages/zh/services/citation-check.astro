@@ -109,7 +109,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <h2 id="sample">报告样本</h2>
   <p>
-    每一条引用，都写明<strong>核查的地方、结果、原文的相应段落、所在信息</strong>。判决书有小标题的，还会写明该句在哪个小标题之下。下面是为说明而编写的虚构的AI回答和报告。法院名称、案号、作者、题目均以符号代替。
+    每一条引用，都写明<strong>核查的地方和结果</strong>。能够确认原典的，注明<strong>所在信息</strong>；找到所引原文的，附上<strong>相应原文</strong>。判决书有小标题的，还会写明该句在哪个小标题之下。下面是为说明而编写的虚构的AI回答和报告。法院名称、案号、作者、题目均以符号代替。
   </p>
   <p>
     AI回答示例（虚构）：关于这一点，○○高等裁判所令和○年○月○日判决（令和○年(<span lang="ja">ネ</span>)第○号）指出“……”。最高裁判所平成○年○月○日判决（平成○年(受)第○号）也认为“……”。○○法第○条第○项规定“……”。学说上，作者A《（论文题目）》○○杂志12卷3号45页（20XX年）与作者B《（书名）》（○○社，20XX年）○页持相同立场。
@@ -187,7 +187,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>查找
       <ul>
         <li>判例：在裁判所网站的<a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener">判例检索</a>中，先只用案号检索。查不到时，删去案号，改用日期和法院名称重新检索。案号和日期一起输入时，只要其中一个错一个字，真实存在的判例也检索不出来。还要看案号中的符号与法院的种类是否对应。“受”是最高裁判所，“<span lang="ja">ネ</span>”是高等裁判所，“<span lang="ja">ワ</span>”主要是地方裁判所，都是民事案件的符号（裁判所的<a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">符号说明</a>）</li>
-        <li>法条：在<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令检索</a>中选择时点后打开。收录的条文，法律和政令是2015年8月1日及之后有效的，省令等是2016年10月1日及之后有效的。条例、告示、通达没有收录。年代较早的法律和已废止的法律，可以在国立国会图书馆的<a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">日本法令索引</a>中查到制定、修改、废止的经过</li>
+        <li>法条：在<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令检索</a>中选择时点后打开。收录的条文，法律和政令是2015年8月1日及之后有效的，省令等是2016年10月1日及之后有效的。日本地方自治团体的条例、行政机关的公告（日文称“告示”）和内部通知（日文称“<span lang="ja">通達</span>”），没有收录。年代较早的法律和已废止的法律，可以在国立国会图书馆的<a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">日本法令索引</a>中查到制定、修改、废止的经过</li>
         <li>论文和书籍：论文把DOI接在 https://doi.org/ 后面打开，看题目和作者是否与引用相同。没有DOI的论文，用题目在<a href="https://cir.nii.ac.jp/" target="_blank" rel="noopener">CiNii Research</a>、<a href="https://www.jstage.jst.go.jp/browse/-char/ja" target="_blank" rel="noopener">J-STAGE</a>、<a href="https://ndlsearch.ndl.go.jp/" target="_blank" rel="noopener">国立国会图书馆检索</a>中检索；书籍用题目在国立国会图书馆检索和CiNii Research中检索。没有DOI，并不说明文献不存在</li>
       </ul>
     </li>
