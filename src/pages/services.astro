@@ -108,6 +108,30 @@ const serviceDefs: ServiceDef[] = [
       { name: '答案添削（1通）', price: '2200', description: '答案添削: 1通 ¥2,200' },
       { name: '個別指導（60分）', price: '5500', description: '個別指導（60分・オンライン。対面は東京都内で応相談）: ¥5,500' }
     ]
+  },
+  {
+    availableLanguage: ['ja'],
+    areaServed: [{ '@type': 'Country', name: 'Japan' }],
+    id: 'counseling',
+    name: 'カウンセリング（受験生・大学院生・研究者）',
+    serviceType: 'カウンセリング',
+    description:
+      '司法試験・予備試験・法科大学院や大学院の入試を受ける方、大学院生、研究者のためのカウンセリングです。勉強や研究が進まないときの気持ちと生活のことを、1対1でお聞きし、いまの状態と、次に何をするかを一緒に整理します。診断や治療はしません。急ぐときの窓口ではありません。',
+    offers: [
+      { name: 'カウンセリング（60分・オンライン）', price: '5500', description: 'カウンセリング 60分・オンライン・1対1: ¥5,500（税込）。1回ごとのお申し込みです' }
+    ]
+  },
+  {
+    availableLanguage: ['ja'],
+    areaServed: [{ '@type': 'Country', name: 'Japan' }],
+    id: 'training',
+    name: '法律事務所と大学のための研修（つらい経験をした人の話の聞き方）',
+    serviceType: '研修',
+    description:
+      '法律事務所の弁護士と事務職員、大学の職員と教員のための研修です。つらい経験をした人の話の聞き方を、トラウマインフォームドケアの考え方と架空の場面でお伝えします。参加する方に、ご自分のつらい経験を話していただくことはありません。',
+    offers: [
+      { name: '研修 1回（90分・30人まで）', price: '55000', description: '研修 1回、90分・30人まで・オンライン（東京都内は伺う形も）: ¥55,000（税込）。事前の打ち合わせ（オンライン・30分まで）と資料を含みます' }
+    ]
   }
 ];
 
@@ -135,12 +159,13 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <ul class="entry-cards service-doors">
     <li>
-      <h2><a href="#for-firms">事務所の広報とAI導入</a></h2>
-      <p>法律事務所・士業・FAの方へ</p>
+      <h2><a href="#for-firms">事務所の広報・AI導入・研修</a></h2>
+      <p>法律事務所・士業・FA・大学の方へ</p>
       <ul>
         <li><a href="/services/law-firms">AI検索対策</a><span>診断 ¥110,000／6か月の一式 ¥660,000</span></li>
         <li><a href="/services/local-ai">ローカルAI</a><span>相談 ¥22,000／試験導入 ¥660,000</span></li>
         <li><a href="/services/linkedin">LinkedInと個人サイトの運用代行</a><span>LinkedInだけ: 初回 ¥55,000、毎月 ¥55,000／個人サイト付き: 初回 ¥220,000、毎月 ¥99,000</span></li>
+        <li><a href="/services/training">話の聞き方の研修</a><span>90分 ¥55,000</span></li>
       </ul>
     </li>
     <li>
@@ -155,12 +180,13 @@ const servicesLd = buildServiceLd(serviceDefs, {
       </ul>
     </li>
     <li>
-      <h2><a href="#for-study">受験・進学の指導</a></h2>
-      <p>受験生・保護者の方へ</p>
+      <h2><a href="#for-study">受験・進学の指導とカウンセリング</a></h2>
+      <p style="text-wrap: balance;">受験生・保護者・大学院生・研究者の方へ</p>
       <ul>
         <li><a href="/services/bar-exam">司法試験・予備試験・法科大学院</a><span>答案添削 ¥2,200／個別指導 ¥5,500</span></li>
         <li><a href="#service-admissions-coaching">大学院進学</a><span>初回の相談 ¥33,000</span></li>
         <li><a href="#service-boarding-school-strategy">ラ・サール受験</a><span>90分 ¥5,500</span></li>
+        <li><a href="/services/counseling">カウンセリング</a><span>60分 ¥5,500</span></li>
       </ul>
     </li>
   </ul>
@@ -169,7 +195,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     当方は司法試験に合格していますが、弁護士ではありません。個別の事件に関する法的助言、税務相談、個別の税務判断は行いません。
   </p>
 
-  <h2 id="for-firms" class="service-group">事務所の広報とAI導入（法律事務所・士業・FA）</h2>
+  <h2 id="for-firms" class="service-group">事務所の広報・AI導入・研修（法律事務所・士業・FA・大学）</h2>
   <h3 id="law-firms">法律事務所向けのAI検索対策</h3>
   <p>
     検索やAIで弁護士や事務所を探す人に届くように、法律事務所のホームページの原稿を書き直します。事務所がすでに公開している実績と経歴をもとに、取扱分野や弁護士紹介、拠点のページを日本語と英語で書きます。公開の前と後に、<strong>GoogleのAI検索とChatGPTに同じ質問をして</strong>、答えを比べてご報告します。一人で担当します。
@@ -261,6 +287,19 @@ const servicesLd = buildServiceLd(serviceDefs, {
     お渡しするものの見本、よくあるご質問、はじめのメールに書いていただくことは、<a href="/services/linkedin">LinkedInの運用代行のページ</a>に書いています。
   </p>
 
+  <h3 id="service-training">法律事務所と大学のための研修（つらい経験をした人の話の聞き方）</h3>
+  <p>
+    法律事務所の弁護士と事務職員の方、大学の職員と教員の方のための研修です。つらい経験をした人の話の聞き方を、トラウマインフォームドケア（つらい経験の影響を考えに入れた支援）の考え方に沿ってお伝えします。参加する方に、ご自分のつらい経験を話していただくことはありません。
+  </p>
+  <ul>
+    <li><strong>料金</strong>: 90分・30人まで・オンライン ¥55,000（税込）。東京都内は、伺う形もお受けします（都内の交通費も、料金に含みます）</li>
+    <li>当日の資料（PDF）と、1枚のまとめをお渡しします。事前の打ち合わせ（オンライン・30分まで）は、料金に含みます</li>
+    <li>診断や治療はしません。個別の事件や学生の件についての判断、法律相談、資格の認定もしません</li>
+  </ul>
+  <p>
+    90分の中身、場面の見本、お申し込みの流れは、<a href="/services/training/">研修のページ</a>に書いています。
+  </p>
+
   <h2 id="for-research" class="service-group">調査・分析・引用の確認（研究者・大学院生・企業・法律事務所）</h2>
   <h3 id="academic-support">判決・文書のデータ分析と学術支援（統計・論文の点検・英文校正・翻訳）</h3>
   <p>
@@ -343,7 +382,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     </li>
   </ul>
 
-  <h2 id="for-study" class="service-group">受験・進学の指導（受験生・保護者）</h2>
+  <h2 id="for-study" class="service-group">受験・進学の指導とカウンセリング（受験生・保護者・大学院生・研究者）</h2>
   <h3 id="service-bar-exam-coaching">司法試験・予備試験・法科大学院の受験指導</h3>
   <p>
     司法試験に合格した法務博士（専門職）（東京大学）が、<strong>あなたの答案を1通ずつ読み、1対1で指導します</strong>。法学部の出身でない方、<strong>法学未修者コースの方にも対応します</strong>。大教室の講義では手の届かない答案の癖や、勉強の行き詰まりに、直接手を入れます。
@@ -418,7 +457,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
           含むもの: 先行研究マップ／指導セッション12回／研究計画書の添削12稿（追加は1稿¥11,000）／指導教員コンタクトの作法／模擬面接2回
         </li>
         <li>
-          お支払い: 研究計画書パッケージの対価は月次3回の分割前払い（第1回・第2回 各¥293,333／第3回 ¥293,334、計¥880,000）です。法律事務所向けのAI検索対策とローカルAIと、士業とFAの方のサービスを除き、ほかのサービスは着手前の一括前払いです（大学や研究機関の研究費での請求書払いを除きます。論文とデータ分析の「共通の条件」に書いています）。
+          お支払い: 研究計画書パッケージの対価は月次3回の分割前払い（第1回・第2回 各¥293,333／第3回 ¥293,334、計¥880,000）です。
         </li>
         <li>
           受付状況: 現在は初回戦略相談のみ受付中です（パッケージの新規受付は、契約書面の整備完了後に開始します。待機リストへのご登録は承ります）。
@@ -447,9 +486,21 @@ const servicesLd = buildServiceLd(serviceDefs, {
     </li>
   </ul>
 
+  <h3 id="service-counseling">カウンセリング（受験生・大学院生・研究者）</h3>
+  <p>
+    司法試験、予備試験、法科大学院の入試、大学院の入試を受ける方と、大学院生、研究者の方のためのカウンセリングです。勉強や研究が進まないときの気持ちと生活のことを、1対1でお聞きします。いまの状態と、次に何をするかを、一緒に整理します。
+  </p>
+  <ul>
+    <li><strong>料金</strong>: 60分 ¥5,500（オンライン）。1回からお申し込みいただけます。定期の課金はありません</li>
+    <li>診断や治療はしません。急ぐときの窓口ではありません</li>
+  </ul>
+  <p>
+    急ぐときの連絡先、お話しできること、しないこと、お申し込みの流れは、<a href="/services/counseling/">カウンセリングのページ</a>に書いています。
+  </p>
+
   <h2 id="how-to-order">ご依頼の流れ</h2>
   <p>
-    次の流れは、調査・分析・引用の確認・論文の点検・英文校正・翻訳と、受験・進学の指導を、前払いでご依頼いただくときのものです。法律事務所からのご依頼も同じです。大学や研究機関の請求書払いは、論文とデータ分析の共通の条件に書いています。AI検索対策の流れは<a href="/services/law-firms#how-to-order">AI検索対策のページ</a>に、ローカルAIの流れは<a href="/services/local-ai#how-to-order">ローカルAIのページ</a>に、士業とFAの方のサービスの流れは<a href="/services/linkedin#how-to-order">LinkedInの運用代行のページ</a>に書いています。
+    次の流れは、調査・分析・引用の確認・論文の点検・英文校正・翻訳と、受験・進学の指導を、前払いでご依頼いただくときのものです。法律事務所からのご依頼も同じです。大学や研究機関の請求書払いは、論文とデータ分析の共通の条件と、研修のページに書いています。AI検索対策の流れは<a href="/services/law-firms#how-to-order">AI検索対策のページ</a>に、ローカルAIの流れは<a href="/services/local-ai#how-to-order">ローカルAIのページ</a>に、士業とFAの方のサービスの流れは<a href="/services/linkedin#how-to-order">LinkedInの運用代行のページ</a>に、カウンセリングの流れは<a href="/services/counseling#how-to-order">カウンセリングのページ</a>に、研修の流れは<a href="/services/training#how-to-order">研修のページ</a>に書いています。
   </p>
   <p>
     <a href="/contact">お問い合わせ</a> → <strong>無料見積（通常1〜2営業日）</strong> → お見積りへのご合意 → お支払い（前払い） → ご入金の確認でご契約成立 → 着手 → 納品 → <strong>軽微な修正1回無料</strong>
@@ -460,7 +511,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>お問い合わせ・お見積りは無料です。</li>
     <li>キャンセル・返金・中途解約の条件の要約は、見積書に記載します。くわしい条件は、<a href="/legal">特定商取引法に基づく表記</a>の「キャンセル・返金」の欄にあります。</li>
-    <li>お支払い: 銀行振込（国内）／海外送金 Wise（USD・EUR・GBP・SGD対応）／中国のお客様: Alipay・WeChat Pay（順次対応）／クレジットカード（準備中。司法試験・予備試験・法科大学院の受験指導の、答案添削と個別指導のみ）</li>
+    <li id="payment-methods">お支払い: 銀行振込（国内）／海外送金 Wise（USD・EUR・GBP・SGD対応）／中国のお客様: Alipay・WeChat Pay（順次対応）／クレジットカード（準備中。司法試験・予備試験・法科大学院の受験指導の、答案添削と個別指導のみ）</li>
     <li>お振込・お支払い（クレジットカードを含みます）はご契約者本人名義に限ります。</li>
     <li>
       表示価格はすべて日本円の総額です（振込手数料・海外送金手数料は、ご依頼者のご負担です）。当方は適格請求書発行事業者ではないため、適格請求書（インボイス）を発行することはできません。
