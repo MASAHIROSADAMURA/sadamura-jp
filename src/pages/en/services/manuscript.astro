@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 論文の点検・英文校正・翻訳の頁の英語版。中身は /services/manuscript と同じ（額・条件も同じにする）。
 const title = "Paper Check, Editing, and Translation | Masahiro Sadamura";
 const description =
-  "Pre-submission paper check: logic, statistical reporting, whether the references exist (up to 30), and English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
+  "Pre-submission paper check: logic, statistical reporting, whether up to 30 references in English or Japanese exist, and English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -37,8 +37,8 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Can you issue a quote, a delivery note, an invoice, and a receipt?",
-    "a": "Yes. I cannot issue a Japanese qualified invoice (適格請求書), because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included).",
-    "aHtml": "Yes. I cannot issue a Japanese qualified invoice (<span lang=\"ja\">適格請求書</span>), because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included)."
+    "a": "Yes. I cannot issue a Japanese qualified invoice (適格請求書), because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included). Bank and international transfer fees are not included.",
+    "aHtml": "Yes. I cannot issue a Japanese qualified invoice (<span lang=\"ja\">適格請求書</span>), because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included). Bank and international transfer fees are not included."
   }
 ];
 const faqLd = {
@@ -196,7 +196,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ol>
     <li>First email: Please tell me the service you need (check, editing, or translation). Please also tell me the word or character count and your preferred delivery date. For a paper check, please also tell me the number of references. Please do not send the paper yet. I will tell you when and how to send it</li>
     <li>Quote: I tell you the total and the deadline. If I cannot take the work right away, the quote also tells you when I can</li>
-    <li>Contract: The contract starts when you have accepted the quote and I confirm your payment. A university or a research institution may pay by invoice. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order</li>
+    <li>Contract: The contract starts when you have accepted the quote and I confirm your payment. A university or a research institution may pay by invoice if it makes the contract and pays from research funds. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order</li>
     <li>Report: I deliver the report in about 14 days. I count from the day when the contract has started and I have your paper. You can also show the report to your supervisor and your co-authors</li>
     <li>Second check: Please send me the revised paper within 2 months of the day I deliver the report. I check it within the number of days stated in the quote. I count from the day I receive it</li>
   </ol>
@@ -235,7 +235,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     To order, please use the <a href="/en/contact">contact page</a>. In your first email, please tell me the service you need, the word or character count, and your preferred delivery date. For a paper check, please also tell me the number of references. Please do not send the paper yet.
   </p>
   <p>
-    <a href="/en/contact">Inquiry</a> → free quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one round of minor revisions (free).
+    <a href="/en/contact">Inquiry</a> → free quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one free round of minor changes to the work I deliver, such as the report.
   </p>
   <ul>
     <li>Inquiries and quotes are free</li>

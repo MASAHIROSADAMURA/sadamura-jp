@@ -29,7 +29,7 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Do I need to keep ordering?",
-    "a": "No. Each review or session is a separate order. There are no recurring charges."
+    "a": "No. You can order just one review or one session. There are no recurring charges."
   },
   {
     "q": "How many days does an answer review take?",
@@ -53,7 +53,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Coaching for the Bar Exam, Preliminary Exam, and Law School',
     serviceType: 'Bar exam coaching',
     description:
-      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. It includes answer review, short-answer preparation, and study planning. I also welcome people who did not major in law. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
+      'I offer one-on-one coaching for the Japanese bar examination. I hold a J.D. (University of Tokyo) and have passed the exam. The coaching also covers the preliminary examination, law school entrance examinations, and law school term examinations. You can order answer reviews and one-on-one sessions separately. Sessions can cover short-answer questions and study planning. I also welcome people who did not major in law. Candidates via the preliminary examination and repeat takers are especially welcome. Coaching is in Japanese.',
     offers: [
       { name: 'Answer review (one answer)', price: '2200', description: 'Answer review: ¥2,200 per answer' },
       { name: 'One-on-one session (60 min)', price: '5500', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥5,500' }
@@ -109,7 +109,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>The same fee applies to answers for the bar exam, the preliminary exam, law school entrance exams, and term exams. Start with a single answer</li>
     <li>For the three-year course entrance exam, one short essay counts as one answer</li>
-    <li>Each review or session is a separate order. There are no recurring charges</li>
+    <li>You can order just one review or one session. There are no recurring charges</li>
   </ul>
   <h2 id="for-beginners">If law is new to you</h2>
   <p>
@@ -146,14 +146,14 @@ const servicesLd = buildServiceLd(serviceDefs, {
     For an answer in a law subject, I check these five points.
   </p>
   <ol>
-    <li>Does it answer the question? Does the conclusion match what the question asks? For example, the question asks whether a person "can assert" a right. Does the answer end with "The contract is valid"?</li>
+    <li>Does it answer the question? Does the conclusion match what the question asks? For example, the question asks whether a person "can assert" a right. An answer that only says "The contract is valid" does not answer this question.</li>
     <li>Does it cite the articles? Does the answer cover every relevant article and give the article number? Does it say "under Article 177 of the Civil Code," and not just "under the provisions of the Civil Code"?</li>
     <li>Does it give the right meaning of the words? Does the answer say what the words of the article mean, in line with case law? Before it says that someone "is not a third party," does it say who a "third party" is?</li>
     <li>Does it apply the law to the facts? Does the answer only copy the facts from the question? Or does it also say why the facts fit the meaning of the words?</li>
     <li>Order and length: Does the answer give more space to the important points? Can you finish that length within the time limit? Does the answer give only two or three lines to the main issue?</li>
   </ol>
   <p>
-    For both law answers and short essays, <strong>I focus on one reason your score is not rising</strong>. I do not return your answer full of red marks. Instead, I show you <strong>what to change in your next answer</strong>. One point is easier to check in your next answer than a long list of points.
+    For both law answers and short essays, <strong>I focus on one point in your answer that may be costing you marks</strong>. I do not return your answer full of red marks. Instead, I show you <strong>what to change in your next answer</strong>. One point is easier to check in your next answer than a long list of points.
   </p>
   <h2 id="sample">Sample review</h2>
   <p>
@@ -195,7 +195,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     In general, it does not matter whether the person knew of the first sale (<a href="https://www.courts.go.jp/hanrei/53828/detail2/index.html" target="_blank" rel="noopener">Supreme Court, judgment of December 21, 1965</a>). Mere knowledge is seen as within the range of free competition. However, some people fall outside the meaning of "third party." They knew of the first sale. In addition, it would be against good faith for them to assert the lack of registration. Such a person is called a <span lang="ja">背信的悪意者</span> (haishinteki akuisha). This comes from <a href="https://www.courts.go.jp/hanrei/54084/detail2/index.html" target="_blank" rel="noopener">a Supreme Court judgment of August 2, 1968</a>. In that case, the second buyer knew that someone else had bought the land first. The second buyer took advantage of the lack of registration. The aim was to sell the land to the first buyer at a high price. The Court treated the second buyer as such a person.
   </p>
   <p>
-    C only knew of the first sale, so C is a "third party." B cannot assert ownership against C.
+    C bought the same land and only knew of the first sale. So C is a "third party," and B cannot assert ownership against C.
   </p>
   <p>
     What to change in your next answer: The conclusion may come to you first. Even so, please write in this order: the words of the article, their meaning, the application to the facts, and the conclusion. Use the fact that C "knew" after you write the meaning of the words.
@@ -241,7 +241,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>Bank and international transfer fees are not included, so please pay them yourself</li>
     <li>When you reply to my quote, I ask if I may send you a notice by email. The notice says that I have accepted your order and received your payment (Specified Commercial Transactions Act, Art. 13, para. 2)</li>
     <li>The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page. A summary of the cancellation, refund, and mid-term termination terms is set out in the quote. The full terms are in the cancellation and refund section of the <a href="/legal#cancellation" hreflang="ja">legal disclosures (Japanese)</a></li>
-    <li>You may cancel for your own reasons. You will get a full refund of my fee if I have not started the work. If I have started, you pay for the work I have done, and I return the rest of your payment. After I return a reviewed answer, or after a session has ended, there is generally no refund. My review or session may have an error, or it may not be what we agreed on. Then I will correct it, or do the necessary part again, for free. This does not count as the round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score alone does not count as a problem</li>
+    <li>You may cancel for your own reasons. You will get a full refund of my fee if I have not started the work. The quote tells you what counts as the start. If I have started, you pay for the work I have done, and I return the rest of your payment. After I return a reviewed answer, or after a session has ended, there is generally no refund. My review or session may have an error, or it may not be what we agreed on. Then I will correct it, or do the necessary part again, for free. This does not count as the round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score alone does not count as a problem</li>
   </ul>
 
   <h2 id="faq">Frequently asked questions</h2>
