@@ -120,6 +120,9 @@ const personDetails = {
     'Explainable AI',
     'Law and Psychology',
     'Mixed-Methods Research',
+    'Hindsight Bias',
+    'Business Judgment Rule',
+    'Acceptance of AI Advice',
     // The words of the profile page (ja).
     '法心理学',
     '法と心理学',
@@ -130,7 +133,11 @@ const personDetails = {
     '判決文の自然言語処理',
     '説明可能 AI（SHAP）',
     '混合研究法',
-    '中小企業の第三者承継（中小 M&A）'
+    '中小企業の第三者承継（中小 M&A）',
+    '後知恵バイアス',
+    '経営判断原則',
+    '取締役の責任',
+    'AI の助言の受容'
   ],
   knowsLanguage: ['ja', 'en', 'zh'],
   alumniOf: [
@@ -166,8 +173,9 @@ const websiteLd = {
   usageInfo: siteOrigin + '/about/'
 };
 
-// The page itself, on the pages that are about one thing: the person (profile) or
-// the list of articles (publications). `mainEntity` says what that thing is.
+// The page itself, on the pages that are about one thing: the person (profile, and
+// research, which says what the person studies) or the list of articles
+// (publications). `mainEntity` says what that thing is.
 const pageLd = (type: string, main: object) => ({
   '@context': 'https://schema.org',
   '@type': type,
@@ -180,6 +188,22 @@ const pageLd = (type: string, main: object) => ({
   ...(lastModified ? { dateModified: lastModified } : {}),
   ...main
 });
+// The research page: the subjects of its three questions, in the words of its
+// description, and the papers it names (keys in data/papers.bib).
+const researchTopics = [
+  '被告人の福祉的支援の情報と量刑',
+  '取締役の責任の判決と後知恵バイアス',
+  '経営者とAIの助言'
+];
+const researchPapers = [
+  'sadamura2026_jadh26_proceedings',
+  'mukai2025emotional',
+  'mukai2024personality_individuation',
+  'ioku2027regimes',
+  'mukai2026seishonen',
+  'mukai2024sexes',
+  'mukai2023jiess'
+];
 let mainPageLd: object | null = null;
 if (section === '/profile') {
   mainPageLd = pageLd('ProfilePage', { mainEntity: self });
@@ -195,6 +219,16 @@ if (section === '/profile') {
       itemListElement: articles.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item }))
     }
   });
+} else if (section === '/research') {
+  const papers = (await getCollection('papers'))
+    .map((entry) => entry.data)
+    .filter((paper) => researchPapers.includes(paper.key));
+  mainPageLd = pageLd('WebPage', {
+    about: researchTopics.map((name) => ({ '@type': 'Thing', name })),
+    author: self,
+    mainEntity: self,
+    citation: peerReviewedArticlesLd(papers, lang, siteOrigin, self)
+  });
 }
 
 // BreadcrumbList — derived from the canonical path. The home page omits
@@ -202,6 +236,7 @@ if (section === '/profile') {
 const segments = pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
 const segmentLabels: Record<string, Record<Lang, string>> = {
   profile:      { ja: 'プロフィール',   en: 'Profile',        zh: '简历' },
+  research:     { ja: '研究',           en: 'Research',       zh: '研究' },
   publications: { ja: '研究業績',       en: 'Publications',   zh: '研究业绩' },
   resources:    { ja: '研究リソース',   en: 'Resources',      zh: '研究资源' },
   contact:      { ja: '連絡先',         en: 'Contact',        zh: '联系' },
@@ -307,7 +342,7 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 <!-- JSON-LD: WebSite -->
 <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
 
-<!-- JSON-LD: ProfilePage / CollectionPage (profile and publications only) -->
+<!-- JSON-LD: ProfilePage / CollectionPage / WebPage (profile, publications and research only) -->
 {mainPageLd && (
   <script is:inline type="application/ld+json" set:html={JSON.stringify(mainPageLd)} />
 )}

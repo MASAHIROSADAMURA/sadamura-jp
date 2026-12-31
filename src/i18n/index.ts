@@ -35,6 +35,7 @@ const dictionaries: Record<Lang, Record<string, string>> = { ja, en, zh };
 export const routeLocales: Record<string, readonly Lang[]> = {
   '/': ['ja', 'en', 'zh'],
   '/profile': ['ja', 'en', 'zh'],
+  '/research': ['ja'],
   '/publications': ['ja', 'en'],
   '/resources': ['ja', 'en'],
   '/contact': ['ja', 'en', 'zh'],
