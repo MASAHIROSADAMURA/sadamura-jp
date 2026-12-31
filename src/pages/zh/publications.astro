@@ -22,10 +22,10 @@ const topics = [...new Set(papers.flatMap((p) => p.topics))].sort();
 ---
 
 <BaseLayout
-  title="研究业绩（论文・学会报告・著作） | 贞村真宏"
-  description="贞村真宏的论文、学会报告、著作一览。同行评审论文23篇（截至2026年12月）。领域为法与心理学、量刑判断、福利支持、判决书的自然语言处理。"
+  title="论文与学术会议报告（贞村真宏） | 法与心理学"
+  description="贞村真宏的论文、学术会议报告、著作一览。同行评审论文23篇（截至2026年12月）。领域为法与心理学、量刑判断、福利支持、判决书的自然语言处理。"
 >
-  <h1>研究业绩</h1>
+  <h1>论文与学术会议报告</h1>
 
   <p>
     研究的内容，写在<a href="/zh/research">研究</a>页面上，分为三个问题和其他研究者为首位作者的合作研究。题目、作者、刊名用原文。
@@ -34,7 +34,7 @@ const topics = [...new Set(papers.flatMap((p) => p.topics))].sort();
     最新的一览，也可以在<a href="https://researchmap.jp/sadamuramasahiro" rel="noopener external" target="_blank">researchmap</a>和<a href="https://orcid.org/0009-0008-2248-4583" rel="noopener external" target="_blank">ORCID</a>上确认。下面有一部分PDF存放在researchmap上，在日本以外的地方有时打不开。打不开时，请使用DOI的链接，或通过<a href="/zh/contact">联系方式</a>索取。
   </p>
 
-  <section class="pub-filters" aria-label="业绩的筛选">
+  <section class="pub-filters" aria-label="筛选">
     <div class="pub-filters__group" role="group" aria-label={t('pub.filter.type')}>
       <strong>{t('pub.filter.type')}</strong>
       <button data-filter="type" data-value="all" aria-pressed="true">{t('pub.filter.all')}</button>

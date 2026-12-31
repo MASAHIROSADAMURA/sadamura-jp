@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // AIが挙げた引用の確認の頁の中国語版。中身は /services/citation-check と同じ（額・条件も同じにする）。
 const title = "AI回答引用核实：对照原典确认日本判例・文献是否真实存在 | 贞村真宏";
 const description =
-  "逐条核实ChatGPT等AI给出的日本判例、法条与日语学术文献是否真实存在。引用5条以内33,000日元；仅凭在线核查时3个工作日交付。";
+  "逐条核实ChatGPT等AI给出的日本判例、法条与日语学术文献是否真实存在。引用5条以内33,000日元，其中仅凭在线核查即可报告结果的，3个工作日交付。";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -85,7 +85,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     ChatGPT等生成式AI给出的判例、法条和文献是否真实存在，本站<strong>逐条查找，并翻开原典核实</strong>，把结果写成报告交给您。价格为<strong>引用5条以内33,000日元</strong>（含税）。引用在5条以内、且仅凭在线核查即可报告结果的委托，自确认到款后的下一个工作日起3个工作日以内交付。需要查阅纸质资料，或引用超过5条时，交付期在报价单中告知。全部由研究判决文书分析的贞村真宏一人负责。
   </p>
   <p>
-    接受律师、律师事务所的行政部门、企业法务、研究者和出版社编辑的委托。核实的对象是日本的判例与法条、日语学术文献（论文、书籍、判例评释、立案担当者解说等）。只有纸质版的资料，到国立国会图书馆等处调阅原典核实。能够确认原典的引用，注明资料的所在信息。来稿直接引用了原文的，还会写出该处的原文。未能查阅原典的引用，写明查过哪些地方，以及可继续追查的途径。
+    接受律师、律师事务所的行政部门、企业法务、研究者和出版社编辑的委托。核实的对象是日本的判例与法条、日语学术文献（论文、书籍、判例评释、法律起草人员撰写的解说等）。只有纸质版的资料，到国立国会图书馆等处调阅原典核实。能够确认原典的引用，注明资料的所在信息。来稿直接引用了原文的，还会写出该处的原文。未能查阅原典的引用，写明查过哪些地方，以及可继续追查的途径。
   </p>
   <p>
     本人已通过日本司法考试（<span lang="ja">司法試験</span>），但不是律师。核实的范围仅限于引用是否真实存在、是否与原典一致。不提供针对具体案件的法律意见（日本《<span lang="ja">弁護士法</span>》〔律师法〕第72条）。
@@ -97,7 +97,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <h3>核实的内容</h3>
   <ul>
     <li>是否存在：所列的判例、法条、文献是否真实存在</li>
-    <li>书目信息：判例看法院（日文称“裁判所”）、裁判日期、案号（事件番号）、刊载刊物；法条看法令名称与条、项、号；文献看作者、题目、刊名或书名、卷号、页码、出版年份。核对这些是否与原典一致</li>
+    <li>书目信息：判例看法院（日文称“裁判所”）、裁判日期、案号（事件番号）、刊载刊物；法条看法令名称与条、项、号；文献看作者、题目、刊名或书名、卷号、期号、页码、出版年份。核对这些是否与原典一致</li>
     <li>引用的文字：原稿中引用的句子，原典正文里有没有，有没有出入。找得到的，<strong>摘录该处的原文给您</strong>；找不到的，如实报告</li>
   </ul>
   <h3>不核实的内容</h3>
@@ -126,16 +126,16 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><td data-label="编号">1</td><td data-label="AI给出的引用">○○高等裁判所 令和○年○月○日判决（令和○年(<span lang="ja">ネ</span>)第○号）</td><td data-label="核查的地方">裁判所网站的判例检索（按案号检索）、判决全文</td><td data-label="结果">存在・一致</td><td data-label="原文的相应段落">在“<span lang="ja">当裁判所の判断</span>”（本院的判断）小标题之下，判决书第○页第○行起（摘录原文）</td><td data-label="所在信息">判例检索中该页面的网址</td></tr>
         <tr><td data-label="编号">2</td><td data-label="AI给出的引用">最高裁判所 平成○年○月○日判决（平成○年(受)第○号）</td><td data-label="核查的地方">判例检索中的判决全文、判例集的相应页</td><td data-label="结果">存在，但引用的文字不符（通读判决全文核对，未找到该句）</td><td data-label="原文的相应段落">无</td><td data-label="所在信息">判例检索的网址，判例集的卷、号、页</td></tr>
         <tr><td data-label="编号">3</td><td data-label="AI给出的引用">○○法 第○条第○项</td><td data-label="核查的地方">e-Gov法令检索（核实当日的条文）</td><td data-label="结果">存在・一致</td><td data-label="原文的相应段落">第○条第○项全文</td><td data-label="所在信息">e-Gov法令检索的网址</td></tr>
-        <tr><td data-label="编号">4</td><td data-label="AI给出的引用">作者A《（论文题目）》○○杂志12卷3号45页（20XX年）</td><td data-label="核查的地方">CiNii Research、该刊的目录与正文</td><td data-label="结果">书目信息有误（正确的是13卷2号101页）</td><td data-label="原文的相应段落">原稿没有直接引用原文，因此只核实了是否存在与书目信息</td><td data-label="所在信息">该刊页面的网址、藏馆与索书号</td></tr>
+        <tr><td data-label="编号">4</td><td data-label="AI给出的引用">作者A《（论文题目）》○○杂志12卷3号45页（20XX年）</td><td data-label="核查的地方">CiNii Research、该刊的目录与正文</td><td data-label="结果">书目信息有误（正确的是13卷2号101页）</td><td data-label="原文的相应段落">原稿没有直接引用原文，因此只核实了该文献是否存在，以及书目信息是否准确</td><td data-label="所在信息">该刊页面的网址、藏馆与索书号</td></tr>
         <tr><td data-label="编号">5</td><td data-label="AI给出的引用">作者B《（书名）》（○○社，20XX年）○页</td><td data-label="核查的地方">国立国会图书馆检索（<span lang="ja">国立国会図書館サーチ</span>）、CiNii Research</td><td data-label="结果">无法确认</td><td data-label="原文的相应段落">无</td><td data-label="所在信息">可继续追查的途径（藏馆、付费数据库、远程复印等）</td></tr>
       </tbody>
     </table>
   </div>
   <ul>
-    <li>存在・一致：翻开原典核对，书目信息与引用的文字都相符。没有附引文的引用，只核实是否存在与书目信息，并注明这一点</li>
+    <li>存在・一致：翻开原典核对，书目信息与引用的文字都相符。没有附引文的引用，只核实是否真实存在，以及书目信息是否准确，并注明这一点</li>
     <li>存在，但引用的文字不符：原典真实存在，书目信息也相符。引用的句子在原典中找不到，或与原典的句子不同。不同的，把原典的句子并列写出</li>
-    <li>书目信息有误：原典真实存在。案号、卷号、页码、出版年份等有误，<strong>写出正确的书目信息</strong></li>
-    <li>未能查阅正文，已核实存在与书目信息：通过目录等核实了是否存在与书目信息。在已知范围内，写明哪里可以查阅正文</li>
+    <li>书目信息有误：原典真实存在。案号、卷号、期号、页码、出版年份等有误，<strong>写出正确的书目信息</strong></li>
+    <li>未能查阅正文，但通过目录等核实了真实存在，且书目信息准确。在已知范围内，写明哪里可以查阅正文</li>
     <li>无法确认：在查过的地方没有找到。不会仅因检索不到就写“不存在”。写明查过哪些地方，以及可继续追查的途径。法条方面，法令中没有该条或该项的，写明没有。所给的案号，或刊物的该卷该页上登载的是别的内容时，也写明这一事实</li>
   </ul>
   <h2 id="fees">价格与交付期（含税）</h2>
@@ -183,13 +183,14 @@ const servicesLd = buildServiceLd(serviceDefs, {
     用官方的免费工具，您自己也可以核实。按所给的案号查判决，翻到刊物的该卷该页，或打开DOI指向的页面，看那里登载的是什么，这样又快又可靠。
   </p>
   <ol>
-    <li>列出来：从AI的回答中，判例要列出法院、日期、案号、刊载刊物；论文和书籍要列出作者、题目、刊名、卷号、页码、DOI</li>
-    <li>查找</li>
-  </ol>
-  <p>
-    - 判例：在裁判所网站的<a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener">判例检索</a>中，先只用案号检索。查不到时，删去案号，改用日期和法院名称重新检索。案号和日期一起输入时，只要其中一个错一个字，真实存在的判例也检索不出来。还要看案号中的符号与法院的种类是否对应。“受”是最高裁判所，“<span lang="ja">ネ</span>”是高等裁判所，“<span lang="ja">ワ</span>”主要是地方裁判所，都是民事案件的符号（裁判所的<a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">符号说明</a>）- 法条：在<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令检索</a>中选择时点后打开。收录的条文，法律和政令是2015年8月1日及之后有效的，省令等是2016年10月1日及之后有效的。条例、告示、通达没有收录。年代较早的法律和已废止的法律，可以在国立国会图书馆的<a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">日本法令索引</a>中查到制定、修改、废止的经过- 论文和书籍：论文把DOI接在 https://doi.org/ 后面打开，看题目和作者是否与引用相同。没有DOI的论文，用题目在<a href="https://cir.nii.ac.jp/" target="_blank" rel="noopener">CiNii Research</a>、<a href="https://www.jstage.jst.go.jp/browse/-char/ja" target="_blank" rel="noopener">J-STAGE</a>、<a href="https://ndlsearch.ndl.go.jp/" target="_blank" rel="noopener">国立国会图书馆检索</a>中检索；书籍用题目在国立国会图书馆检索和CiNii Research中检索。没有DOI，并不说明文献不存在
-  </p>
-  <ol>
+    <li>列出来：从AI的回答中，判例要列出法院、日期、案号、刊载刊物；论文和书籍要列出作者、题目、刊名、卷号、期号、页码、DOI</li>
+    <li>查找
+      <ul>
+        <li>判例：在裁判所网站的<a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener">判例检索</a>中，先只用案号检索。查不到时，删去案号，改用日期和法院名称重新检索。案号和日期一起输入时，只要其中一个错一个字，真实存在的判例也检索不出来。还要看案号中的符号与法院的种类是否对应。“受”是最高裁判所，“<span lang="ja">ネ</span>”是高等裁判所，“<span lang="ja">ワ</span>”主要是地方裁判所，都是民事案件的符号（裁判所的<a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">符号说明</a>）</li>
+        <li>法条：在<a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener">e-Gov法令检索</a>中选择时点后打开。收录的条文，法律和政令是2015年8月1日及之后有效的，省令等是2016年10月1日及之后有效的。条例、告示、通达没有收录。年代较早的法律和已废止的法律，可以在国立国会图书馆的<a href="https://hourei.ndl.go.jp/" target="_blank" rel="noopener">日本法令索引</a>中查到制定、修改、废止的经过</li>
+        <li>论文和书籍：论文把DOI接在 https://doi.org/ 后面打开，看题目和作者是否与引用相同。没有DOI的论文，用题目在<a href="https://cir.nii.ac.jp/" target="_blank" rel="noopener">CiNii Research</a>、<a href="https://www.jstage.jst.go.jp/browse/-char/ja" target="_blank" rel="noopener">J-STAGE</a>、<a href="https://ndlsearch.ndl.go.jp/" target="_blank" rel="noopener">国立国会图书馆检索</a>中检索；书籍用题目在国立国会图书馆检索和CiNii Research中检索。没有DOI，并不说明文献不存在</li>
+      </ul>
+    </li>
     <li>找不到时：仅凭检索不到，不能说不存在。裁判所就判例检索<a href="https://www.courts.go.jp/hanrei/setumei/index.html" target="_blank" rel="noopener">写明</a>：“<span lang="ja">すべての判決等が掲載されているわけではありません</span>”（并非所有判决等都已刊载）。国立国会图书馆的<a href="https://www.ndl.go.jp/data/sakuin" target="_blank" rel="noopener">杂志记事索引</a>（<span lang="ja">雑誌記事索引</span>）只收录选定的刊物，原则上以3页以上的文章为对象，不收录判例。请在图书馆或刊物的官方页面上，翻到所给的卷、号、页。那里登载的若是别的内容，引用不存在的嫌疑就更大</li>
     <li>找到时：核对引用的句子是否在正文中。PDF可以用引文中的短词检索。只有图像的PDF检索不出来，要用眼睛核对。判决还要看这句话是法院的判断，还是当事人的主张</li>
     <li>不要再问AI：如上述案件所示，AI有时会把不存在的东西说成真的</li>
@@ -227,7 +228,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li><strong>在心理学与法学领域发表同行评审论文23篇</strong>（截至2026年12月。含大学学报与经同行评审的会议论文集）</li>
   </ul>
   <p>
-    经历见<a href="/zh/profile">简历</a>，论文与学会报告见<a href="/zh/publications">业绩</a>。
+    经历见<a href="/zh/profile">简历</a>页面，论文与学术会议报告的一览见<a href="/zh/publications">论文与报告</a>页面。
   </p>
   <h2 id="how-to-order">如何委托</h2>
   <p>
@@ -237,7 +238,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="/zh/contact">联系（中文可）</a> → <strong>免费报价（通常1～2个工作日）</strong> → 同意报价 → 预付费用 → 确认到款后合同成立 → 着手 → 交付 → 轻微修改1次免费
   </p>
   <ul>
-    <li>邮件咨询与报价均免费</li>
+    <li>委托前的邮件咨询与报价均免费</li>
     <li>同意报价后、着手前，请一次性全额预付。律师事务所的委托也一样。付款方式见服务与价格页面的“<a href="/zh/services#terms">交易条件（要点）</a>”</li>
     <li>用大学或研究机构的研究经费付款时，请在报价之前商量付款时间、付款名义和文件的抬头</li>
     <li>根据引用的条数和是否需要纸质资料，报出价格与交付期</li>
@@ -247,7 +248,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     成批分析判决或文书的委托，见<a href="/zh/services/data-analysis">判决・文书的数据分析页面</a>。
   </p>
   <p>
-    投稿前的论文检查（逻辑、统计报告、引用是否存在、英文），见<a href="/zh/services/manuscript">论文检查页面</a>。
+    投稿前的论文审阅（逻辑、统计结果的报告方式、引用是否存在、英文），见<a href="/zh/services/manuscript">论文审阅页面</a>。
   </p>
   </KeepUnits>
 

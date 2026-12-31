@@ -123,7 +123,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       <tbody>
         <tr><td data-label="资料的类别">已公开的资料</td><td data-label="律师事务所的资料示例">法院（裁判所）公开的判例／法令，以及政府机关公布的资料／登在事务所网站上的文章</td><td data-label="AI分工的参考">有时用云端AI就够了</td></tr>
         <tr><td data-label="资料的类别">加工后可以带出所外的资料</td><td data-label="律师事务所的资料示例">从所内文书模板中去掉案件内容后的范本／改写到看不出是谁、是哪个案件的咨询笔记和提问文字／把专有名词、金额、日期等替换为代号，并且从内容上也看不出当事人和案件的合同条款</td><td data-label="AI分工的参考">能加工到这一步的，有时用云端AI就够了</td></tr>
-        <tr><td data-label="资料的类别">不能带出所外的资料</td><td data-label="律师事务所的资料示例">案件记录（起诉状、准备书面〔<span lang="ja">準備書面</span>〕、证据的复印件等）／仍留有案件内容的所内文书模板和过去的文书／咨询和会谈的录音／委托人交来的合同和公司内部资料／已向委托人承诺不带出所外的资料</td><td data-label="AI分工的参考">适合用本地AI</td></tr>
+        <tr><td data-label="资料的类别">不能带出所外的资料</td><td data-label="律师事务所的资料示例">案件记录（起诉状、向法院提交的主张书面〔<span lang="ja">準備書面</span>〕、证据的复印件等）／仍留有案件内容的所内文书模板和过去的文书／咨询和会谈的录音／委托人交来的合同和公司内部资料／已向委托人承诺不带出所外的资料</td><td data-label="AI分工的参考">适合用本地AI</td></tr>
       </tbody>
     </table>
   </div>
@@ -140,7 +140,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ol>
     <li>事务所的人员把原文书输入所内的本地AI</li>
     <li>AI找出姓名、公司名称、地址、电话号码、日期、金额、案号、银行账号等，生成替换为代号后的文字草案，以及代号与原词句的对应表。职务、当地仅此一处的设施等，即使不是姓名也可能让人看出是谁的说法，AI会做上标记</li>
-    <li>AI可能漏找，也可能漏做标记。由律师通读全文，修改从内容上能看出当事人的地方。能否带出所外，也由律师判断</li>
+    <li>AI可能漏找，也可能漏做标记。由律师通读全文，补上漏掉的地方（没有标记的地方也要核对），并修改从内容上能看出当事人或案件的地方。能否带出所外，也由律师判断</li>
     <li><strong>只有律师判断可以带出所外的文字</strong>，才在云端AI中使用</li>
     <li>云端AI返回的文字，在事务所内对照对应表，把代号换回原来的词句。原文书和对应表不带出所外</li>
   </ol>
@@ -150,12 +150,12 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <div class="table-scroll">
     <table class="stack-table">
       <thead>
-        <tr><th>位置</th><th>原文</th><th>AI的草案（［标记］为需要确认之处）</th><th>律师的修改</th></tr>
+        <tr><th>位置</th><th>原文</th><th>AI的草案（［标记］为需要确认之处；没有标记的地方也要核对）</th><th>律师的修改</th></tr>
       </thead>
       <tbody>
-        <tr><td data-label="位置">开头</td><td data-label="原文">示例观光株式会社（以下称“甲方”）与株式会社示例清扫（以下称“乙方”）订立合同如下。</td><td data-label="AI的草案（［标记］为需要确认之处）">【公司A】（以下称“甲方”）与【公司B】（以下称“乙方”）订立合同如下。</td><td data-label="律师的修改">无修改</td></tr>
-        <tr><td data-label="位置">第1条</td><td data-label="原文">甲方委托乙方清扫甲方在示例县示例町1丁目2番3号经营的设施（县内唯一的水族馆），每月支付275,000日元。</td><td data-label="AI的草案（［标记］为需要确认之处）">甲方委托乙方清扫甲方在【地址1】经营的设施（［标记］县内唯一的水族馆），每月支付【金额1】。</td><td data-label="律师的修改">删去了带标记的括号内文字。因为即使没有名称，也可能让人看出甲方是哪家公司</td></tr>
-        <tr><td data-label="位置">末尾</td><td data-label="原文">2027年4月1日　甲方 示例观光株式会社　乙方 株式会社示例清扫</td><td data-label="AI的草案（［标记］为需要确认之处）">【日期1】　甲方 【公司A】　乙方 【公司B】</td><td data-label="律师的修改">无修改</td></tr>
+        <tr><td data-label="位置">开头</td><td data-label="原文">示例观光株式会社（以下称“甲方”）与株式会社示例清扫（以下称“乙方”）订立合同如下。</td><td data-label="AI的草案（［标记］为需要确认之处；没有标记的地方也要核对）">【公司A】（以下称“甲方”）与【公司B】（以下称“乙方”）订立合同如下。</td><td data-label="律师的修改">无修改</td></tr>
+        <tr><td data-label="位置">第1条</td><td data-label="原文">甲方委托乙方清扫甲方在示例县示例町1丁目2番3号经营的设施（县内唯一的水族馆），每月支付275,000日元。</td><td data-label="AI的草案（［标记］为需要确认之处；没有标记的地方也要核对）">甲方委托乙方清扫甲方在【地址1】经营的设施（［标记］县内唯一的水族馆），每月支付【金额1】。</td><td data-label="律师的修改">删去了带标记的括号内文字。因为即使没有名称，也可能让人看出甲方是哪家公司</td></tr>
+        <tr><td data-label="位置">末尾</td><td data-label="原文">2027年4月1日　甲方 示例观光株式会社　乙方 株式会社示例清扫</td><td data-label="AI的草案（［标记］为需要确认之处；没有标记的地方也要核对）">【日期1】　甲方 【公司A】　乙方 【公司B】</td><td data-label="律师的修改">无修改</td></tr>
       </tbody>
     </table>
   </div>
@@ -281,7 +281,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>在心理学与法学领域发表同行评审论文23篇（截至2026年12月；含大学学报和经同行评审的会议论文集）</li>
   </ul>
   <p>
-    经历见<a href="/zh/profile">简历</a>页面，论文与学会报告见<a href="/zh/publications">业绩</a>页面。
+    经历见<a href="/zh/profile">简历</a>页面，论文与学术会议报告的一览见<a href="/zh/publications">论文与报告</a>页面。
   </p>
   <h2 id="how-to-order">申请流程</h2>
   <p>

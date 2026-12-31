@@ -7,7 +7,7 @@
   "nav.research": "研究",
   "nav.services": "服务",
   "nav.guide": "留学指南",
-  "nav.publications": "业绩",
+  "nav.publications": "论文与报告",
   "nav.resources": "研究资源",
   "nav.contact": "联系",
   "a11y.skipToMain": "跳转到正文",
@@ -20,7 +20,7 @@
   "pub.filter.topic": "主题",
   "pub.filter.all": "全部",
   "pub.type.article": "论文",
-  "pub.type.conference": "学会报告",
+  "pub.type.conference": "学术会议报告",
   "pub.type.other": "其他",
   "pub.type.book": "著作",
   "pub.lang.ja": "日文",
@@ -37,5 +37,5 @@
   "pub.topic.lawreview": "法律评论",
   "pub.topic.realname": "实名报道",
   "pub.topic.other": "其他",
-  "pub.empty": "没有符合条件的业绩。"
+  "pub.empty": "没有符合筛选条件的条目。"
 }

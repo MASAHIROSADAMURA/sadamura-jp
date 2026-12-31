@@ -55,7 +55,7 @@ const serviceDefs: ServiceDef[] = [
     name: '面向士业与FA的LinkedIn・个人网站代运营',
     serviceType: 'LinkedIn・个人网站代运营',
     description:
-      '每月撰写LinkedIn的投稿；选择带个人网站的方案时，也撰写个人网站的短文1篇。只发布本人确认过的文稿。还测量Google的AI搜索和ChatGPT的回答中名字如何出现，并作报告。',
+      '每月撰写LinkedIn的投稿；选择带个人网站的方案时，也撰写个人网站的短文1篇。只发布经委托人本人确认的文稿。还测量Google的AI搜索和ChatGPT的回答中名字如何出现，并作报告。',
     offers: [
       { name: 'LinkedIn和个人网站（首次）', price: '220000', description: 'LinkedIn和个人网站，首次费用：220,000日元（含税）' },
       { name: 'LinkedIn和个人网站（1个月）', price: '99000', description: 'LinkedIn和个人网站，每月费用：99,000日元（含税）' },
@@ -107,8 +107,8 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <h4>例1 税理士（虚构）</h4>
   <ul>
     <li>头衔（Headline，修改前）：税理士｜○○<span lang="ja">税理士事務所</span> 代表（意为：税理士｜○○税理士事务所 负责人）</li>
-    <li>头衔（修改后・日语）：<span lang="ja">事業承継と自社株の評価を主に扱う税理士</span>｜<span lang="ja">製造業と卸売業の、親族への引き継ぎ</span>｜大阪（意为：主要办理企业继承和自家公司股权评估的税理士｜制造业和批发业企业向亲属的交接｜大阪）</li>
-    <li>头衔（修改后・英语）：Certified public tax accountant for family business succession | Share valuation for manufacturers and wholesalers in Japan | Osaka（意为：办理家族企业继承的税理士｜为日本的制造业和批发业企业评估股权｜大阪）</li>
+    <li>头衔（修改后・日语）：<span lang="ja">事業承継と自社株の評価を主に扱う税理士</span>｜<span lang="ja">製造業と卸売業の、親族への引き継ぎ</span>｜大阪（意为：主要办理企业传承和自家公司股权评估的税理士｜制造业和批发业企业向亲属的交接｜大阪）</li>
+    <li>头衔（修改后・英语）：Certified public tax accountant for family business succession | Share valuation for manufacturers and wholesalers in Japan | Osaka（意为：办理家族企业传承的税理士｜为日本的制造业和批发业企业评估股权｜大阪）</li>
     <li>简介（About）开头的两句（修改前）：○○<span lang="ja">税理士事務所の代表です</span>。<span lang="ja">幅広い税務のご相談に、親身に対応いたします</span>。（意为：我是○○税理士事务所的负责人。各类税务问题，都会热心为您解答。）</li>
     <li>简介开头的两句（修改后・日语）：<span lang="ja">会社を子や親族に引き継ぐ経営者の方から、ご相談を受けています</span>。<span lang="ja">引き継ぎの数年前から、自社株の評価と相続税の試算をします</span>。（意为：我接受打算把公司交给子女或亲属的经营者的咨询。从交接的数年之前起，评估自家公司的股权，并试算遗产税。）</li>
     <li>简介开头的两句（修改后・英语）：I advise owners in Japan who pass their company to their family. I start valuing the shares and estimating inheritance tax several years before the handover.（意为：我为日本那些把公司交给家人的经营者提供建议。从交接的数年之前起，就开始评估股权、估算遗产税。）</li>
@@ -117,7 +117,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>头衔（修改前）：M&amp;A<span lang="ja">アドバイザー</span>｜株式会社○○（意为：M&amp;A顾问｜○○株式会社）</li>
     <li>头衔（修改后・日语）：<span lang="ja">売り手側の</span>FA｜<span lang="ja">後継者のいない中小製造業の</span>M&amp;A｜名古屋（意为：卖方的FA｜无继任者的中小制造业企业的M&amp;A｜名古屋）</li>
-    <li>头衔（修改后・英语）：Sell-side M&amp;A advisor for small manufacturers in Japan | Business succession | Nagoya（意为：面向日本小型制造业企业的卖方M&amp;A顾问｜企业继承｜名古屋）</li>
+    <li>头衔（修改后・英语）：Sell-side M&amp;A advisor for small manufacturers in Japan | Business succession | Nagoya（意为：面向日本小型制造业企业的卖方M&amp;A顾问｜企业传承｜名古屋）</li>
     <li>简介开头的两句（修改前）：<span lang="ja">中小企業の</span>M&amp;A<span lang="ja">を支援しています</span>。<span lang="ja">豊富な経験と幅広いネットワークで、最適なお相手をご紹介します</span>。（意为：我们为中小企业的M&amp;A提供支持。凭借丰富的经验和广泛的人脉，为您介绍最合适的对象。）</li>
     <li>简介开头的两句（修改后・日语）：<span lang="ja">製造業の中小企業で、後継者がいないために会社の売却を考えている経営者の方に、助言をしています</span>。<span lang="ja">売り手の側だけに付き、買い手からは報酬を受け取りません</span>。（意为：我为制造业中小企业里因为没有继任者而考虑出售公司的经营者提供建议。只站在卖方一边，不从买方收取报酬。）</li>
     <li>简介开头的两句（修改后・英语）：I advise owners of small manufacturing companies in Japan who have no successor. I work only for the seller, and I take no fee from the buyer.（意为：我为日本没有继任者的小型制造业企业的经营者提供建议。只为卖方工作，不从买方收取费用。）</li>
@@ -134,11 +134,11 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>LinkedIn的帖子（日语）：<span lang="ja">自社株の評価は、引き継ぎの何年前から始めるとよいか</span>（意为：自家公司股权的评估，从交接的几年前开始比较合适）</li>
     <li>LinkedIn的帖子（英语）：When should a family company start to plan its handover?（意为：家族企业应当从什么时候开始规划交接）</li>
-    <li>个人网站的文章（附个人网站的方式）：<span lang="ja">事業承継のはじめの相談で、税理士がお聞きする5つのこと</span>（意为：企业继承的初次咨询中，税理士会问的5件事）</li>
+    <li>个人网站的文章（附个人网站的方式）：<span lang="ja">事業承継のはじめの相談で、税理士がお聞きする5つのこと</span>（意为：企业传承的初次咨询中，税理士会问的5件事）</li>
   </ul>
   <h3>每月1页的报告</h3>
   <p>
-    每月10日之前，交付上一个月的报告书。下面是样本。
+    最迟于每月10日，交付上一个月的报告书。下面是样本。
   </p>
   <h4>20XX年○月的报告（样本；附个人网站的方式；提问和数字均为虚构）</h4>
   <ul>
@@ -151,7 +151,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>提出的问题</th><th>Google的AI搜索（上个月 → ○月）</th><th>ChatGPT（上个月 → ○月）</th><th>○月的回答中列为出处的页面</th></tr>
       </thead>
       <tbody>
-        <tr><td data-label="提出的问题">请告诉我大阪熟悉企业继承的税理士</td><td data-label="Google的AI搜索（上个月 → ○月）">未出现 → 未出现</td><td data-label="ChatGPT（上个月 → ○月）">未出现 → 出现</td><td data-label="○月的回答中列为出处的页面">个人网站的介绍页面</td></tr>
+        <tr><td data-label="提出的问题">请告诉我大阪熟悉企业传承的税理士</td><td data-label="Google的AI搜索（上个月 → ○月）">未出现 → 未出现</td><td data-label="ChatGPT（上个月 → ○月）">未出现 → 出现</td><td data-label="○月的回答中列为出处的页面">个人网站的介绍页面</td></tr>
         <tr><td data-label="提出的问题">有没有可以咨询自家公司股权评估的税理士</td><td data-label="Google的AI搜索（上个月 → ○月）">未出现 → 未出现</td><td data-label="ChatGPT（上个月 → ○月）">未出现 → 未出现</td><td data-label="○月的回答中列为出处的页面">无</td></tr>
         <tr><td data-label="提出的问题">（您的姓名）是一位怎样的税理士</td><td data-label="Google的AI搜索（上个月 → ○月）">出现 → 出现</td><td data-label="ChatGPT（上个月 → ○月）">出现 → 出现</td><td data-label="○月的回答中列为出处的页面">LinkedIn、个人网站</td></tr>
       </tbody>
@@ -180,9 +180,9 @@ const servicesLd = buildServiceLd(serviceDefs, {
     仅LinkedIn的方式持续6个月时，首次费用55,000日元，加上每月55,000日元的6个月份（330,000日元），合计385,000日元。
   </p>
   <ul>
-    <li>首次费用，请在开始之前支付。每月的费用，从初次交付帖子文稿的月份起计收，付款期限是其前一个月的最后一天。开始的月份，定在来得及按这一期限付款的月份，并写在报价单上。个人网站的发布晚于该月份时如何进行，也写在报价单上</li>
+    <li>首次费用，请在开始之前支付。每月的费用，从初次交付帖子文稿的月份起计收，最迟于前一个月的最后一天支付。开始的月份，定在来得及按这一期限付款的月份，并写在报价单上。个人网站的发布晚于该月份时如何进行，也写在报价单上</li>
     <li>制作个人网站时，作为域名费（每年约1,700～3,400日元）等实际费用，开始时预收10,000日元。每年告知一次余额，合同结束时附明细结算</li>
-    <li>没有固定期限，<strong>可以随时停止</strong>。停止当月的工作做到最后，并收取该月的费用。下一个月起不再收费。在每月的费用开始计收之前停止的，只结算首次费用。已预先收取下一个月以后的费用的，予以退还</li>
+    <li>没有固定期限，<strong>可以随时停止</strong>。停止当月的工作做到最后，并收取该月的费用。下一个月起不再收费。在每月的费用开始计收之前停止的，只结算首次费用。已预先收取的下一个月及以后各月的费用，予以退还</li>
     <li><strong>费用为固定金额</strong>，不与来询的件数挂钩</li>
     <li>不承接发送人脉邀请、发送私信，以及图片和视频的制作</li>
   </ul>
@@ -191,7 +191,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>测量：用Google的AI搜索和ChatGPT，测量您的姓名目前如何出现</li>
     <li>撰写个人资料的文案：用日语和英语撰写，在确认首次费用到款后14日以内交付</li>
     <li>制作个人网站（附个人网站的方式）：文稿在首次费用确认到款、且资料齐备之后，1个月以内交付</li>
-    <li>撰写并发布每月的文稿：每月10日之前，交付当月的文稿和上一个月的报告书。最后一个月的报告书，在下一个月的10日之前交付</li>
+    <li>撰写并发布每月的文稿：最迟于每月10日，交付当月的文稿和上一个月的报告书。最后一个月的报告书，最迟于下一个月的10日交付</li>
   </ol>
   <p>
     请您做的事如下。
@@ -208,11 +208,11 @@ const servicesLd = buildServiceLd(serviceDefs, {
     发布方式<strong>可以二选一</strong>，费用相同。
   </p>
   <ul>
-    <li>由本人发布的方式：帖子由本人通过您连接到LinkedIn的定时发布服务发布。使用哪种服务、本人可以进行哪些操作，在签约之前告知。本人<strong>不接收您的LinkedIn密码</strong>。请每2个月重新连接一次。授权可以随时取消</li>
+    <li>由贞村代为发布的方式：帖子由贞村通过您连接到LinkedIn的定时发布服务发布。使用哪种服务、贞村可以进行哪些操作，在签约之前告知。本人<strong>不接收您的LinkedIn密码</strong>。请每2个月重新连接一次。授权可以随时取消</li>
     <li>由您自己发布的方式：每月2次，由您自己粘贴文稿。这种情况下，不需要连接定时发布服务</li>
   </ul>
   <p>
-    由本人发布的方式，有可能被视为违反LinkedIn的<a href="https://www.linkedin.com/legal/user-agreement" target="_blank" rel="noopener">用户协议</a>。账号的使用可能受到限制，也不能排除限制一直不被解除的可能。受到限制或授权被取消时，本人停止已预约的帖子，再与您商量之后如何进行。
+    由贞村代为发布的方式，有可能被视为违反LinkedIn的<a href="https://www.linkedin.com/legal/user-agreement" target="_blank" rel="noopener">用户协议</a>。账号的使用可能受到限制，也不能排除限制一直不被解除的可能。受到限制或授权被取消时，本人停止已预约的帖子，再与您商量之后如何进行。
   </p>
   <h2 id="rules">与广告规定的对照表</h2>
   <p>
@@ -249,7 +249,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>在心理学与法学领域发表同行评审论文23篇（截至2026年12月；含大学学报和经同行评审的会议论文集）</li>
   </ul>
   <p>
-    经历见<a href="/zh/profile">简历</a>页面，论文与学会报告见<a href="/zh/publications">业绩</a>页面。本人的LinkedIn（英文与日文）：<a href="https://www.linkedin.com/in/masahiro-sadamura-jd-472513239" rel="me noopener" target="_blank">LinkedIn</a>。
+    经历见<a href="/zh/profile">简历</a>页面，论文与学术会议报告的一览见<a href="/zh/publications">论文与报告</a>页面。本人的LinkedIn（英文与日文）：<a href="https://www.linkedin.com/in/masahiro-sadamura-jd-472513239" rel="me noopener" target="_blank">个人主页</a>。
   </p>
   <h2 id="how-to-order">申请流程</h2>
   <p>
