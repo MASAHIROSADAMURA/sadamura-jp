@@ -162,6 +162,11 @@ h3 {
   margin: 2em 0 0.75em;
 }
 
+/* 日本語の小見出しは、語の途中で折らない */
+:lang(ja) h3 {
+  word-break: auto-phrase;
+}
+
 h4 {
   font-size: 1rem;
   margin: 1.5em 0 0.5em;
