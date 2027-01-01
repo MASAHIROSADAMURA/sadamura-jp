@@ -7,7 +7,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 論文の点検・英文校正・翻訳の頁の英語版。中身は /services/manuscript と同じ（額・条件も同じにする）。
 const title = "Paper Check, Editing, and Translation | Masahiro Sadamura";
 const description =
-  "Pre-submission paper check: logic, statistical reporting, whether up to 30 references in English or Japanese exist, and English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
+  "Pre-submission paper check: logic, statistical reporting, whether up to 30 sources exist (works in English or Japanese, and Japanese court decisions and laws), and English. ¥88,000 (up to 5,000 English words or 20,000 Japanese characters).";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -54,7 +54,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Pre-submission paper check, academic English editing, and academic translation',
     serviceType: 'Paper check, English editing, and translation',
     description:
-      'I check a paper before you submit it. I check the logic, the statistical reporting, whether the references exist (up to 30, in English or Japanese; Japanese court decisions and articles of statutes also count), and the English. You receive a report that shows what to fix and in what order. I also accept academic English editing (from ¥80,000) and Japanese–English academic translation (from ¥15 per character of the Japanese paper).',
+      'I check a paper before you submit it. I check the logic, the statistical reporting, whether up to 30 sources exist (works in English or Japanese, and Japanese court decisions and laws), and the English. You receive a report that shows what to fix and in what order. I also accept academic English editing (from ¥80,000) and Japanese–English academic translation (from ¥15 per character of the Japanese paper).',
     offers: [
       { name: 'Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters)', price: '88000', description: 'Pre-submission paper check, up to 5,000 English words or 20,000 Japanese characters, about 14 days from the day when the contract has started and I have received the paper: ¥88,000 (tax included). The fee includes one check of the revised paper, if you send it within 2 months of the day I deliver the report' },
       { name: 'Academic English editing (1 paper, about 5,000 words)', price: '80000', from: true, description: 'Academic English editing, 1 paper of about 5,000 words: from ¥80,000 (tax included)' },
@@ -85,7 +85,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="#checkpoints">What I check</a> / <a href="#differences">Check, editing, or translation</a> / <a href="#sample">Sample report</a> / <a href="#fees">Fees and time</a> / <a href="#steps">Steps</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
   </p>
   <p>
-    I check your paper before you submit it. I check the logic, the statistical reporting, and the English. I also check whether the references exist (up to 30, in English or Japanese; Japanese court decisions and articles of statutes also count). Then I give you a report. The report shows what to fix and in what order. I accept papers in law, psychology, and the social sciences from graduate students, researchers, and practitioners. The fee is <strong>¥88,000</strong> (tax included; up to 5,000 English words or 20,000 Japanese characters). The check takes about 14 days. I count from the day when the contract has started and I have your paper. I am Masahiro Sadamura, a researcher. I have 23 peer-reviewed publications, and I have reviewed for an international journal. I do all the work myself.
+    I check your paper before you submit it. I check the logic, the statistical reporting, and the English. I also check whether up to 30 sources exist (works in English or Japanese, and Japanese court decisions and laws). Then I give you a report. The report shows what to fix and in what order. I accept papers in law, psychology, and the social sciences from graduate students, researchers, and practitioners. The fee is <strong>¥88,000</strong> (tax included; up to 5,000 English words or 20,000 Japanese characters). The check takes about 14 days. I count from the day when the contract has started and I have your paper. I am Masahiro Sadamura, a researcher. I have 23 peer-reviewed publications, and I have reviewed for an international journal. I do all the work myself.
   </p>
   <p>
     I check papers in English and papers in Japanese. Within 2 months of the day I deliver the report, you can send me the revised paper. <strong>I check it once more at no extra fee</strong>. I also offer academic English editing (from ¥80,000). In editing, I correct the English itself. I also offer academic translation from Japanese into English (from ¥15 per character of the Japanese paper). I do these two services myself as well.
@@ -123,7 +123,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       <tbody>
         <tr><td data-label="">When to choose it</td><td data-label="Pre-submission paper check">You want to know what to fix before you submit</td><td data-label="Academic English editing">You want me to correct the English</td><td data-label="Academic translation (Japanese to English)">You want to put a Japanese paper into English</td></tr>
         <tr><td data-label="">Your paper</td><td data-label="Pre-submission paper check">A paper in English or Japanese</td><td data-label="Academic English editing">A paper in English</td><td data-label="Academic translation (Japanese to English)">A paper in Japanese</td></tr>
-        <tr><td data-label="">What I do</td><td data-label="Pre-submission paper check">I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether the references exist (up to 30, in English or Japanese; Japanese court decisions and articles of statutes also count)</td><td data-label="Academic English editing">I correct the English. I also edit the terms and the structure of your argument, and I help you respond to reviewers</td><td data-label="Academic translation (Japanese to English)">Specialist translation from Japanese into English in law, psychology, and the social sciences</td></tr>
+        <tr><td data-label="">What I do</td><td data-label="Pre-submission paper check">I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether up to 30 sources exist (works in English or Japanese, and Japanese court decisions and laws)</td><td data-label="Academic English editing">I correct the English. I also edit the terms and the structure of your argument, and I help you respond to reviewers</td><td data-label="Academic translation (Japanese to English)">Specialist translation from Japanese into English in law, psychology, and the social sciences</td></tr>
         <tr><td data-label="">What you receive</td><td data-label="Pre-submission paper check">A report that shows what to fix and in what order</td><td data-label="Academic English editing">The paper with the English corrected</td><td data-label="Academic translation (Japanese to English)">The paper translated into English</td></tr>
         <tr><td data-label="">Fee (tax included)</td><td data-label="Pre-submission paper check">¥88,000 (up to 5,000 English words or 20,000 Japanese characters)</td><td data-label="Academic English editing">From ¥80,000 per paper (approx. 5,000 words)</td><td data-label="Academic translation (Japanese to English)">From ¥15 per character of the Japanese paper</td></tr>
       </tbody>
@@ -175,7 +175,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>Service</th><th>Fee</th></tr>
       </thead>
       <tbody>
-        <tr><td>Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters, about 14 days): I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether the references exist (up to 30, in English or Japanese; Japanese court decisions and articles of statutes also count). You receive a report. The fee includes one check of the revised paper, if you send it within 2 months of the day I deliver the report</td><td><strong>¥88,000</strong></td></tr>
+        <tr><td>Pre-submission paper check (up to 5,000 English words or 20,000 Japanese characters, about 14 days): I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether up to 30 sources exist (works in English or Japanese, and Japanese court decisions and laws). You receive a report. The fee includes one check of the revised paper, if you send it within 2 months of the day I deliver the report</td><td><strong>¥88,000</strong></td></tr>
         <tr><td>Academic English editing (per paper, approx. 5,000 words)</td><td>from ¥80,000</td></tr>
         <tr><td>Academic translation (Japanese to English)</td><td>from ¥15 per character of the Japanese paper</td></tr>
       </tbody>
@@ -194,7 +194,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     These are the steps of a paper check.
   </p>
   <ol>
-    <li>First email: Please tell me the service you need (check, editing, or translation). Please also tell me the word or character count and your preferred delivery date. For a paper check, please also tell me the number of references, with court decisions and articles of statutes. Please do not send the paper yet. I will tell you when and how to send it</li>
+    <li>First email: Please tell me the service you need (check, editing, or translation). Please also tell me the word or character count and your preferred delivery date. For a paper check, please also tell me the total number of sources you cite: works, court decisions, and articles of laws. Count each source once. Please do not send the paper yet. I will tell you when and how to send it</li>
     <li>Quote: I tell you the total and the deadline. If I cannot take the work right away, the quote also tells you when I can</li>
     <li>Contract: The contract starts when you have accepted the quote and I confirm your payment. A university or a research institution may pay by invoice if it makes the contract and pays from research funds. In this case, the contract starts when I receive a purchase order, or an email from the person in charge that confirms the order</li>
     <li>Report: I deliver the report in about 14 days. I count from the day when the contract has started and I have your paper. You can also show the report to your supervisor and your co-authors</li>
@@ -232,7 +232,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <h2 id="how-to-order">How to order</h2>
   <p>
-    To order, please use the <a href="/en/contact">contact page</a>. If you use research funds, please also write the three payment details listed below in your email. In your first email, please tell me the service you need, the word or character count, and your preferred delivery date. For a paper check, please also tell me the number of references, with court decisions and articles of statutes. Please do not send the paper yet.
+    To order, please use the <a href="/en/contact">contact page</a>. If you use research funds, please also write the three payment details listed below in your email. In your first email, please tell me the service you need, the word or character count, and your preferred delivery date. For a paper check, please also tell me the total number of sources you cite: works, court decisions, and articles of laws. Count each source once. Please do not send the paper yet.
   </p>
   <p>
     <a href="/en/contact">Inquiry</a> → free quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → one free round of minor changes to the work I deliver, such as the report.

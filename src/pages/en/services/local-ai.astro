@@ -46,12 +46,12 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Can we stop before the end?",
-    "a": "You can stop maintenance at any time. I work until the end of the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the legal disclosures (Japanese).",
-    "aHtml": "You can stop maintenance at any time. I work until the end of the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the <a href=\"/legal\" hreflang=\"ja\">legal disclosures (Japanese)</a>."
+    "a": "You can stop maintenance at any time. If you stop after maintenance starts, I work until the end of that month, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the legal disclosures (Japanese).",
+    "aHtml": "You can stop maintenance at any time. If you stop after maintenance starts, I work until the end of that month, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the <a href=\"/legal\" hreflang=\"ja\">legal disclosures (Japanese)</a>."
   },
   {
     "q": "Can the legal department of a company order this?",
-    "a": "Yes. The fees and the steps are the same as for law firms. The consultation (60 minutes) is ¥22,000. If you go on to the trial setup, the total is ¥660,000. The total for all three steps starts at ¥1,760,000. These fees include tax. The price of the computer is extra."
+    "a": "Yes. The fees and the steps are the same as for law firms. The consultation (60 minutes) is ¥22,000. If you go on to the trial setup, the total is ¥660,000. The total for the consultation, the trial setup, and the full setup starts at ¥1,760,000. These fees include tax. The price of the computer is extra."
   },
   {
     "q": "Can you issue a Japanese qualified invoice (適格請求書)?",
@@ -75,7 +75,7 @@ const serviceDefs: ServiceDef[] = [
       'Local AI suits work with materials that must stay inside your firm. The reason may be confidentiality or a promise to a client. You can also choose document anonymization as the task for the trial setup. In both the trial setup and the full setup, I separate the materials that the AI can use by case. Then I use fictional cases to test whether information from another case appears in an answer.',
     offers: [
       { name: 'Consultation (60 minutes, online, in Japanese)', price: '22000', description: 'Consultation, 60 minutes, online, in Japanese: ¥22,000 (tax included)' },
-      { name: 'Trial setup (1 task, 1 computer)', price: '660000', description: 'Trial setup, 1 task, 1 computer, 4 weeks after the contract, from the day the computer is ready to use: ¥660,000 (tax included). This includes the consultation fee. The price of the computer is extra' },
+      { name: 'Trial setup (1 task, 1 computer, up to 3 people taking turns)', price: '660000', description: 'Trial setup, 1 task, 1 computer (up to 3 people taking turns), 4 weeks after the contract, from the day the computer is ready to use: ¥660,000 (tax included). This includes the consultation fee. The price of the computer is extra' },
       { name: 'Full setup (up to 5 users)', price: '1760000', from: true, description: 'Full setup, up to 5 users, 2 to 3 months: from ¥1,760,000 (tax included). If you continue from the trial setup, this includes the trial setup fee' },
       { name: 'Maintenance (1 month, up to 3 hours)', price: '66000', description: 'Maintenance, up to 3 hours a month: ¥66,000 per month (tax included)' }
     ]
@@ -184,7 +184,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     In the trial setup, I test the AI with fictional materials. I count the details that need symbols and how many of them the AI found. I give you the results.
   </p>
   <p>
-    In the first consultation (60 minutes, ¥22,000), we decide which kinds of documents to cover. Examples are Word files, PDF files, and text made from recordings. The trial setup uses 1 computer, and it processes 1 document at a time. Up to 3 people can take turns to use the computer. The trial setup does not record who used it. If you want more computers, or a record of who used the AI and when, I accept that work as the full setup.
+    In the first consultation (60 minutes, ¥22,000), we decide which kinds of documents to cover. Examples are Word files, PDF files, and text made from recordings. The trial setup uses 1 computer, and it processes 1 document at a time. If you want more computers, or a record of who used the AI and when, I accept that work as the full setup.
   </p>
   <h2 id="for-companies">For company legal departments</h2>
   <p>
@@ -198,7 +198,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <h2 id="steps">Local AI: how I work</h2>
   <ol>
     <li>Consultation (60 minutes, online, in Japanese): We meet at an agreed time within 14 days after you apply. If no date works for you in that time, we can talk about a later date or a cancellation. You tell me what kinds of materials your firm handles, and I sort them into groups. The groups are public materials, materials that can go outside after processing, and materials that cannot go outside. Then I show <strong>which part cloud AI can cover</strong>. The attorneys at your firm decide which materials may go into cloud AI</li>
-    <li>Trial setup (after the contract, 4 weeks from the day the computer is ready to use): I accept this work after the consultation. The trial covers 1 task. Examples are searching your firm's document templates, turning recordings into text, and anonymizing documents. I run the AI on 1 computer at your firm. I give you the results of the accuracy test and an operation manual. I also give you <strong>a record of the network check</strong>. It shows that, under the settings on the day of the check, the AI processing made no connections to the outside</li>
+    <li>Trial setup (after the contract, 4 weeks from the day the computer is ready to use): I accept this work after the consultation. The trial covers 1 task. Examples are searching your firm's document templates, turning recordings into text, and anonymizing documents. I run the AI on 1 computer at your firm. Up to 3 people can take turns to use this computer. The trial setup does not record who used it. I give you the results of the accuracy test and an operation manual. I also give you <strong>a record of the network check</strong>. It shows that, under the settings on the day of the check, the AI processing made no connections to the outside</li>
     <li>Full setup (2 to 3 months): I set what each user can see. I set the system to record questions and answers. I also make it possible to back up the data. I also train your staff to use the system</li>
     <li>Maintenance (every month): I update the system, handle problems, and review the settings. For an update, I connect the system to the outside only during the work. After the work, I check again that the AI processing makes no connections to the outside. I also check again that the materials are still separated by case. I record the results of both checks</li>
   </ol>
@@ -250,7 +250,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       </thead>
       <tbody>
         <tr><td>Consultation (60 minutes, online, in Japanese)</td><td>¥22,000 (<strong>if you then order the trial setup, I subtract this fee from the trial setup fee</strong>)</td></tr>
-        <tr><td>Trial setup (1 task, 1 computer)</td><td><strong>¥660,000</strong></td></tr>
+        <tr><td>Trial setup (1 task, 1 computer, up to 3 people taking turns)</td><td><strong>¥660,000</strong></td></tr>
         <tr><td>Full setup (up to 5 users)</td><td>from ¥1,760,000 (if you continue from the trial setup, this amount includes the ¥660,000 for the trial setup)</td></tr>
         <tr><td>Maintenance (up to 3 hours a month)</td><td>¥66,000 per month</td></tr>
       </tbody>
@@ -298,7 +298,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <h2 id="how-to-order">How to order</h2>
   <p>
-    In your first email, please say that you want a consultation about local AI. Please also tell me the task you want to use it for. Please do not send case materials, contracts, internal documents, or information about clients or business partners.
+    In your first email, please say that you want a consultation about local AI. Please also tell me the task you want to use it for. Please do not send case materials, contracts, contract forms, internal documents, or information about clients or business partners.
   </p>
   <p>
     <a href="/en/contact">Inquiry</a> → <strong>free quote (usually 1 to 2 business days)</strong> → draft contract and draft schedule → order and contract (including confidentiality) → start of work
