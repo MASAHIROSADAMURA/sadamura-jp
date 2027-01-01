@@ -11,9 +11,9 @@ import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 // title はサイト慣例の brand サフィックス付き。
 const title = "Services and Fees: Japan Research, AI Search | Masahiro Sadamura";
 const description =
-  "AI search and local AI for law firms. Court decision and contract analysis. AI citation checks (up to 5 for ¥33,000). Paper checks and bar exam coaching.";
+  "AI search for law firms. Local AI for law firms and legal departments. Court decision and contract analysis. AI citation checks (up to 5 for ¥33,000). Paper checks and bar exam coaching.";
 const keywords =
-  'AI search for law firms,local AI for law firms,Japan legal research,Japanese case law research,AI citation audit,academic editing Japan,Japanese to English translation,data analysis,graduate admissions Japan,research proposal coaching';
+  'AI search for law firms,local AI for law firms,local AI for legal departments,Japan legal research,Japanese case law research,AI citation audit,academic editing Japan,Japanese to English translation,data analysis,graduate admissions Japan,research proposal coaching';
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -144,10 +144,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul class="entry-cards service-doors">
     <li>
       <h2><a href="#for-firms">Websites, LinkedIn, and AI for your firm</a></h2>
-      <p>For law firms, licensed professionals, and M&amp;A advisers</p>
+      <p>For law firms, legal departments, licensed professionals, and M&amp;A advisers</p>
       <ul>
         <li><a href="/en/services/law-firms">AI Search for Law Firms</a><span>Diagnosis ¥110,000 / 6-month package ¥660,000</span></li>
-        <li><a href="/en/services/local-ai">Local AI for Law Firms</a><span>Consultation ¥22,000 / trial setup ¥660,000 (includes the consultation)</span></li>
+        <li><a href="/en/services/local-ai">Local AI for Law Firms and Legal Departments</a><span>Consultation ¥22,000 / trial setup ¥660,000 (includes the consultation)</span></li>
         <li><a href="/en/services/linkedin">LinkedIn and Personal Website Management</a><span>LinkedIn only: initial fee ¥55,000, monthly fee ¥55,000 / with a personal website: initial fee ¥220,000, monthly fee ¥99,000</span></li>
       </ul>
     </li>
@@ -202,12 +202,12 @@ const servicesLd = buildServiceLd(serviceDefs, {
     I cannot promise any search ranking. I also cannot promise that your firm's name will appear in AI answers. For the details of the fees and how I work, see the <a href="/en/services/law-firms">AI search page for law firms</a>.
   </p>
 
-  <h3 id="local-ai">Local AI for Law Firms</h3>
+  <h3 id="local-ai">Local AI for Law Firms and Legal Departments</h3>
   <p>
     I set up <strong>local AI for materials that cannot leave your firm</strong>. It runs on a computer in your office. You can also choose anonymization as the task for your trial setup. The AI makes a draft with symbols in place of names and amounts, and an attorney at your firm checks it. I do all the work myself.
   </p>
   <p>
-    Who it is for: Law firms. I also accept inquiries from firms of other licensed professionals.
+    Who it is for: law firms and company legal departments. I also accept inquiries from firms of other licensed professionals.
   </p>
   <h4>Local AI: fees (tax included)</h4>
   <ul>
@@ -424,7 +424,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / reviews of 12 drafts of your proposal (each additional draft ¥11,000) / professor-contact etiquette / two mock interviews
     </li>
     <li>
-      Payment: please pay the package fee in advance in three monthly instalments. The first two instalments are ¥293,333 each, and the third is ¥293,334 (¥880,000 total). For this package, the contract starts when I confirm your first payment. For the other services, please pay in full before the work starts. This does not apply to AI Search and Local AI for Law Firms, or to LinkedIn and Personal Website Management. It also does not apply when a university or a research institution pays by invoice from research funds. The details are in the conditions for the academic services.
+      Payment: please pay the package fee in advance in three monthly instalments. The first two instalments are ¥293,333 each, and the third is ¥293,334 (¥880,000 total). For this package, the contract starts when I confirm your first payment. For the other services, please pay in full before the work starts. This does not apply to AI Search, to Local AI, or to LinkedIn and Personal Website Management. It also does not apply when a university or a research institution pays by invoice from research funds. The details are in the conditions for the academic services.
     </li>
     <li>
       (Instalment terms for the Research Proposal Package) Cash price and instalment price are both ¥880,000; no instalment fee (0% rate); payment period approx. 2 months; 3 payments.
@@ -472,7 +472,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>Monthly work: You can stop the monthly work at any time. This means measurement and reports for law firms, local AI maintenance, and monthly LinkedIn and website management. Once the monthly work starts, I finish the work for the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you have already paid for those months, I refund that amount. For both LinkedIn plans (with or without a personal website), if you stop before the monthly fees begin, you pay no monthly fees. We settle only the initial fee. If you paid a deposit for a personal website, I settle it separately.</li>
     <li>If my work has an error or is not what we agreed on: Please email me and tell me where the problem is. I will check it. Then I will correct it, or do the necessary part again, for free. This does not count as a round of minor revisions. If I cannot correct it or do it again, I will refund some or all of the fee, depending on the problem. An exam result or score, an admission result, or a publication decision alone does not count as a problem. Your other legal rights stay the same. For example, you can ask for a lower price or end the contract when the law allows it.</li>
     <li>Payment: bank transfer (Japan) / Wise for international transfers (USD, EUR, GBP, SGD) / for customers in China, Alipay and WeChat Pay (I am adding them step by step). All prices are in Japanese yen.</li>
-    <li>For AI Search and Local AI for Law Firms, the contract sets when you pay and when I start. For LinkedIn and Personal Website Management, please pay the initial fee before I start. After that, please pay each monthly fee by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote.</li>
+    <li>For AI Search and Local AI, the contract sets when you pay and when I start. For LinkedIn and Personal Website Management, please pay the initial fee before I start. After that, please pay each monthly fee by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote.</li>
     <li>Credit card payments are not available yet. When they start, they will be only for the answer reviews and one-on-one sessions for the bar exam, preliminary exam, and law school. You will enter your card details on Stripe's payment page. Your card details will be sent in encrypted form, and I will not receive your full card number. Please do not send your card number by email. Your card will be charged when you complete the payment. Your card statement will usually show my name as <span lang="ja">貞村真宏</span>, <span lang="ja">サダムラマサヒロ</span>, or SADAMURA. The name may be different, depending on your card company and when you check.</li>
     <li>The name on the payment must match the name on the contract. If you pay by card, please use a card in your own name.</li>
     <li>

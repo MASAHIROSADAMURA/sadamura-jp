@@ -10,7 +10,7 @@ import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 // title はサイト慣例の「… | 貞村真宏」サフィックス付き。
 const title = 'サービスと料金（AI検索対策・判決のデータ分析・受験指導ほか） | 貞村真宏';
 const description =
-  '法律事務所向けのAI検索対策とローカルAI、判決・文書のデータ分析、AIが挙げた引用の確認（5点まで¥33,000）、司法試験の答案添削（1通¥2,200）などの内容と料金です。実名の研究者が直接担当します。';
+  '法律事務所向けのAI検索対策、法律事務所と企業法務向けのローカルAI、判決・文書のデータ分析、AIが挙げた引用の確認（5点まで¥33,000）、司法試験の答案添削（1通¥2,200）などの内容と料金です。実名の研究者が直接担当します。';
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -161,7 +161,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul class="entry-cards service-doors">
     <li>
       <h2><a href="#for-firms">事務所の広報・AI導入・研修</a></h2>
-      <p>法律事務所・士業・FA・大学の方へ</p>
+      <p>法律事務所・企業の法務部・士業・FA・大学の方へ</p>
       <ul>
         <li><a href="/services/law-firms">AI検索対策</a><span>診断 ¥110,000／6か月の一式 ¥660,000</span></li>
         <li><a href="/services/local-ai">ローカルAI</a><span>相談 ¥22,000／試験導入 ¥660,000</span></li>
@@ -196,7 +196,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     当方は司法試験に合格していますが、弁護士ではありません。個別の事件に関する法的助言、税務相談、個別の税務判断は行いません。
   </p>
 
-  <h2 id="for-firms" class="service-group">事務所の広報・AI導入・研修（法律事務所・士業・FA・大学）</h2>
+  <h2 id="for-firms" class="service-group">事務所の広報・AI導入・研修（法律事務所・企業法務・士業・FA・大学）</h2>
   <h3 id="law-firms">法律事務所向けのAI検索対策</h3>
   <p>
     検索やAIで弁護士や事務所を探す人に届くように、法律事務所のホームページの原稿を書き直します。事務所がすでに公開している実績と経歴をもとに、取扱分野や弁護士紹介、拠点のページを日本語と英語で書きます。公開の前と後に、<strong>GoogleのAI検索とChatGPTに同じ質問をして</strong>、答えを比べてご報告します。一人で担当します。
@@ -217,12 +217,12 @@ const servicesLd = buildServiceLd(serviceDefs, {
     検索の順位も、AIの答えに事務所の名前が出ることも、お約束できません。料金の内訳と進め方は、<a href="/services/law-firms">AI検索対策のページ</a>をご覧ください。
   </p>
 
-  <h3 id="local-ai">法律事務所向けのローカルAI</h3>
+  <h3 id="local-ai">法律事務所・企業法務向けのローカルAI</h3>
   <p>
-    <strong>外に出せない資料のために、事務所の中のパソコンで動くAI</strong>（ローカルAI）を組み立てます。契約書などの名前や金額を記号に置き換える作業（匿名化）に絞った試験導入もお受けします。一人で担当します。
+    <strong>外に出せない資料のために、事務所や法務部のパソコンで動くAI</strong>（ローカルAI）を組み立てます。契約書などの名前や金額を記号に置き換える作業（匿名化）に絞った試験導入もお受けします。一人で担当します。
   </p>
   <p>
-    対象: 法律事務所。ほかの士業の事務所からのご相談も承ります。
+    対象: 法律事務所、企業の法務部。ほかの士業の事務所からのご相談も承ります。
   </p>
   <h4>ローカルAIの料金（税込）</h4>
   <ul>

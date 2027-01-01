@@ -5,9 +5,9 @@ import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 import KeepUnits from '@components/KeepUnits.astro';
 
 // 法律事務所向けのローカルAIの頁の英語版。中身は /services/local-ai と同じ（額・条件も同じにする）。
-const title = "Local AI Setup and Fees for Law Firms | Masahiro Sadamura";
+const title = "Local AI Setup and Fees for Law Firms and Legal Departments | Masahiro Sadamura";
 const description =
-  "I set up local AI inside your law firm, also for anonymizing documents. Consultation: ¥22,000. Trial setup: ¥660,000 including the consultation. Computer extra.";
+  "I set up local AI inside your law firm or legal department, also for anonymizing documents. Consultation: ¥22,000. Trial setup: ¥660,000 including the consultation. Computer extra.";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -50,6 +50,10 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
     "aHtml": "You can stop maintenance at any time. I work until the end of the month in which you stop, and you pay for that month. You pay nothing for the months after that. If you already paid for them, I return the money. Your firm may cancel the setup for its own reasons after I order the computer. Then your firm pays what I paid the seller. If the seller gives a refund, I take that amount off the bill or return it to you. Your firm may also cancel the consultation or a setup for its own reasons. If I have not started, I return the full fee. After I start, we settle the fee by the progress of the work. After the consultation is over, or after I deliver a setup, I normally give no refund. For the full details, see the <a href=\"/legal\" hreflang=\"ja\">legal disclosures (Japanese)</a>."
   },
   {
+    "q": "Can the legal department of a company order this?",
+    "a": "Yes. The fees and the steps are the same as for law firms. The consultation (60 minutes) is ¥22,000. The trial setup is ¥660,000. The full setup is from ¥1,760,000. These fees include tax. The price of the computer is extra."
+  },
+  {
     "q": "Can you issue a Japanese qualified invoice (適格請求書)?",
     "a": "I cannot issue one, because I am not a registered issuer of qualified invoices. The fees are total amounts (tax included).",
     "qHtml": "Can you issue a Japanese qualified invoice (<span lang=\"ja\">適格請求書</span>)?"
@@ -65,7 +69,7 @@ const faqLd = {
 const serviceDefs: ServiceDef[] = [
   {
     id: 'local-ai',
-    name: 'Local AI for law firms',
+    name: 'Local AI for law firms and legal departments',
     serviceType: 'Local AI setup',
     description:
       'Local AI suits work with materials that must stay inside your firm. The reason may be confidentiality or a promise to a client. You can also choose document anonymization as the task for the trial setup. In both the trial setup and the full setup, I separate the materials that the AI can use by case. Then I use fictional cases to test whether information from another case appears in an answer.',
@@ -95,12 +99,12 @@ const servicesLd = buildServiceLd(serviceDefs, {
 ) : (
 <BaseLayout title={title} description={description}>
   <KeepUnits>
-  <h1>Local AI Setup and Fees for Law Firms</h1>
+  <h1>Local AI Setup and Fees for Law Firms and Legal Departments</h1>
   <p class="page-toc">
-    <a href="#which-ai">Local AI or cloud AI</a> / <a href="#anonymize">Anonymization</a> / <a href="#steps">How I work</a> / <a href="#record-sample">Sample record</a> / <a href="#local-ai-fees">Fees</a> / <a href="#local-ai-computer">The computer</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
+    <a href="#which-ai">Local AI or cloud AI</a> / <a href="#anonymize">Anonymization</a> / <a href="#for-companies">For company legal departments</a> / <a href="#steps">How I work</a> / <a href="#record-sample">Sample record</a> / <a href="#local-ai-fees">Fees</a> / <a href="#local-ai-computer">The computer</a> / <a href="#faq">Frequently asked questions</a> / <a href="#how-to-order">How to order</a>
   </p>
   <p>
-    I set up local AI for law firms. It runs on a computer in your office. Local AI suits work with <strong>materials that must stay inside your firm</strong>. The reason may be confidentiality or a promise to a client. You can also choose anonymization as the task for your trial setup. The AI makes a draft that replaces names and amounts in documents with symbols. <strong>A consultation (60 minutes) is ¥22,000</strong>. A trial setup for 1 task is ¥660,000, and this amount includes the consultation fee (tax included). My fees do not include the price of the computer. After the contract, the trial setup takes 4 weeks from the day the computer is ready to use. I am Masahiro Sadamura. I study court judgments, and I do all the work myself. I do not subcontract.
+    I set up local AI for law firms and company legal departments. It runs on a computer in your office. Local AI suits work with <strong>materials that must stay inside your firm</strong>. The reason may be confidentiality or a promise to a client. You can also choose anonymization as the task for your trial setup. The AI makes a draft that replaces names and amounts in documents with symbols. <strong>A consultation (60 minutes) is ¥22,000</strong>. A trial setup for 1 task is ¥660,000, and this amount includes the consultation fee (tax included). My fees do not include the price of the computer. After the contract, the trial setup takes 4 weeks from the day the computer is ready to use. I am Masahiro Sadamura. I study court judgments, and I do all the work myself. I do not subcontract.
   </p>
   <p>
     I have passed the Japanese bar examination, but I am not an attorney. I do not give legal advice on individual cases (Attorney Act, Art. 72). I do not receive or keep case records. People at your firm load the real materials into the system.
@@ -110,7 +114,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     Local AI is AI that runs on a computer in your office. It is also called a local LLM or on-premises generative AI. When you put text or materials into cloud AI, it sends them to the provider's servers. It processes them there. If all the materials for your work may go into cloud AI, you may not need local AI. Examples of tasks for local AI are <strong>searching your firm's document templates and turning recordings into text</strong>. Another example is answering questions based on the materials for each case. Anonymizing documents is also an example.
   </p>
   <p>
-    I work for law firms. Firms of other licensed professionals are also welcome to contact me.
+    I work for law firms and <a href="#for-companies">company legal departments</a>. Firms of other licensed professionals are also welcome to contact me.
   </p>
   <p>
     In the first consultation, I sort your materials into the 3 groups below. Then I show which part cloud AI can cover. The table shows examples of how to sort materials. The same kind of material may belong to a different group. It depends on your promises to clients and on your firm's rules.
@@ -182,6 +186,15 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <p>
     In the first consultation (60 minutes, ¥22,000), we decide which kinds of documents to cover. Examples are Word files, PDF files, and text made from recordings. The trial setup uses 1 computer, and it processes 1 document at a time. If you want more computers, or a record of who used the AI and when, I accept that work as the full setup.
   </p>
+  <h2 id="for-companies">For company legal departments</h2>
+  <p>
+    I also work for the legal departments of companies. The fees and the steps are the same as for law firms. Local AI suits materials that you cannot put into cloud AI. Examples are contracts with business partners, records of legal questions from inside the company, and internal rules.
+  </p>
+  <ul>
+    <li>The terms on this page for "your firm" also apply to companies. Please use the AI's drafts and answers only after a person in your legal department has checked them</li>
+    <li>Does your company need an IT review or supplier registration? Do you have your own form for a contract or an NDA? If so, please tell me in your first email. I will include that time in the schedule</li>
+    <li>The contract sets when you pay. I cannot issue a Japanese qualified invoice (<span lang="ja">適格請求書</span>), because I am not a registered issuer</li>
+  </ul>
   <h2 id="steps">Local AI: how I work</h2>
   <ol>
     <li>Consultation (60 minutes, online): We meet at an agreed time within 14 days after you apply. If no date works for you in that time, we can talk about a later date or a cancellation. You tell me what kinds of materials your firm handles, and I sort them into groups. The groups are public materials, materials that can go outside after processing, and materials that cannot go outside. Then I show <strong>which part cloud AI can cover</strong>. The attorneys at your firm decide which materials may go into cloud AI</li>
