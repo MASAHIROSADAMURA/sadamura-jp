@@ -24,17 +24,17 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Can the AI's answers be wrong?",
-    "a": "Yes, they can. Please use the AI's answers only after an attorney has checked them. In the trial setup, I test the accuracy on 1 task. I give you the results of the accuracy test.",
-    "aHtml": "Yes, they can. Please use the AI's answers only after an attorney has checked them. <strong>In the trial setup, I test the accuracy on 1 task</strong>. I give you the results of the accuracy test."
+    "a": "Yes, they can. Please use the AI's answers only after an attorney (at a company, a person in the legal department) has checked them. In the trial setup, I test the accuracy on 1 task. I give you the results of the accuracy test.",
+    "aHtml": "Yes, they can. Please use the AI's answers only after an attorney (at a company, a person in the legal department) has checked them. <strong>In the trial setup, I test the accuracy on 1 task</strong>. I give you the results of the accuracy test."
   },
   {
     "q": "If we remove the names, may we put a document into cloud AI?",
-    "a": "The attorneys at your firm decide this. Even after you remove the names, some expressions may still show who a person is. Examples are a job title and an unusual series of events. Here, anonymization means replacing names and other details with symbols. Its purpose is not to make \"anonymously processed information\" (匿名加工情報) or \"pseudonymously processed information\" (仮名加工情報). These are terms in the Act on the Protection of Personal Information (個人情報保護法).",
-    "aHtml": "The attorneys at your firm decide this. Even after you remove the names, some expressions may still show who a person is. Examples are a job title and an unusual series of events. Here, anonymization means replacing names and other details with symbols. Its purpose is not to make \"anonymously processed information\" (<span lang=\"ja\">匿名加工情報</span>) or \"pseudonymously processed information\" (<span lang=\"ja\">仮名加工情報</span>). These are terms in the Act on the Protection of Personal Information (<span lang=\"ja\">個人情報保護法</span>)."
+    "a": "The attorneys at your firm decide this. At a company, your company decides. Even after you remove the names, some expressions may still show who a person is. Examples are a job title and an unusual series of events. Here, anonymization means replacing names and other details with symbols. Its purpose is not to make \"anonymously processed information\" (匿名加工情報) or \"pseudonymously processed information\" (仮名加工情報). These are terms in the Act on the Protection of Personal Information (個人情報保護法).",
+    "aHtml": "The attorneys at your firm decide this. At a company, your company decides. Even after you remove the names, some expressions may still show who a person is. Examples are a job title and an unusual series of events. Here, anonymization means replacing names and other details with symbols. Its purpose is not to make \"anonymously processed information\" (<span lang=\"ja\">匿名加工情報</span>) or \"pseudonymously processed information\" (<span lang=\"ja\">仮名加工情報</span>). These are terms in the Act on the Protection of Personal Information (<span lang=\"ja\">個人情報保護法</span>)."
   },
   {
     "q": "Can we leave anonymization entirely to the AI?",
-    "a": "No, you cannot. The AI can miss details. The AI only makes a draft. An attorney checks the whole text, including the parts without marks, and corrects it. In the trial setup, I test the AI with fictional materials. I count the details that need symbols and how many of them the AI found. I give you the results."
+    "a": "No, you cannot. The AI can miss details. The AI only makes a draft. An attorney (at a company, a person in the legal department) checks the whole text, including the parts without marks, and corrects it. In the trial setup, I test the AI with fictional materials. I count the details that need symbols and how many of them the AI found. I give you the results."
   },
   {
     "q": "Does it connect to the internet?",
@@ -51,7 +51,7 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "Can the legal department of a company order this?",
-    "a": "Yes. The fees and the steps are the same as for law firms. The consultation (60 minutes) is ¥22,000. If you go on to the trial setup, the total is ¥660,000. If you go on to the full setup, the total is from ¥1,760,000. These fees include tax. The price of the computer is extra."
+    "a": "Yes. The fees and the steps are the same as for law firms. The consultation (60 minutes) is ¥22,000. If you go on to the trial setup, the total is ¥660,000. The total for all three steps starts at ¥1,760,000. These fees include tax. The price of the computer is extra."
   },
   {
     "q": "Can you issue a Japanese qualified invoice (適格請求書)?",
@@ -191,7 +191,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     I also work for the legal departments of companies. The fees and the steps are the same as for law firms. Local AI suits materials that you cannot put into cloud AI. Examples are contracts with business partners, records of legal questions from inside the company, and internal rules.
   </p>
   <ul>
-    <li>The terms on this page for "your firm" also apply to companies. At a company, a person in your legal department does the checks that an attorney does at a law firm. Your company decides which materials may go into cloud AI</li>
+    <li>The terms on this page for "your firm" also apply to companies. At a company, your legal team makes the checks and decisions described here for attorneys. Your company decides what may go into cloud AI. Please follow your agreements with business partners and your internal rules</li>
     <li>Does your IT team need to review the setup? Does your company need to register me as a supplier? Do you use your own form for a contract or a confidentiality agreement? If so, please tell me in your first email. Please do not send the form yet. I will include that time in the schedule</li>
     <li>The contract sets when you pay. I cannot issue a Japanese qualified invoice (<span lang="ja">適格請求書</span>), because I am not a registered issuer</li>
   </ul>
