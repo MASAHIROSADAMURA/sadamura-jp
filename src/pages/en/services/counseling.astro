@@ -8,7 +8,7 @@ import KeepUnits from '@components/KeepUnits.astro';
 // 急ぐときの連絡先の番号と時間は、窓口の頁と厚生労働省の頁で、年に 1 度は確認し直す（本文の as of の年と月も直す）。
 const title = "Counseling for Exam Candidates, Graduate Students, and Researchers (Online, 60 Minutes) | Masahiro Sadamura";
 const description =
-  "One-on-one counseling in Japanese for exam candidates, graduate students, and researchers. When your studies or research are not going well, we talk about your feelings and your daily life. 60 minutes online, ¥5,500 (tax included). I do not diagnose or treat.";
+  "Counseling in Japanese for graduate students, researchers, and people preparing for certain exams. The exams are the Japanese bar exam, the preliminary exam, and the entrance exams for law school or graduate school. We talk one-on-one about your feelings and your daily life. 60 minutes online, ¥5,500 (tax included). I do not diagnose or treat.";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -43,12 +43,12 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
   },
   {
     "q": "May a family member send the inquiry?",
-    "a": "Yes. I also accept inquiries from family members. I hold the session with the person concerned. For an adult, please get that person's consent before you apply. If the person is under 18, a parent or guardian must apply, after confirming that the person wishes to take the counseling. In that case, the parent or guardian who applies makes the contract and pays in their own name. If a family member pays for an adult, that family member makes the contract."
+    "a": "Yes. I also accept inquiries from family members. The session is with the person who takes the counseling. For an adult, please get that person's consent before you apply. If the person is under 18, a parent or guardian must apply, after confirming that the person wishes to take the counseling. In that case, the parent or guardian who applies makes the contract and pays in their own name. If a family member pays for an adult, that family member makes the contract."
   },
   {
     "q": "What should I do if I need help quickly?",
-    "a": "In Japan, if a life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, you can call a telephone line such as the Yorisoi Hotline. Its number is 0120-279-338 (24 hours, free). From Fukushima Prefecture, call 0120-279-226. For support in a foreign language at the Yorisoi Hotline, press 2 after the guidance. The foreign-language line is open from 10:00 to 22:00 every day, and the available languages vary by time. These numbers are for calls from inside Japan. For other lines, see \"Urgent contacts\" above. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly.",
-    "aHtml": "In Japan, if a life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, you can call a telephone line such as the Yorisoi Hotline. Its number is <a href=\"tel:0120279338\"><strong style=\"white-space: nowrap;\">0120-279-338</strong></a> (24 hours, free). From Fukushima Prefecture, call <a href=\"tel:0120279226\"><strong style=\"white-space: nowrap;\">0120-279-226</strong></a>. For support in a foreign language at the Yorisoi Hotline, press 2 after the guidance. The foreign-language line is open from 10:00 to 22:00 every day, and the available languages vary by time. These numbers are for calls from inside Japan. For other lines, see \"<a href=\"#urgent\">Urgent contacts</a>\" above. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly."
+    "a": "If you are in Japan and a life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, you can call a telephone line such as the Yorisoi Hotline. Its number is 0120-279-338 (24 hours, free). From Fukushima Prefecture, call 0120-279-226. For support in a foreign language at the Yorisoi Hotline, press 2 after the guidance. The foreign-language line is open from 10:00 to 22:00 (Japan time) every day, and the available languages vary by time. These numbers are for calls from inside Japan. For other lines, see \"Urgent contacts\" above. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly.",
+    "aHtml": "If you are in Japan and a life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, you can call a telephone line such as the Yorisoi Hotline. Its number is <a href=\"tel:0120279338\"><strong style=\"white-space: nowrap;\">0120-279-338</strong></a> (24 hours, free). From Fukushima Prefecture, call <a href=\"tel:0120279226\"><strong style=\"white-space: nowrap;\">0120-279-226</strong></a>. For support in a foreign language at the Yorisoi Hotline, press 2 after the guidance. The foreign-language line is open from 10:00 to 22:00 (Japan time) every day, and the available languages vary by time. These numbers are for calls from inside Japan. For other lines, see \"<a href=\"#urgent\">Urgent contacts</a>\" above. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly."
   }
 ];
 const faqLd = {
@@ -93,7 +93,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <a href="#urgent">Urgent contacts</a> / <a href="#fees">Fee</a> / <a href="#topics">What you can talk about</a> / <a href="#not-covered">What I do not do</a> / <a href="#before">Before you apply</a> / <a href="#how-to-order">How to apply</a> / <a href="#faq">Frequently asked questions</a> / <a href="#about-me">About me</a>
   </p>
   <p>
-    In Japan, if a life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, first contact one of the lines under "<a href="#urgent">Urgent contacts</a>" below.
+    If you are in Japan and a life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, first contact one of the lines under "<a href="#urgent">Urgent contacts</a>" below.
   </p>
   <p>
     This counseling is for people who are preparing for certain exams. The exams are the Japanese bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), and the entrance exams for law school or graduate school. It is also for graduate students and researchers. When your studies or research are not going well, I listen to you one-on-one. We talk about your feelings and your daily life. Together, we sort out where you are now and what to do next. A session is 60 minutes online, and the fee is <strong>¥5,500 (tax included)</strong>. You can apply for a single session. Sessions are in Japanese. I am Masahiro Sadamura, a researcher. As a student at The University of Tokyo, I was the lead peer supporter in the Peer Support Room. I do all the work myself. I am not a doctor or a certified public psychologist (<span lang="ja">公認心理師</span>, a national qualification in Japan). I do not diagnose or treat.
@@ -101,10 +101,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <div style="border: 2px solid var(--color-accent); padding: 0.4em 1.2em 0.6em; margin: 2em 0;">
   <h2 id="urgent" style="margin-top: 0.8em;">Urgent contacts</h2>
   <p>
-    <strong>In Japan, if a life is in danger, call 119 (ambulance) or 110 (police).</strong>
+    <strong>If you are in Japan and a life is in danger, call 119 (ambulance) or 110 (police).</strong>
   </p>
   <p>
-    If you feel that you cannot bear it right now, you can call the lines below. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly.
+    If you feel that you cannot bear it right now, you can call the lines below. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly. Call the numbers below from inside Japan. All times are Japan time.
   </p>
   <ul>
     <li><a href="https://www.since2011.net/yorisoi/en/" target="_blank" rel="noopener">Yorisoi Hotline (<span lang="ja">よりそいホットライン</span>)</a>: <a href="tel:0120279338"><strong style="white-space: nowrap;">0120-279-338</strong></a> (24 hours, free. From Fukushima Prefecture, call <a href="tel:0120279226"><strong style="white-space: nowrap;">0120-279-226</strong></a>). For support in a foreign language, press 2 after the guidance. The foreign-language line is open from 10:00 to 22:00 every day. The available languages vary by time</li>
@@ -112,7 +112,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li><strong>Mental Health Consultation Line (<span lang="ja">こころの健康相談統一ダイヤル</span>)</strong>: <a href="tel:0570064556"><strong style="white-space: nowrap;">0570-064-556</strong></a> (days and hours differ by prefecture)</li>
   </ul>
   <p>
-    These numbers are for calls from inside Japan. The hours are in Japan time and may change (as of January 2027). For help in a language other than Japanese, use the Yorisoi Hotline. You can find other lines on the <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html" target="_blank" rel="noopener" hreflang="ja">telephone counseling page of the Ministry of Health, Labour and Welfare</a> (in Japanese).
+    Hours may change (as of January 2027). For help in a language other than Japanese, use the Yorisoi Hotline. You can find other lines on the <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html" target="_blank" rel="noopener" hreflang="ja">telephone counseling page of the Ministry of Health, Labour and Welfare</a> (in Japanese).
   </p>
   </div>
   <h2 id="fees">Fee (tax included)</h2>
@@ -141,7 +141,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>Researchers</li>
   </ul>
   <p>
-    I hold the session with the person concerned. I also accept inquiries from family members.
+    The session is with the person who takes the counseling. I also accept inquiries from family members.
   </p>
   <p>
     For example, you can talk about the following.
@@ -193,7 +193,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     In your first email, please write your name, the dates and times you prefer, and what you would like to talk about. A few words are enough, such as "My thesis is not moving forward." You can write your emails in Japanese, English, or Chinese. The session itself is in Japanese.
   </p>
   <p>
-    If a family member sends the inquiry, please write that it is about counseling. Please also write the name of the person who is contacting me and the preferred dates and times. Before you write the name of the person concerned or what that person would like to talk about, please get that person's consent.
+    If a family member sends the inquiry, please write that it is about counseling. Please also write the name of the person who is contacting me and the preferred dates and times. Please get consent from the person who will take the counseling first. Then you may write that person's name and what that person would like to talk about.
   </p>
   <p>
     If a parent, guardian, or family member will pay, please write that too.
@@ -202,7 +202,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     Please do not write the details of your situation, or the names of your teachers or your lab, in the email.
   </p>
   <p>
-    <a href="/en/contact">Inquiry</a> through the contact page → <strong>free quote (usually 1 to 2 business days)</strong> → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: we hold the counseling session.
+    <a href="/en/contact">Inquiry</a> through the contact page → <strong>free quote (usually 1 to 2 business days)</strong> → you accept the quote → advance payment. The contract starts when I confirm your payment. Then we hold the counseling session.
   </p>
   <ul>
     <li>Inquiries and quotes are free</li>
