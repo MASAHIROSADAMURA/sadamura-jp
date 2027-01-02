@@ -5,9 +5,9 @@ import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 import KeepUnits from '@components/KeepUnits.astro';
 
 // 法律事務所と大学の職員向けの研修の頁の英語版。中身は /services/training と同じ。料金は /en/services の同じ名の節にも載せている（同じ値にする）。
-const title = "Listening Training for Law Firms and Universities | Masahiro Sadamura";
+const title = "How to Listen to People Who Have Had Painful Experiences: Training for Law Firms and Universities (Trauma-Informed Care) | Masahiro Sadamura";
 const description =
-  "A 90-minute training in Japanese on how to listen to people who have had painful experiences. For law firms and universities. Up to 30 people, online or in Tokyo.";
+  "Training in Japanese for attorneys and office staff at law firms, and for staff and faculty at universities. I teach how to listen to people who have had painful experiences, using the ideas of trauma-informed care and fictional scenes. 90 minutes, up to 30 people, online. In Tokyo, I can also come to your venue.";
 
 const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
 const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
@@ -23,7 +23,7 @@ const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
     "a": "No. You may just listen without speaking. You may also leave the room at any time. All the scenes are fictional."
   },
   {
-    "q": "Can only office staff, or only faculty, take the training?",
+    "q": "Can a group of only office staff, or only faculty, take the training?",
     "a": "Yes. The training is for attorneys and office staff at law firms, and for staff and faculty at universities. In the preparation meeting, I ask about the participants' jobs and choose the examples."
   },
   {
@@ -132,7 +132,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
         <tr><th>No.</th><th>Content</th><th>Time</th></tr>
       </thead>
       <tbody>
-        <tr><td data-label="No.">1</td><td data-label="Content">Painful experiences can show in how a person talks and acts. Do not judge a person only by how he or she looks</td><td data-label="Time" style="white-space: nowrap;">15 min</td></tr>
+        <tr><td data-label="No.">1</td><td data-label="Content">Painful experiences can show in how a person talks and acts. Do not judge a person only by what you see</td><td data-label="Time" style="white-space: nowrap;">15 min</td></tr>
         <tr><td data-label="No.">2</td><td data-label="Content">What to do and what not to do when you listen</td><td data-label="Time" style="white-space: nowrap;">20 min</td></tr>
         <tr><td data-label="No.">3</td><td data-label="Content">Thinking through fictional scenes (examples that fit the participants' work)</td><td data-label="Time" style="white-space: nowrap;">30 min</td></tr>
         <tr><td data-label="No.">4</td><td data-label="Content">How listeners can prepare for their own fatigue</td><td data-label="Time" style="white-space: nowrap;">10 min</td></tr>
@@ -144,7 +144,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <strong>I never ask participants to talk about their own painful experiences.</strong> You may just listen without speaking. You may also leave the room at any time. All the scenes are fictional. The times in the table are a guide.
   </p>
   <p>
-    In the preparation meeting, I ask about the participants' jobs and the kinds of situations you want to practice. Then I choose the examples. I do not ask for the names of clients or students, or the details of cases or consultations. Please do not talk about them in your questions on the day, either.
+    In the preparation meeting, I ask about the participants' jobs and the kinds of situations you want to practice. Then I choose the examples. I do not ask for the names of clients or students. I do not ask you to describe any real case or consultation. Please do not talk about them in your questions on the day, either.
   </p>
   <h2 id="sample">Sample scenes</h2>
   <h3>A scene at a law firm (fictional)</h3>
@@ -158,11 +158,11 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <h3>A scene at a university (fictional)</h3>
   <p>
-    A student talked at a consultation desk about a painful event in a lab. The desk has passed on to another desk the things the student agreed to share. The next week, the staff member who received the handover asked the student to tell the same story from the beginning.
+    A student talked at a consultation desk about a painful event in a lab. The desk passed on to another desk the things the student agreed to share. The next week, the staff member who received the handover asked the student to tell the same story from the beginning.
   </p>
   <ul>
     <li><strong>Before</strong>: "I am a different person in charge, so please tell me again from the beginning."</li>
-    <li><strong>After</strong>: "I have received only the things you agreed to share at the first desk. You do not need to tell me everything from the beginning. Would you like to look at the handover notes together? If you want to add anything, please tell me as much as you can."</li>
+    <li><strong>After</strong>: "I have received only the things you agreed to share at the first desk. You do not need to tell me everything from the beginning. Would you like to look at the handover notes together? If you want to add anything, please tell me only what you feel you can talk about."</li>
     <li><strong>Reason</strong>: Some people feel it is a burden to tell the same story many times. The first desk asks the person how much it may share, and then hands over the record. The person should be able to check what was handed over. The person chooses how much to tell</li>
   </ul>
   <h2 id="not-covered">What I do not do</h2>
@@ -175,7 +175,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </ul>
   <h2 id="how-to-order">How to apply</h2>
   <p>
-    In your <a href="/en/contact">inquiry</a> email, please write the following. Please do not write the names of clients or students, or the details of cases or consultations. You can write your emails in Japanese, English, or Chinese. The training itself is in Japanese.
+    In your <a href="/en/contact">inquiry</a> email, please write the following. Please do not write the names of clients or students. Please do not describe any real case or consultation. You can write your emails in Japanese, English, or Chinese. The training itself is in Japanese.
   </p>
   <ul>
     <li>The name of your organization (if the name on the contract is different, please write that name too)</li>
@@ -197,10 +197,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>With advance payment, please pay the full amount after you accept the quote. The contract starts when I confirm your payment, and I will let you know</li>
     <li>When a university or a research institution makes the contract, it can also pay by invoice after the training. In this case, please check the quote and then place your order. The contract starts when I receive a purchase order, or an email from the person in charge that confirms the order. The quote states when I send the invoice and when the payment is due</li>
     <li>We choose the date and time of the training together, and I write them in the quote. If the date no longer works for you, we can talk about a later date or a cancellation</li>
-    <li>You may cancel for your own reasons. If you cancel before I start making the materials, you pay nothing, even after the preparation meeting. If you have already paid, you will get a full refund. After I start making the materials, you pay for the work I have done, and I return the rest of your payment. The quote states how I calculate the fee when you cancel, and when I bill it</li>
+    <li>You may cancel for your own reasons. If you cancel before I start making the materials, you pay nothing, even after the preparation meeting. In that case, if you have already paid, you will get a full refund. After I start making the materials, you pay for the work I have done, and I return the rest of your payment. The quote states how I calculate the fee when you cancel, and when I bill it</li>
     <li>The name on the payment must match the name on the contract</li>
     <li>Bank and international transfer fees are not included, so please pay them yourself</li>
-    <li>The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page. The full cancellation and refund terms are in the cancellation and refund section of the <a href="/legal#cancellation" hreflang="ja">legal disclosures (Japanese)</a></li>
+    <li>For the payment methods, see "<a href="/en/services/#payment-methods">Payment</a>" on the Services page. The full cancellation and refund terms are in the cancellation and refund section of the <a href="/legal#cancellation" hreflang="ja">legal disclosures (Japanese)</a></li>
   </ul>
 
   <h2 id="faq">Frequently asked questions</h2>
@@ -215,7 +215,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
 
   <h2 id="about-me">About me</h2>
   <p>
-    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). I have passed the Japanese bar examination. I am not an attorney, a doctor, or a certified public psychologist. I do this work as my own private business. It is not part of the work of The University of Osaka or The University of Tokyo.
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). I have passed the Japanese bar examination. I am not an attorney, a doctor, or a certified public psychologist (<span lang="ja">公認心理師</span>, a national qualification in Japan). I do this work as my own private business. It is not part of the work of The University of Osaka or The University of Tokyo.
   </p>
   <ul>
     <li>I worked on the office staff of law firms for more than six years in total. As office staff, I helped with criminal defense cases and with civil cases such as bankruptcy. I also worked with clients</li>
