@@ -49,8 +49,8 @@ export const routeLocales: Record<string, readonly Lang[]> = {
   '/services/data-analysis': ['ja', 'en', 'zh'],
   '/services/citation-check': ['ja', 'en', 'zh'],
   '/services/manuscript': ['ja', 'en', 'zh'],
-  '/services/counseling': ['ja'],
-  '/services/training': ['ja'],
+  '/services/counseling': ['ja', 'en', 'zh'],
+  '/services/training': ['ja', 'en', 'zh'],
   '/legal': ['ja'],
   // 中文の個人情報告知。ja / en 版は無く、日本語の /legal・/about が
   // 対応する内容を持つため、zh 単独ルートとして登録する。

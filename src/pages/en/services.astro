@@ -6,7 +6,7 @@ import { SERVICES_PAUSED } from '@data/services-status';
 import { buildServiceLd, type ServiceDef } from '@data/service-schema';
 
 // en 版のサービス一覧。サービスの区分と価格は ja 版と同じ。zh 版には 1 と 2 の節が無い。
-// 料金は、仕事ごとの頁にも載せている（/en/services/law-firms・local-ai・linkedin・data-analysis・citation-check・manuscript・bar-exam）。同じ値にする。
+// 料金は、仕事ごとの頁にも載せている（/en/services/law-firms・local-ai・linkedin・data-analysis・citation-check・manuscript・bar-exam・counseling・training）。同じ値にする。
 // 準拠法・管轄の条項は /legal・/services・/zh/services にもあり、同じ中身に保つ。
 // title はサイト慣例の brand サフィックス付き。
 const title = "Services and Fees: Japan Research, AI Search | Masahiro Sadamura";
@@ -78,7 +78,7 @@ const serviceDefs: ServiceDef[] = [
     name: 'Graduate Admissions Coaching (Japan)',
     serviceType: 'Graduate admissions coaching',
     description:
-      'I offer one-on-one coaching for applications to master\'s and doctoral programs in Japan. The success of a research proposal depends on how well it handles prior research. So the package includes a mapped review of the Japanese-language literature. Sessions are available in English, Chinese, or Japanese.',
+      'I offer one-on-one coaching for applications to master\'s and doctoral programs in Japan. The success of a research proposal depends on how well it handles prior research. So the package includes a map of earlier studies written in Japanese. I look for the studies and show how they are related. Sessions are available in English, Chinese, or Japanese.',
     offers: [
       {
         name: 'Initial strategy consultation (60 min, online)',
@@ -116,6 +116,30 @@ const serviceDefs: ServiceDef[] = [
       { name: 'Answer review (one answer)', price: '2200', description: 'Answer review: ¥2,200 per answer' },
       { name: 'One-on-one session (60 min)', price: '5500', description: 'One-on-one session (60 min, online; in person in Tokyo by arrangement): ¥5,500' }
     ]
+  },
+  {
+    availableLanguage: ['ja'],
+    areaServed: [{ '@type': 'Country', name: 'Japan' }],
+    id: 'counseling',
+    name: 'Counseling for Exam Candidates, Graduate Students, and Researchers',
+    serviceType: 'Counseling',
+    description:
+      'Counseling for people preparing for the Japanese bar examination, the preliminary examination, or the entrance exams for law school or graduate school, and for graduate students and researchers. When your studies or research are not going well, I listen to you one-on-one about your feelings and your daily life. Together, we sort out where you are now and what to do next. I do not diagnose or treat. This is not a service for urgent help. Sessions are in Japanese.',
+    offers: [
+      { name: 'Counseling (60 minutes, online)', price: '5500', description: 'Counseling, 60 minutes, online, one-on-one: ¥5,500 (tax included). You apply for one session at a time' }
+    ]
+  },
+  {
+    availableLanguage: ['ja'],
+    areaServed: [{ '@type': 'Country', name: 'Japan' }],
+    id: 'training',
+    name: 'Training for Law Firms and Universities (How to Listen to People Who Have Had Painful Experiences)',
+    serviceType: 'Training',
+    description:
+      'Training for attorneys and office staff at law firms, and for staff and faculty at universities. I teach how to listen to people who have had painful experiences, using the ideas of trauma-informed care and fictional scenes. I never ask participants to talk about their own painful experiences. The training is in Japanese.',
+    offers: [
+      { name: 'Training, one session (90 minutes, up to 30 people)', price: '55000', description: 'Training, one session, 90 minutes, up to 30 people, online (in Tokyo, I can also come to your venue): ¥55,000 (tax included). The fee includes a preparation meeting (online, up to 30 minutes) and the materials' }
+    ]
   }
 ];
 
@@ -139,16 +163,17 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <h1>Services</h1>
 
   <p>
-    Here are my paid services and their fees. Please choose the work you need. For AI search, local AI, and LinkedIn, the steps for ordering are on the page for each service. For the other services, the <a href="#how-to-order">steps for ordering</a> are at the bottom of this page.
+    Here are my paid services and their fees. Please choose the work you need. For AI search, local AI, LinkedIn, training, and counseling, the steps for ordering are on the page for each service. For the other services, the <a href="#how-to-order">steps for ordering</a> are at the bottom of this page.
   </p>
   <ul class="entry-cards service-doors">
     <li>
-      <h2><a href="#for-firms">Websites, LinkedIn, and AI for your firm</a></h2>
-      <p>For law firms, legal departments, licensed professionals, and M&amp;A advisers</p>
+      <h2><a href="#for-firms">Websites, LinkedIn, AI, and training for your firm</a></h2>
+      <p>For law firms, legal departments, licensed professionals, M&amp;A advisers, and universities</p>
       <ul>
         <li><a href="/en/services/law-firms">AI Search for Law Firms</a><span>Diagnosis ¥110,000 / 6-month package ¥660,000</span></li>
         <li><a href="/en/services/local-ai">Local AI for Law Firms and Legal Departments</a><span>Consultation ¥22,000 / trial setup ¥660,000 (includes the consultation)</span></li>
         <li><a href="/en/services/linkedin">LinkedIn and Personal Website Management</a><span>LinkedIn only: initial fee ¥55,000, monthly fee ¥55,000 / with a personal website: initial fee ¥220,000, monthly fee ¥99,000</span></li>
+        <li><a href="/en/services/training">Listening Training</a><span>¥55,000 / 90 min</span></li>
       </ul>
     </li>
     <li>
@@ -163,12 +188,13 @@ const servicesLd = buildServiceLd(serviceDefs, {
       </ul>
     </li>
     <li>
-      <h2><a href="#for-study">Exam and admissions coaching</a></h2>
-      <p>For exam candidates and parents</p>
+      <h2><a href="#for-study">Exam and admissions coaching, and counseling</a></h2>
+      <p>For exam candidates, parents, graduate students, and researchers</p>
       <ul>
         <li><a href="/en/services/bar-exam">Coaching for the Japanese Bar Exam, Preliminary Exam, and Law School</a><span>Answer review ¥2,200 / one-on-one session ¥5,500</span></li>
         <li><a href="#service-admissions-coaching">Graduate Admissions Coaching (Japan)</a><span>Initial strategy consultation ¥33,000</span></li>
         <li><a href="#service-boarding-school-strategy">Boarding-school Admissions Strategy</a><span>¥5,500 / 90 min</span></li>
+        <li><a href="/en/services/counseling">Counseling</a><span>¥5,500 / 60 min</span></li>
       </ul>
     </li>
   </ul>
@@ -178,10 +204,10 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
 
   <p>
-    I can write reports and emails in Japanese, English, or Chinese. Online consultations are in Japanese. Coaching for graduate school applications is the exception. You can choose Japanese, English, or Chinese for it.
+    I can write reports and emails in Japanese, English, or Chinese. Counseling, training, and online consultations are in Japanese. Coaching for graduate school applications is the exception. You can choose Japanese, English, or Chinese for it.
   </p>
 
-  <h2 id="for-firms" class="service-group">Websites, LinkedIn, and AI for your firm</h2>
+  <h2 id="for-firms" class="service-group">Websites, LinkedIn, AI, and training for your firm</h2>
   <h3 id="law-firms">AI Search for Law Firms</h3>
   <p>
     I rewrite the text of law firm websites. The aim is to reach people who use search engines or AI to look for an attorney or a law firm. I base the text on the past work and career information that your firm has already published. I write pages such as practice areas, attorney profiles, and offices in Japanese and English. Before and after the pages are published, <strong>I ask Google's AI search and ChatGPT the same questions</strong>. Then I compare the answers and report the results to you. I do all the work myself.
@@ -273,6 +299,19 @@ const servicesLd = buildServiceLd(serviceDefs, {
     Samples, frequently asked questions, and what to write in your first email are on the <a href="/en/services/linkedin">page for this service</a>.
   </p>
 
+  <h3 id="service-training">Training for Law Firms and Universities (How to Listen to People Who Have Had Painful Experiences)</h3>
+  <p>
+    This training is for attorneys and office staff at law firms, and for staff and faculty at universities. I teach how to listen to people who have had painful experiences. The training follows the ideas of trauma-informed care (support that takes the effects of painful experiences into account). I never ask participants to talk about their own painful experiences. The training is in Japanese.
+  </p>
+  <ul>
+    <li><strong>Fee</strong>: ¥55,000 (tax included) for 90 minutes online, for up to 30 people. In Tokyo, I can also come to your venue. My travel costs are included in this fee</li>
+    <li>I give you the materials for the day (PDF) and a one-page summary. The fee includes a preparation meeting (online, up to 30 minutes)</li>
+    <li>I do not diagnose or treat. I also do not make judgments about actual cases or about matters concerning individual students. I do not give legal advice or certify any qualification</li>
+  </ul>
+  <p>
+    The 90-minute program, the sample scenes, and how to apply are on the <a href="/en/services/training/">training page</a>.
+  </p>
+
   <h2 id="for-research" class="service-group">Research, analysis, and citation checks</h2>
   <h3 id="academic-support">Data Analysis of Court Decisions and Documents, and Academic Support</h3>
   <p>
@@ -287,7 +326,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   </p>
   <h4 id="paper-support">Paper check, English editing, and translation</h4>
   <ul>
-    <li><strong>Pre-submission paper check: ¥88,000</strong> (up to 5,000 English words or 20,000 Japanese characters, about 14 days). For a longer paper, I give a separate quote. I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether up to 30 sources exist (works in English or Japanese, and Japanese court decisions and laws). I do not compare quoted text with the originals. For more than 30, I give a separate quote for the extra references. The report shows what to fix and in what order. Within 2 months of the day I deliver the report, you can send me the revised paper. I check it <strong>once more at no extra fee</strong>. The quote states how many days this second check takes. I reviewed for the international journal Sage Open (SAGE) in 2026. As a student editor, I also reviewed work submitted to The University of Tokyo Law Review (vol. 16, 2021)</li>
+    <li><strong>Pre-submission paper check: ¥88,000</strong> (up to 5,000 English words or 20,000 Japanese characters, about 14 days). For a longer paper, I give a separate quote. I check the logic, the statistical reporting, and the English. For a paper in Japanese, I check the English in the abstract. I also check whether up to 30 sources exist (works in English or Japanese, Japanese court decisions, and individual articles of Japanese laws). I do not compare quoted text with the originals. For more than 30, I give a separate quote for the extra references. The report shows what to fix and in what order. Within 2 months of the day I deliver the report, you can send me the revised paper. I check it <strong>once more at no extra fee</strong>. The quote states how many days this second check takes. I reviewed for the international journal Sage Open (SAGE) in 2026. As a student editor, I also reviewed work submitted to The University of Tokyo Law Review (vol. 16, 2021)</li>
     <li>Academic English editing: from ¥80,000 per paper (approx. 5,000 words). I have published peer-reviewed papers in international journals. I edit the English, the terms, and the structure of your argument. I also help you respond to reviewers</li>
     <li>Japanese–English academic translation: from ¥15 per character of the Japanese paper. Specialist translation in law, psychology, and the social sciences</li>
   </ul>
@@ -352,7 +391,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     </li>
   </ul>
 
-  <h2 id="for-study" class="service-group">Exam and admissions coaching</h2>
+  <h2 id="for-study" class="service-group">Exam and admissions coaching, and counseling</h2>
   <h3 id="service-bar-exam-coaching">Coaching for the Bar Exam, Preliminary Exam, and Law School</h3>
   <p>
     I offer one-on-one coaching for the Japanese bar examination (<span lang="ja">司法試験</span>). I hold a J.D. (University of Tokyo) and have passed the exam. I <strong>read each of your answers myself</strong>. I look directly at both how you write your answers and where you are stuck in your studies. I also welcome <strong>people who did not major in law</strong>. I coach both applicants to the three-year course (<span lang="ja">法学未修者コース</span>) and current students. Coaching is in Japanese.
@@ -411,7 +450,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
 
   <h3 id="service-admissions-coaching">Graduate Admissions Coaching (Japan)</h3>
   <p>
-    I offer one-on-one coaching for applications to master's and doctoral programs in Japan. The success of a research proposal depends on how well it handles prior research. So the package includes <strong>a mapped review of the Japanese-language literature</strong>. Sessions are available in English, Chinese, or Japanese.
+    I offer one-on-one coaching for applications to master's and doctoral programs in Japan. The success of a research proposal depends on how well it handles prior research. So the package includes <strong>a map of earlier studies written in Japanese</strong>. I look for the studies and show how they are related. Sessions are available in English, Chinese, or Japanese.
   </p>
   <p>
     As a student at The University of Tokyo, I was the lead peer supporter in the Peer Support Room. In peer support, fellow students support each other. I also completed Course C-2 of TICPOC, a non-degree certificate program that trains people to support others in mental health.
@@ -424,7 +463,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
       Research Proposal Package (3 months, one-on-one): ¥880,000 — prior-research map / 12 coaching sessions / reviews of 12 drafts of your proposal (each additional draft ¥11,000) / professor-contact etiquette / two mock interviews
     </li>
     <li>
-      Payment: please pay the package fee in advance in three monthly instalments. The first two instalments are ¥293,333 each, and the third is ¥293,334 (¥880,000 total). For this package, the contract starts when I confirm your first payment. For the other services, please pay in full before the work starts. This does not apply to AI Search, to Local AI, or to LinkedIn and Personal Website Management. It also does not apply when a university or a research institution pays by invoice from research funds. The details are in the conditions for the academic services.
+      Payment: please pay the package fee in advance in three monthly instalments. The first two instalments are ¥293,333 each, and the third is ¥293,334 (¥880,000 total). For this package, the contract starts when I confirm your first payment. For the other services, please pay in full before the work starts. This does not apply to AI Search, to Local AI, or to LinkedIn and Personal Website Management. It also does not apply when a university or a research institution pays by invoice from research funds, or pays by invoice after a training. The details are in the conditions for the academic services and on the <a href="/en/services/training#how-to-order">training page</a>.
     </li>
     <li>
       (Instalment terms for the Research Proposal Package) Cash price and instalment price are both ¥880,000; no instalment fee (0% rate); payment period approx. 2 months; 3 payments.
@@ -452,9 +491,21 @@ const servicesLd = buildServiceLd(serviceDefs, {
     </li>
   </ul>
 
+  <h3 id="service-counseling">Counseling (for Exam Candidates, Graduate Students, and Researchers)</h3>
+  <p>
+    This counseling is for people preparing for the Japanese bar examination, the preliminary examination, or the entrance exams for law school or graduate school. It is also for graduate students and researchers. When your studies or research are not going well, I listen to you one-on-one about your feelings and your daily life. Together, we sort out where you are now and what to do next. Sessions are in Japanese.
+  </p>
+  <ul>
+    <li><strong>Fee</strong>: ¥5,500 for 60 minutes (online). You can apply for a single session. There are no recurring charges</li>
+    <li>I do not diagnose or treat. This is not a service for urgent help</li>
+  </ul>
+  <p>
+    The urgent contacts, what you can talk about, what I do not do, and how to apply are on the <a href="/en/services/counseling/">counseling page</a>.
+  </p>
+
   <h2 id="how-to-order">How it works</h2>
   <p>
-    The ordering steps below are for research, analysis, citation checks, paper checks, editing, translation, and coaching. They are the same when a law firm orders these services. They are for payment in advance. If a university or a research institution pays by invoice, see Common terms above. The cancellation terms below apply to all services. For AI search, see the <a href="/en/services/law-firms">AI search page</a>. For local AI, see the <a href="/en/services/local-ai">local AI page</a>. For LinkedIn and Personal Website Management, see the <a href="/en/services/linkedin">page for that service</a>.
+    The ordering steps below are for research, analysis, citation checks, paper checks, editing, translation, and coaching. They are the same when a law firm orders these services. They are for payment in advance. If a university or a research institution pays by invoice, see Common terms above and the <a href="/en/services/training#how-to-order">training page</a>. The cancellation terms below apply to all services. For AI search, see the <a href="/en/services/law-firms">AI search page</a>. For local AI, see the <a href="/en/services/local-ai">local AI page</a>. For LinkedIn and Personal Website Management, see the <a href="/en/services/linkedin">page for that service</a>. For counseling, see the <a href="/en/services/counseling#how-to-order">counseling page</a>. For training, see the <a href="/en/services/training#how-to-order">training page</a>.
   </p>
   <p>
     <a href="/en/contact">Inquiry</a> → quote (usually 1 to 2 business days) → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: work → delivery → <strong>one free round of minor changes to the work I deliver</strong>.
@@ -465,7 +516,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
   <ul>
     <li>Inquiries and <strong>quotes are free of charge</strong>.</li>
     <li>A summary of the cancellation, refund, and mid-term termination terms is set out in the quote.</li>
-    <li id="cancellation">If you cancel: You will get a full refund of my fee if I have not started the work. If I have started, you pay for the work I have done. I return the rest of your payment. If you have not paid yet, I send you an invoice for that work. My quote will tell you what counts as the start. After delivery, or after a session or consultation has ended, there is generally no refund. To cancel, please email <MailLink />. My quote also explains how we settle the fee if you cancel before I finish.</li>
+    <li id="cancellation">If you cancel: You will get a full refund of my fee if I have not started the work. If I have started, you pay for the work I have done. I return the rest of your payment. If you have not paid yet, I send you an invoice for that work. My quote will tell you what counts as the start. After delivery, or after a session, a consultation, or a training has ended, there is generally no refund. To cancel, please email <MailLink />. My quote also explains how we settle the fee if you cancel before I finish.</li>
     <li>Printed sources for citation checks: You may cancel a citation check after I order printed sources. In that case, we settle that cost separately. You pay what I have paid, minus any refund that I get.</li>
     <li>Coaching contracts: If your contract is a "specified continuous service" (see <a href="#service-admissions-coaching">Graduate Admissions Coaching</a>), your cooling-off and mid-term cancellation rights under Japanese law come first. The cooling-off period is 8 days from the day you receive the contract document. Other ongoing coaching contracts may last more than 2 months and cost more than ¥50,000. If both are true, you can also cancel without conditions within 8 days. The 8 days start on the day you receive the written terms. The legal rules on documents and settlement do not automatically apply to these contracts.</li>
     <li>Local AI: You may cancel the setup of local AI for your own reasons after I order the computer. In that case, we settle the price of the computer separately. You can read how on <a href="/en/services/local-ai#local-ai-computer">the local AI page</a>.</li>
@@ -475,7 +526,7 @@ const servicesLd = buildServiceLd(serviceDefs, {
     <li>For AI Search and Local AI, the contract sets when you pay and when I start. For LinkedIn and Personal Website Management, please pay the initial fee before I start. After that, please pay each monthly fee by the last day of the month before. I choose the first month so that you have time to pay, and I write it in the quote.</li>
     <li>Credit card payments are not available yet. When they start, they will be only for the answer reviews and one-on-one sessions for the bar exam, preliminary exam, and law school. You will enter your card details on Stripe's payment page. Your card details will be sent in encrypted form, and I will not receive your full card number. Please do not send your card number by email. Your card will be charged when you complete the payment. Your card statement will usually show my name as <span lang="ja">貞村真宏</span>, <span lang="ja">サダムラマサヒロ</span>, or SADAMURA. The name may be different, depending on your card company and when you check.</li>
     <li>The name on the payment must match the name on the contract. If you pay by card, please use a card in your own name.</li>
-    <li>If the student is under 18, a parent or guardian must apply, make the contract, and pay in their own name. This rule is for exam coaching, graduate school applications, and boarding-school consultations.</li>
+    <li>If the student, or the person who takes counseling, is under 18, a parent or guardian must apply, make the contract, and pay in their own name. This rule applies to exam coaching, graduate admissions coaching, boarding-school consultations, and counseling.</li>
     <li>
       The prices shown include tax. Prices with "from" are the lowest prices. Bank and international transfer fees are not included, so please pay them yourself. I am not a registered qualified-invoice issuer, so a Japanese qualified invoice (<span lang="ja">適格請求書</span>) cannot be issued.
     </li>

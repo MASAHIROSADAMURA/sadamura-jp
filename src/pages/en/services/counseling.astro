@@ -1,0 +1,253 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SERVICES_PAUSED } from '@data/services-status';
+import { buildServiceLd, type ServiceDef } from '@data/service-schema';
+import KeepUnits from '@components/KeepUnits.astro';
+
+// 受験生・大学院生・研究者のためのカウンセリングの頁の英語版。中身は /services/counseling と同じ。料金は /en/services の同じ名の節にも載せている（同じ値にする）。
+// 急ぐときの連絡先の番号と時間は、窓口の頁と厚生労働省の頁で、年に 1 度は確認し直す（本文の as of の年と月も直す）。
+const title = "Counseling for Students and Researchers | Masahiro Sadamura";
+const description =
+  "One-on-one counseling in Japanese for exam candidates, graduate students, and researchers. 60 minutes online, ¥5,500 (tax included). I do not diagnose or treat.";
+
+const siteOrigin = Astro.site?.origin ?? 'https://sadamura.jp';
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+// The visible questions and the FAQPage markup both come from this list.
+const faq: { q: string; qHtml?: string; a: string; aHtml?: string }[] = [
+  {
+    "q": "How is this different from counseling at a hospital or by a licensed psychologist?",
+    "a": "I am not a doctor or a certified public psychologist. I do not diagnose or treat. I do not answer questions about medication, and I do not issue medical certificates. When your studies or research are not going well, I listen to you one-on-one about your feelings and your daily life. Together, we sort out where you are now and what to do next."
+  },
+  {
+    "q": "I am seeing a doctor. Can I apply?",
+    "a": "If you are seeing a doctor or receiving treatment for a mental health problem, please talk to your doctor first. Please apply after your doctor tells you that you may take this counseling."
+  },
+  {
+    "q": "I am a graduate student at The University of Osaka. Can I apply?",
+    "a": "I do not accept people who are enrolled in the Graduate School of Human Sciences, The University of Osaka. This is because I am enrolled there. People in other graduate schools can apply. If you are seeing a doctor or receiving treatment for a mental health problem, please read \"Before you apply\" first.",
+    "aHtml": "I do not accept people who are enrolled in the Graduate School of Human Sciences, The University of Osaka. This is because I am enrolled there. People in other graduate schools can apply. If you are seeing a doctor or receiving treatment for a mental health problem, please read \"<a href=\"#before\">Before you apply</a>\" first."
+  },
+  {
+    "q": "Can I also ask how to study?",
+    "a": "In this counseling, I listen to you about your feelings and your daily life. For how to study for the bar exam, the preliminary exam, or law school, please use the one-on-one sessions of my exam coaching. There, we work on how to write answers, short-answer questions, and study planning. For research proposals and applications, see \"Graduate Admissions Coaching (Japan)\" on the Services page.",
+    "aHtml": "In this counseling, I listen to you about your feelings and your daily life. For how to study for the bar exam, the preliminary exam, or law school, please use the <a href=\"/en/services/bar-exam/#one-on-one\">one-on-one sessions of my exam coaching</a>. There, we work on how to write answers, short-answer questions, and study planning. For research proposals and applications, see \"<a href=\"/en/services/#service-admissions-coaching\">Graduate Admissions Coaching (Japan)</a>\" on the Services page."
+  },
+  {
+    "q": "Do I have to keep coming?",
+    "a": "No. You can apply for a single session. If you apply again, the fee is the same for each session (¥5,500 for 60 minutes, tax included). There are no automatic renewals or recurring charges."
+  },
+  {
+    "q": "Will you tell other people what I say?",
+    "a": "I keep what you tell me confidential. Even if a family member pays, I do not tell that family member without your consent. There are only two exceptions. One is when the law requires it. The other is when a life is in immediate danger and I contact the police or an ambulance as far as necessary. I do not put what you tell me into generative AI. I do not record the session."
+  },
+  {
+    "q": "May a family member send the inquiry?",
+    "a": "Yes. I also accept inquiries from family members. I hold the session with the person concerned. For an adult, please get that person's consent before you apply. If the person is under 18, a parent or guardian must apply, after confirming that the person wishes to take the counseling. In that case, the parent or guardian who applies makes the contract and pays in their own name. If a family member pays for an adult, that family member makes the contract."
+  },
+  {
+    "q": "What should I do if I need help quickly?",
+    "a": "If your life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, you can call a telephone line such as the Yorisoi Hotline. Its number is 0120-279-338 (24 hours, free). From Fukushima Prefecture, call 0120-279-226. For support in a foreign language, press 2 after the guidance (10:00 to 22:00 every day). For other lines, see \"Urgent contacts\" above. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly.",
+    "aHtml": "If your life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, you can call a telephone line such as the Yorisoi Hotline. Its number is <a href=\"tel:0120279338\"><strong style=\"white-space: nowrap;\">0120-279-338</strong></a> (24 hours, free). From Fukushima Prefecture, call <a href=\"tel:0120279226\"><strong style=\"white-space: nowrap;\">0120-279-226</strong></a>. For support in a foreign language, press 2 after the guidance (10:00 to 22:00 every day). For other lines, see \"<a href=\"#urgent\">Urgent contacts</a>\" above. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly."
+  }
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+
+// The names and the fees match the text on this page.
+const serviceDefs: ServiceDef[] = [
+  {
+    id: 'counseling',
+    name: 'Counseling for Exam Candidates, Graduate Students, and Researchers',
+    serviceType: 'Counseling',
+    description:
+      'Counseling for people preparing for the Japanese bar examination, the preliminary examination, or the entrance exams for law school or graduate school, and for graduate students and researchers. When your studies or research are not going well, I listen to you one-on-one about your feelings and your daily life. Together, we sort out where you are now and what to do next. I do not diagnose or treat. This is not a service for urgent help. Sessions are in Japanese.',
+    offers: [
+      { name: 'Counseling (60 minutes, online)', price: '5500', description: 'Counseling, 60 minutes, online, one-on-one: ¥5,500 (tax included). You apply for one session at a time' }
+    ]
+  }
+];
+
+const servicesLd = buildServiceLd(serviceDefs, {
+  lang: 'en',
+  pageUrl,
+  siteOrigin,
+  areaServed: [{ '@type': 'Country', name: 'Japan' }],
+  availableLanguage: ['ja']
+});
+---
+
+{SERVICES_PAUSED ? (
+<BaseLayout title="Services | Masahiro Sadamura" description="This page is temporarily unavailable.">
+  <h1>Services</h1>
+  <p>This page is temporarily unavailable.</p>
+</BaseLayout>
+) : (
+<BaseLayout title={title} description={description}>
+  <KeepUnits>
+  <h1>Counseling for Exam Candidates, Graduate Students, and Researchers</h1>
+  <p class="page-toc">
+    <a href="#urgent">Urgent contacts</a> / <a href="#fees">Fee</a> / <a href="#topics">What you can talk about</a> / <a href="#not-covered">What I do not do</a> / <a href="#before">Before you apply</a> / <a href="#how-to-order">How to apply</a> / <a href="#faq">Frequently asked questions</a> / <a href="#about-me">About me</a>
+  </p>
+  <p>
+    If your life is in danger, call 119 (ambulance) or 110 (police). If you feel that you cannot bear it right now, first contact one of the lines under "<a href="#urgent">Urgent contacts</a>" below.
+  </p>
+  <p>
+    This counseling is for people who are preparing for an exam in Japan. The exams are the bar examination (<span lang="ja">司法試験</span>), the preliminary examination (<span lang="ja">予備試験</span>), and the entrance exams for law school or graduate school. It is also for graduate students and researchers. When your studies or research are not going well, I listen to you one-on-one. We talk about your feelings and your daily life. Together, we sort out where you are now and what to do next. A session is 60 minutes online, and the fee is <strong>¥5,500 (tax included)</strong>. You can apply for a single session. Sessions are in Japanese. I am Masahiro Sadamura, a researcher. As a student at The University of Tokyo, I was the lead peer supporter in the Peer Support Room. I do all the work myself. I am not a doctor or a certified public psychologist (<span lang="ja">公認心理師</span>). I do not diagnose or treat.
+  </p>
+  <div style="border: 2px solid var(--color-accent); padding: 0.4em 1.2em 0.6em; margin: 2em 0;">
+  <h2 id="urgent" style="margin-top: 0.8em;">Urgent contacts</h2>
+  <p>
+    <strong>If your life is in danger, call 119 (ambulance) or 110 (police).</strong>
+  </p>
+  <p>
+    If you feel that you cannot bear it right now, you can call the lines below. I usually need 1 to 2 business days to reply. So this counseling cannot help you when you need help quickly.
+  </p>
+  <ul>
+    <li><a href="https://www.since2011.net/yorisoi/en/" target="_blank" rel="noopener">Yorisoi Hotline (<span lang="ja">よりそいホットライン</span>)</a>: <a href="tel:0120279338"><strong style="white-space: nowrap;">0120-279-338</strong></a> (24 hours, free. From Fukushima Prefecture, call <a href="tel:0120279226"><strong style="white-space: nowrap;">0120-279-226</strong></a>). For support in a foreign language, press 2 after the guidance. The foreign-language line is open from 10:00 to 22:00 every day. The languages differ by day and time</li>
+    <li><a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener" hreflang="ja">#Inochi SOS (<span lang="ja">#いのちSOS</span>)</a>: <a href="tel:0120061338"><strong style="white-space: nowrap;">0120-061-338</strong></a> (9:00 to 22:30)</li>
+    <li><strong>Mental Health Consultation Line (<span lang="ja">こころの健康相談統一ダイヤル</span>)</strong>: <a href="tel:0570064556"><strong style="white-space: nowrap;">0570-064-556</strong></a> (days and hours differ by prefecture)</li>
+  </ul>
+  <p>
+    Hours may change (as of January 2027). You can find other lines on the <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html" target="_blank" rel="noopener" hreflang="ja">telephone counseling page of the Ministry of Health, Labour and Welfare</a> (in Japanese).
+  </p>
+  </div>
+  <h2 id="fees">Fee (tax included)</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Counseling, 60 minutes (online, one-on-one, in Japanese)</td><td><strong>¥5,500</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>You can apply for a single session</li>
+    <li>If you apply again, the fee is the same for each session</li>
+    <li>There are no automatic renewals or recurring charges</li>
+  </ul>
+  <h2 id="topics">What you can talk about</h2>
+  <p>
+    This counseling is for the following people.
+  </p>
+  <ul>
+    <li>People preparing for the bar examination, the preliminary examination, or the entrance exams for law school or graduate school</li>
+    <li>Graduate students</li>
+    <li>Researchers</li>
+  </ul>
+  <p>
+    I hold the session with the person concerned. I also accept inquiries from family members.
+  </p>
+  <p>
+    For example, you can talk about the following.
+  </p>
+  <ul>
+    <li>Your feelings after failing an exam, and what to do from now on</li>
+    <li>You cannot concentrate on your studies</li>
+    <li>Your relationship with your supervisor or your lab</li>
+    <li>You cannot write your thesis or paper</li>
+    <li>Whether to continue your studies or research, or to stop</li>
+    <li>Balancing your studies or research with work or family</li>
+  </ul>
+  <p>
+    A 60-minute session goes as follows.
+  </p>
+  <ul>
+    <li>First, I ask what you would like to talk about. You do not have to talk about anything you do not want to</li>
+    <li>We sort out your present situation together</li>
+    <li>We think together about what to do next</li>
+  </ul>
+  <p>
+    For how to study for the bar exam, the preliminary exam, or law school, please use the <a href="/en/services/bar-exam/#one-on-one">one-on-one sessions of my exam coaching</a>. There, we work on how to write answers, short-answer questions, and study planning. For research proposals and applications, see "<a href="/en/services/#service-admissions-coaching">Graduate Admissions Coaching (Japan)</a>" on the Services page.
+  </p>
+  <h2 id="not-covered">What I do not do</h2>
+  <ul>
+    <li>I do not diagnose or treat. I do not answer questions about medication. I do not issue medical certificates</li>
+    <li>I do not give legal advice</li>
+    <li>I do not promise results such as passing an exam or getting a position</li>
+  </ul>
+  <h2 id="before">Before you apply</h2>
+  <ul>
+    <li>If you are seeing a doctor or receiving treatment for a mental health problem, please talk to your doctor first. Please apply after your doctor tells you that you may take this counseling</li>
+    <li>If the person is under 18, a parent or guardian must apply, after confirming that the person wishes to take the counseling</li>
+    <li>If a family member applies for an adult, please get that person's consent first</li>
+    <li>I do not accept a person who is enrolled in the Graduate School of Human Sciences, The University of Osaka. This is because I am enrolled there</li>
+  </ul>
+  <h2>How I handle what you tell me</h2>
+  <ul>
+    <li>I keep what you tell me confidential. Even if a family member pays, I do not tell that family member without your consent</li>
+    <li>There are only two exceptions. One is when the law requires it. The other is when a life is in immediate danger and I contact the police or an ambulance as far as necessary</li>
+    <li>I do not put what you tell me into generative AI</li>
+    <li>I do not record the session</li>
+  </ul>
+  <h2 id="how-to-order">How to apply</h2>
+  <p>
+    If you feel that you cannot bear it right now, do not wait for my reply. Contact one of the lines under "<a href="#urgent">Urgent contacts</a>" above. If you are going to apply, please read "<a href="#before">Before you apply</a>" above first.
+  </p>
+  <p>
+    In your first email, please write your name, the dates and times you prefer, and what you would like to talk about. A few words are enough, such as "My thesis is not moving forward." You can write your emails in Japanese, English, or Chinese. The session itself is in Japanese.
+  </p>
+  <p>
+    If a family member sends the inquiry, please write that it is about counseling. Please also write the name of the person who is contacting me and the preferred dates and times. Before you write the name of the person concerned or what that person would like to talk about, please get that person's consent.
+  </p>
+  <p>
+    If a parent, guardian, or family member will pay, please write that too.
+  </p>
+  <p>
+    Please do not write the details of your situation, or the names of your teachers or your lab, in the email.
+  </p>
+  <p>
+    <a href="/en/contact">Inquiry</a> through the contact page → <strong>free quote (usually 1 to 2 business days)</strong> → you accept the quote → advance payment. The contract starts when I confirm your payment. Then: we hold the counseling session.
+  </p>
+  <ul>
+    <li>Inquiries and quotes are free</li>
+    <li>After you accept the quote, please pay the full amount. The contract starts when I confirm your payment, and I will let you know</li>
+    <li>We will choose a date and time together. The session will take place within 14 days, counted from the day I confirm your payment. If no date works for you in that time, we can talk about a later date or a cancellation</li>
+    <li>The name on the payment must match the name on the contract. If the person is under 18, the parent or guardian who applies makes the contract and pays in their own name. If a family member pays for an adult, that family member makes the contract</li>
+    <li>Bank and international transfer fees are not included, so please pay them yourself</li>
+    <li>When you reply to my quote, I ask if I may send you a notice by email. The notice says that I have accepted your order and received your payment (Specified Commercial Transactions Act, Art. 13, para. 2)</li>
+    <li>The payment methods are in "<a href="/en/services#how-to-order">How it works</a>" on the Services page. A summary of the cancellation, refund, and mid-term termination terms is set out in the quote. The full terms are in the cancellation and refund section of the <a href="/legal#cancellation" hreflang="ja">legal disclosures (Japanese)</a></li>
+    <li>You may cancel for your own reasons. If you cancel before the session starts, you will get a full refund of my fee. After the session starts, the person who is talking can stop at any time by telling me during the session. Then you pay only for the time used, and I return the rest to the person who made the contract. After the session has ended, there is generally no refund</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {
+    faq.map((f) => (
+      <>
+        <h3 set:html={f.qHtml ?? f.q} />
+        <p set:html={f.aHtml ?? f.a} />
+      </>
+    ))
+  }
+
+  <h2 id="about-me">About me</h2>
+  <p>
+    Masahiro Sadamura. Researcher (Graduate School of Human Sciences, The University of Osaka). J.D. (University of Tokyo). I have passed the Japanese bar examination. I am not a doctor or a certified public psychologist. I do this work as my own private business. It is not part of the work of The University of Osaka or The University of Tokyo.
+  </p>
+  <ul>
+    <li>As a student at The University of Tokyo, I was the lead peer supporter in the Peer Support Room (from July 2020). The room is part of the university's Center for Research on Counseling and Support Services. In peer support, fellow students support each other</li>
+    <li>I completed Course C-2 of TICPOC at the Graduate School of Medicine, The University of Tokyo. This non-degree certificate program trains people to support others in mental health. I studied trauma-informed care (support that takes the effects of painful experiences into account). I also studied how to work together with the people concerned</li>
+    <li>I was admitted to six law schools. After I had worked for some time, I entered the three-year course (<span lang="ja">法学未修者コース</span>) of The University of Tokyo School of Law</li>
+    <li>I have 23 peer-reviewed publications in psychology and law (as of December 2026). The number includes university bulletins and peer-reviewed conference proceedings</li>
+  </ul>
+  <p>
+    You can read about my background on the <a href="/en/profile">Profile</a> page. My papers and presentations are on the <a href="/en/publications">Publications</a> page.
+  </p>
+  <h2>Notes</h2>
+  <ul>
+    <li>I have passed the Japanese bar examination, but I am not a licensed attorney. I do not give legal advice on actual cases or disputes (Attorney Act, Art. 72)</li>
+  </ul>
+  </KeepUnits>
+
+  {
+    [...servicesLd, faqLd].map((s) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))
+  }
+</BaseLayout>
+)}
